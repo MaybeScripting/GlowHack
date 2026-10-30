@@ -1,0 +1,26 @@
+// C / Hex-Rays export / saved IDB / unverified pseudocode.
+__int64 __fastcall sub_7FF61F216B20(__int64 a1)
+{
+  volatile signed __int32 *v2; // rdi
+  __int64 result; // rax
+  volatile signed __int32 *v4; // rsi
+
+  v2 = *(volatile signed __int32 **)(a1 + 192);
+  if ( v2 )
+  {
+    if ( !_InterlockedDecrement(v2 + 2) )
+    {
+      result = (**(__int64 (__fastcall ***)(volatile signed __int32 *))v2)(v2);
+      if ( !_InterlockedDecrement(v2 + 3) )
+        result = (*(__int64 (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v2 + 8i64))(v2);
+    }
+  }
+  v4 = *(volatile signed __int32 **)(a1 + 8);
+  if ( v4 && !_InterlockedDecrement(v4 + 2) )
+  {
+    result = (**(__int64 (__fastcall ***)(volatile signed __int32 *))v4)(v4);
+    if ( !_InterlockedDecrement(v4 + 3) )
+      return (*(__int64 (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v4 + 8i64))(v4);
+  }
+  return result;
+}

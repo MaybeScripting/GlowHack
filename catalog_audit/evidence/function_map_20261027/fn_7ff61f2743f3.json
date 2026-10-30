@@ -1,0 +1,133 @@
+{
+  "va": "0x7ff61f2743f3",
+  "rva": "0x643f3",
+  "name": "sub_7FF61F2743F3",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f274422",
+  "chunks": [
+    [
+      "0x7ff61f2743f3",
+      "0x7ff61f274422"
+    ]
+  ],
+  "chunk_bytes_sha256": "a5b7fdc9c87bbd413daa77a6bc862324694ff61c6b94b64ea4e4d390492d3c80",
+  "byte_count": 47,
+  "instructions": [
+    {
+      "va": "0x7ff61f2743f3",
+      "text": "push    rbp",
+      "bytes": "55"
+    },
+    {
+      "va": "0x7ff61f2743f4",
+      "text": "push    rsi",
+      "bytes": "56"
+    },
+    {
+      "va": "0x7ff61f2743f5",
+      "text": "push    r9",
+      "bytes": "4151"
+    },
+    {
+      "va": "0x7ff61f2743f7",
+      "text": "pushfq",
+      "bytes": "9c"
+    },
+    {
+      "va": "0x7ff61f2743f8",
+      "text": "mov     r9, 6697E004A5323A33h",
+      "bytes": "49b9333a32a504e09766"
+    },
+    {
+      "va": "0x7ff61f274402",
+      "text": "shl     r9d, 91h",
+      "bytes": "41c1e191"
+    },
+    {
+      "va": "0x7ff61f274406",
+      "text": "neg     r9",
+      "bytes": "49f7d9"
+    },
+    {
+      "va": "0x7ff61f274409",
+      "text": "call    sub_7FF61FAC3A9D",
+      "bytes": "e88ff68400"
+    },
+    {
+      "va": "0x7ff61f27440e",
+      "text": "add     [rsp+20h+var_20], 0FFFFFFFFBEFD0826h",
+      "bytes": "48814424002608fdbe"
+    },
+    {
+      "va": "0x7ff61f274417",
+      "text": "push    qword ptr [rsp+20h]",
+      "bytes": "ff742420"
+    },
+    {
+      "va": "0x7ff61f27441b",
+      "text": "popfq",
+      "bytes": "9d"
+    },
+    {
+      "va": "0x7ff61f27441c",
+      "text": "lea     rsp, [rsp+30h]",
+      "bytes": "488d642430"
+    },
+    {
+      "va": "0x7ff61f274421",
+      "text": "retn",
+      "bytes": "c3"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f274409",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff61fac3a9d",
+        "rva": "0x8b3a9d",
+        "name": "sub_7FF61FAC3A9D",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff61fac3a9d",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f2743ee",
+      "type": 21,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f2743c0",
+        "rva": "0x643c0",
+        "name": "sub_7FF61F2743C0",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61fc0b546",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61fc093fe",
+        "rva": "0x9f93fe",
+        "name": "Exens_WindowScan_NtUserGetWindowDisplayAffinity",
+        "segment": ".nIq"
+      }
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 13,
+  "blocks": [
+    {
+      "start": "0x7ff61f2743f3",
+      "end": "0x7ff61f274422",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

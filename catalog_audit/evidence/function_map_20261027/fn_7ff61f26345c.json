@@ -1,0 +1,85 @@
+{
+  "va": "0x7ff61f26345c",
+  "rva": "0x5345c",
+  "name": "sub_7FF61F26345C",
+  "segment": ".text",
+  "type": "__int64 __fastcall(_QWORD, _QWORD, _QWORD)",
+  "end_va": "0x7ff61f263462",
+  "chunks": [
+    [
+      "0x7ff61f26345c",
+      "0x7ff61f263462"
+    ]
+  ],
+  "chunk_bytes_sha256": "5bdc881759fb07754be4958f1dcfd3ef2aedc9d70036a42c7496cc0c346c93c2",
+  "byte_count": 6,
+  "instructions": [
+    {
+      "va": "0x7ff61f26345c",
+      "text": "pop     rcx",
+      "bytes": "59"
+    },
+    {
+      "va": "0x7ff61f26345d",
+      "text": "call    loc_7FF6202D7F35",
+      "bytes": "e8d34a0701"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f26345d",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff6202d7f35",
+        "rva": "0x10c7f35",
+        "name": "loc_7FF6202D7F35",
+        "segment": ".nIq"
+      },
+      "function_start": null,
+      "entry_matches": false,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f263457",
+      "type": 21,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f263457",
+        "rva": "0x53457",
+        "name": "sub_7FF61F263457",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f29d48d",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f29d440",
+        "rva": "0x8d440",
+        "name": "Exens_SCM_StartStopService",
+        "segment": ".text"
+      }
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 2,
+  "blocks": [
+    {
+      "start": "0x7ff61f26345c",
+      "end": "0x7ff61f263462",
+      "successors": [
+        "0x7ff61f263462"
+      ]
+    },
+    {
+      "start": "0x7ff61f263462",
+      "end": "0x7ff61f263462",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

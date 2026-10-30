@@ -1,0 +1,112 @@
+{
+  "va": "0x7ff61f33bb27",
+  "rva": "0x12bb27",
+  "name": "sub_7FF61F33BB27",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f33bb3b",
+  "chunks": [
+    [
+      "0x7ff61f33bb27",
+      "0x7ff61f33bb3b"
+    ]
+  ],
+  "chunk_bytes_sha256": "9dd1c5ba512ec439c7d6bd1fc38dbb33519ec0ad08a5f2acaa92ea333435389f",
+  "byte_count": 20,
+  "instructions": [
+    {
+      "va": "0x7ff61f33bb27",
+      "text": "push    rax",
+      "bytes": "50"
+    },
+    {
+      "va": "0x7ff61f33bb28",
+      "text": "push    rbx",
+      "bytes": "53"
+    },
+    {
+      "va": "0x7ff61f33bb29",
+      "text": "pushfq",
+      "bytes": "9c"
+    },
+    {
+      "va": "0x7ff61f33bb2a",
+      "text": "mov     rbx, 61293A09203E13AEh",
+      "bytes": "48bbae133e20093a2961"
+    },
+    {
+      "va": "0x7ff61f33bb34",
+      "text": "add     bl, bh",
+      "bytes": "02df"
+    },
+    {
+      "va": "0x7ff61f33bb36",
+      "text": "call    sub_7FF6201398AC",
+      "bytes": "e871dddf00"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f33bb36",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff6201398ac",
+        "rva": "0xf298ac",
+        "name": "sub_7FF6201398AC",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff6201398ac",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f33bb21",
+      "type": 21,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f33baf3",
+        "rva": "0x12baf3",
+        "name": "sub_7FF61F33BAF3",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f35ab1f",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f35a230",
+        "rva": "0x14a230",
+        "name": "sub_7FF61F35A230",
+        "segment": ".text"
+      }
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 6,
+  "blocks": [
+    {
+      "start": "0x7ff61f33bb27",
+      "end": "0x7ff61f33bb2a",
+      "successors": [
+        "0x7ff61f33bb2a"
+      ]
+    },
+    {
+      "start": "0x7ff61f33bb2a",
+      "end": "0x7ff61f33bb3b",
+      "successors": [
+        "0x7ff61f33bb3b"
+      ]
+    },
+    {
+      "start": "0x7ff61f33bb3b",
+      "end": "0x7ff61f33bb3b",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

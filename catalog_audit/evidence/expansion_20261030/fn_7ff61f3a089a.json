@@ -1,0 +1,59 @@
+{
+  "va": "0x7ff61f3a089a",
+  "rva": "0x19089a",
+  "name": "sub_7FF61F3A089A",
+  "chunks": [
+    [
+      "0x7ff61f3a089a",
+      "0x7ff61f3a08a0"
+    ]
+  ],
+  "chunk_bytes_sha256": "33b944b98ad33fd7630fc5d79261d2818a2b782a4d8de9ecda786d2b6b6baf77",
+  "instructions": [
+    {
+      "va": "0x7ff61f3a089a",
+      "text": "pop     rbx",
+      "bytes": "5b"
+    },
+    {
+      "va": "0x7ff61f3a089b",
+      "text": "call    sub_7FF620192BBC",
+      "bytes": "e81c23df00"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff61f826bd1",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61f826b3c"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f3a089b",
+      "target": "0x7ff620192bbc",
+      "name": "sub_7FF620192BBC",
+      "kind": "call"
+    }
+  ],
+  "data_refs": [],
+  "pseudocode": {
+    "file": "fn_7ff61f3a089a.c",
+    "sha256": "fe23a68a0c41884f4c8d5d39b8ddc20a722d329453e9a590cad820fed70be9bb",
+    "warnings": [
+      {
+        "ea": "0x7ff61f3a089b",
+        "text": "positive sp value 8 has been found"
+      },
+      {
+        "ea": "0x7ff61f3a08a0",
+        "text": "using guessed type void __fastcall __noreturn sub_7FF61F3A08A0();"
+      },
+      {
+        "ea": "0x7ff620192bbc",
+        "text": "using guessed type __int64 __fastcall sub_7FF620192BBC();"
+      }
+    ]
+  }
+}

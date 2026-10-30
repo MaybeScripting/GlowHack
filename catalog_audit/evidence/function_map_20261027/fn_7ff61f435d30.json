@@ -1,0 +1,81 @@
+{
+  "va": "0x7ff61f435d30",
+  "rva": "0x225d30",
+  "name": "j_Exens_WindowScan_NtUserBuildHwndList",
+  "segment": ".text",
+  "type": "_QWORD *__fastcall(_QWORD *, __int64)",
+  "end_va": "0x7ff61f435d35",
+  "chunks": [
+    [
+      "0x7ff61f435d30",
+      "0x7ff61f435d35"
+    ]
+  ],
+  "chunk_bytes_sha256": "7f4a8cd5ee47f6e4b6d045233706bbca2537c2f9eedb00ea6a311f4c51c0a4da",
+  "byte_count": 5,
+  "instructions": [
+    {
+      "va": "0x7ff61f435d30",
+      "text": "jmp     Exens_WindowScan_NtUserBuildHwndList",
+      "bytes": "e9fe5f7800"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f435d30",
+      "kind": "jmp",
+      "target": {
+        "va": "0x7ff61fbbbd33",
+        "rva": "0x9abd33",
+        "name": "Exens_WindowScan_NtUserBuildHwndList",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff61fbbbd33",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f3669b5",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f366980",
+        "rva": "0x156980",
+        "name": "Exens_Window_EnumChildHwnds",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61fa3ca00",
+      "type": 1,
+      "code": false,
+      "owner": null
+    },
+    {
+      "from": "0x7ff620eeaa8c",
+      "type": 1,
+      "code": false,
+      "owner": null
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 1,
+  "blocks": [
+    {
+      "start": "0x7ff61f435d30",
+      "end": "0x7ff61f435d35",
+      "successors": [
+        "0x7ff61fbbbd33"
+      ]
+    },
+    {
+      "start": "0x7ff61fbbbd33",
+      "end": "0x7ff61fbbbd33",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

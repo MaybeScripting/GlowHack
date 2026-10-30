@@ -1,0 +1,130 @@
+{
+  "va": "0x7ff61f32ef10",
+  "rva": "0x11ef10",
+  "name": "sub_7FF61F32EF10",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f32ef30",
+  "chunks": [
+    [
+      "0x7ff61f32ef10",
+      "0x7ff61f32ef30"
+    ]
+  ],
+  "chunk_bytes_sha256": "5bc75123256dd5dfc0170109ad3278bcd1f2ba17bebb17b2d4bf054fa7773d64",
+  "byte_count": 32,
+  "instructions": [
+    {
+      "va": "0x7ff61f32ef10",
+      "text": "push    rax",
+      "bytes": "50"
+    },
+    {
+      "va": "0x7ff61f32ef11",
+      "text": "push    rdx",
+      "bytes": "52"
+    },
+    {
+      "va": "0x7ff61f32ef12",
+      "text": "pushfq",
+      "bytes": "9c"
+    },
+    {
+      "va": "0x7ff61f32ef13",
+      "text": "mov     rdx, 0EBFBDA66F1B94BEh",
+      "bytes": "48babe941b6fa6bdbf0e"
+    },
+    {
+      "va": "0x7ff61f32ef1d",
+      "text": "sub     dx, dx",
+      "bytes": "662bd2"
+    },
+    {
+      "va": "0x7ff61f32ef20",
+      "text": "bswap   rdx",
+      "bytes": "480fca"
+    },
+    {
+      "va": "0x7ff61f32ef23",
+      "text": "test    dx, dx",
+      "bytes": "6685d2"
+    },
+    {
+      "va": "0x7ff61f32ef26",
+      "text": "call    sub_7FF6201B555B",
+      "bytes": "e83066e800"
+    },
+    {
+      "va": "0x7ff61f32ef2b",
+      "text": "sbb     al, bl",
+      "bytes": "18d8"
+    },
+    {
+      "va": "0x7ff61f32ef2d",
+      "text": "lahf",
+      "bytes": "9f"
+    },
+    {
+      "va": "0x7ff61f32ef2e",
+      "text": "xchg    ax, ax",
+      "bytes": "6690"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f32ef26",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff6201b555b",
+        "rva": "0xfa555b",
+        "name": "sub_7FF6201B555B",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff6201b555b",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f32ef01",
+      "type": 21,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f32eee3",
+        "rva": "0x11eee3",
+        "name": "sub_7FF61F32EEE3",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61fb67474",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61fb671cb",
+        "rva": "0x9571cb",
+        "name": "Exens_Proc_NtDuplicateObject_QueryInfoProcess_0",
+        "segment": ".nIq"
+      }
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 11,
+  "blocks": [
+    {
+      "start": "0x7ff61f32ef10",
+      "end": "0x7ff61f32ef30",
+      "successors": [
+        "0x7ff61f32ef30"
+      ]
+    },
+    {
+      "start": "0x7ff61f32ef30",
+      "end": "0x7ff61f32ef30",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

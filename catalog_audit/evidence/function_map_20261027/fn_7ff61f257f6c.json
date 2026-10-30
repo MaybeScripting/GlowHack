@@ -1,0 +1,113 @@
+{
+  "va": "0x7ff61f257f6c",
+  "rva": "0x47f6c",
+  "name": "sub_7FF61F257F6C",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f257f90",
+  "chunks": [
+    [
+      "0x7ff61f257f6c",
+      "0x7ff61f257f90"
+    ]
+  ],
+  "chunk_bytes_sha256": "e229b0e147b72b207fd95fe9e01bb5bfe88302c81ef05d085f699772523e899c",
+  "byte_count": 36,
+  "instructions": [
+    {
+      "va": "0x7ff61f257f6c",
+      "text": "push    rax",
+      "bytes": "50"
+    },
+    {
+      "va": "0x7ff61f257f6d",
+      "text": "push    r14",
+      "bytes": "4156"
+    },
+    {
+      "va": "0x7ff61f257f6f",
+      "text": "mov     r14, 59BB693AD685FA91h",
+      "bytes": "49be91fa85d63a69bb59"
+    },
+    {
+      "va": "0x7ff61f257f79",
+      "text": "not     r14b",
+      "bytes": "41f6d6"
+    },
+    {
+      "va": "0x7ff61f257f7c",
+      "text": "pushfq",
+      "bytes": "9c"
+    },
+    {
+      "va": "0x7ff61f257f7d",
+      "text": "add     r14d, r14d",
+      "bytes": "4503f6"
+    },
+    {
+      "va": "0x7ff61f257f80",
+      "text": "and     r14d, 0BE238D9Ah",
+      "bytes": "4181e69a8d23be"
+    },
+    {
+      "va": "0x7ff61f257f87",
+      "text": "cmp     r14b, 0B6h",
+      "bytes": "4180feb6"
+    },
+    {
+      "va": "0x7ff61f257f8b",
+      "text": "call    sub_7FF61F2794FB",
+      "bytes": "e86b150200"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f257f8b",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff61f2794fb",
+        "rva": "0x694fb",
+        "name": "sub_7FF61F2794FB",
+        "segment": ".text"
+      },
+      "function_start": "0x7ff61f2794fb",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f257f67",
+      "type": 21,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f257f37",
+        "rva": "0x47f37",
+        "name": "sub_7FF61F257F37",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61fbffeff",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61fbff3ca",
+        "rva": "0x9ef3ca",
+        "name": "Exens_Thread_NtCreateThreadEx_0",
+        "segment": ".nIq"
+      }
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 9,
+  "blocks": [
+    {
+      "start": "0x7ff61f257f6c",
+      "end": "0x7ff61f257f90",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

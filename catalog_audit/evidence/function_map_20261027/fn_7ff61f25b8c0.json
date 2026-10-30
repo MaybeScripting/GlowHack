@@ -1,0 +1,147 @@
+{
+  "va": "0x7ff61f25b8c0",
+  "rva": "0x4b8c0",
+  "name": "j_Exens_Mem_NtAllocateVirtualMemory_1",
+  "segment": ".text",
+  "type": "__int64 __fastcall(_QWORD, _QWORD, _QWORD, _QWORD)",
+  "end_va": "0x7ff61f25b8c5",
+  "chunks": [
+    [
+      "0x7ff61f25b8c0",
+      "0x7ff61f25b8c5"
+    ]
+  ],
+  "chunk_bytes_sha256": "0304d262e4d2331ca01c7f948c3f42b1347e26ecf41fd96a577bd83d92aa599a",
+  "byte_count": 5,
+  "instructions": [
+    {
+      "va": "0x7ff61f25b8c0",
+      "text": "jmp     Exens_Mem_NtAllocateVirtualMemory_1",
+      "bytes": "e903119400"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f25b8c0",
+      "kind": "jmp",
+      "target": {
+        "va": "0x7ff61fb9c9c8",
+        "rva": "0x98c9c8",
+        "name": "Exens_Mem_NtAllocateVirtualMemory_1",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff61fb9c9c8",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f2f1091",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f2f1010",
+        "rva": "0xe1010",
+        "name": "sub_7FF61F2F1010",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f3f19e1",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f3ef910",
+        "rva": "0x1df910",
+        "name": "Exens_HandleScan_NtDuplicateObject_2",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f413fd1",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f411f00",
+        "rva": "0x201f00",
+        "name": "Exens_HandleScan_NtDuplicateObject_6",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f44c212",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f44bc20",
+        "rva": "0x23bc20",
+        "name": "Exens_File_NtSetInformationFile_0",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f46b1d1",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f46b140",
+        "rva": "0x25b140",
+        "name": "Exens_ResolveKernelObjectTypeIndex",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f46c314",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f46c250",
+        "rva": "0x25c250",
+        "name": "Exens_QueryHandleObjectTypeEnum",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f471901",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f471880",
+        "rva": "0x261880",
+        "name": "sub_7FF61F471880",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f9eeb18",
+      "type": 1,
+      "code": false,
+      "owner": null
+    },
+    {
+      "from": "0x7ff620ed66e0",
+      "type": 1,
+      "code": false,
+      "owner": null
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 1,
+  "blocks": [
+    {
+      "start": "0x7ff61f25b8c0",
+      "end": "0x7ff61f25b8c5",
+      "successors": [
+        "0x7ff61fb9c9c8"
+      ]
+    },
+    {
+      "start": "0x7ff61fb9c9c8",
+      "end": "0x7ff61fb9c9c8",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

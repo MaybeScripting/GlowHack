@@ -1,0 +1,1392 @@
+{
+  "table_rva": "0x77aac8",
+  "initial": "0xffffffff",
+  "per_byte_xor": "0xfea1c0de",
+  "final_xor": "0xf6cbed02",
+  "api_encoding": "ASCII, case sensitive",
+  "module_encoding": "UTF-16LE, lowercase",
+  "export_sources": [
+    {
+      "module": "ntdll.dll",
+      "timestamp": 1607703045,
+      "machine": "0x8664",
+      "path": "C:\\Windows\\System32\\ntdll.dll",
+      "sha256": "651ac9041af8e6b5ebd331d53163244c0a27d36d1433f0f15cac1f28c5f2e82c"
+    },
+    {
+      "module": "win32u.dll",
+      "timestamp": 1206645017,
+      "machine": "0x8664",
+      "path": "C:\\Windows\\System32\\win32u.dll",
+      "sha256": "d46a695db805e808efa63d1095ce3e1b6be9c0155dad405d444530efc1ed0362"
+    }
+  ],
+  "confidence": "Constants proven only within the exported CFG; unresolved paths stay unknown.",
+  "sites": [
+    {
+      "function": "0x7ff61f27fa40",
+      "site": "0x7ff61f27fa40",
+      "transfer": "jmp",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [],
+      "module_candidates": [],
+      "api_unresolved": true,
+      "module_unresolved": true
+    },
+    {
+      "function": "0x7ff61f301170",
+      "site": "0x7ff61f301319",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtQuerySystemInformation"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x9ec93165",
+      "api_sources": [
+        "0x7ff61f301314"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f30130f"
+      ]
+    },
+    {
+      "function": "0x7ff61f3e6d40",
+      "site": "0x7ff61f3e773a",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtDuplicateObject"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xdb0f6eff",
+      "api_sources": [
+        "0x7ff61f3e7735"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f3e7730"
+      ]
+    },
+    {
+      "function": "0x7ff61f3eac60",
+      "site": "0x7ff61f3eb5ff",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtDuplicateObject"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xdb0f6eff",
+      "api_sources": [
+        "0x7ff61f3eb5fa"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f3eb5f5"
+      ]
+    },
+    {
+      "function": "0x7ff61f3ef910",
+      "site": "0x7ff61f3f043d",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtDuplicateObject"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xdb0f6eff",
+      "api_sources": [
+        "0x7ff61f3f0438"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f3f0433"
+      ]
+    },
+    {
+      "function": "0x7ff61f3f44b0",
+      "site": "0x7ff61f3f4ea2",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtDuplicateObject"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xdb0f6eff",
+      "api_sources": [
+        "0x7ff61f3f4e9d"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f3f4e98"
+      ]
+    },
+    {
+      "function": "0x7ff61f406360",
+      "site": "0x7ff61f4064ca",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtQueryObject"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x5085f750",
+      "api_sources": [
+        "0x7ff61f4064c5"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f4064c0"
+      ]
+    },
+    {
+      "function": "0x7ff61f409330",
+      "site": "0x7ff61f409d32",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtDuplicateObject"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xdb0f6eff",
+      "api_sources": [
+        "0x7ff61f409d2d"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f409d28"
+      ]
+    },
+    {
+      "function": "0x7ff61f40d250",
+      "site": "0x7ff61f40dbf3",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtDuplicateObject"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xdb0f6eff",
+      "api_sources": [
+        "0x7ff61f40dbee"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f40dbe9"
+      ]
+    },
+    {
+      "function": "0x7ff61f411f00",
+      "site": "0x7ff61f412a2f",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtDuplicateObject"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xdb0f6eff",
+      "api_sources": [
+        "0x7ff61f412a2a"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f412a25"
+      ]
+    },
+    {
+      "function": "0x7ff61f416aa0",
+      "site": "0x7ff61f417475",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtDuplicateObject"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xdb0f6eff",
+      "api_sources": [
+        "0x7ff61f417470"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f41746b"
+      ]
+    },
+    {
+      "function": "0x7ff61f423e70",
+      "site": "0x7ff61f42415a",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtTerminateThread"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x6e555827",
+      "api_sources": [
+        "0x7ff61f424155"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f424150"
+      ]
+    },
+    {
+      "function": "0x7ff61f446270",
+      "site": "0x7ff61f4469f4",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtQueryAttributesFile"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x8a039a04",
+      "api_sources": [
+        "0x7ff61f4469ef"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f4469ea"
+      ]
+    },
+    {
+      "function": "0x7ff61f4491b0",
+      "site": "0x7ff61f449889",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtDeleteFile"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xf6afd552",
+      "api_sources": [
+        "0x7ff61f449884"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f44987f"
+      ]
+    },
+    {
+      "function": "0x7ff61f44bc20",
+      "site": "0x7ff61f44c44a",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtSetInformationFile"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x6bde6e4a",
+      "api_sources": [
+        "0x7ff61f44c445"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f44c440"
+      ]
+    },
+    {
+      "function": "0x7ff61f44fc50",
+      "site": "0x7ff61f44ff2f",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtSetInformationFile"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x6bde6e4a",
+      "api_sources": [
+        "0x7ff61f44ff2a"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f44ff25"
+      ]
+    },
+    {
+      "function": "0x7ff61f452770",
+      "site": "0x7ff61f452942",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtQueryInformationFile"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xff41c180",
+      "api_sources": [
+        "0x7ff61f45293d"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f452938"
+      ]
+    },
+    {
+      "function": "0x7ff61f455320",
+      "site": "0x7ff61f456672",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtCreateFile"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x37d2deab",
+      "api_sources": [
+        "0x7ff61f45666d"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f456668"
+      ]
+    },
+    {
+      "function": "0x7ff61f4598a0",
+      "site": "0x7ff61f459d7d",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtSetInformationFile"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x6bde6e4a",
+      "api_sources": [
+        "0x7ff61f459d78"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f459d73"
+      ]
+    },
+    {
+      "function": "0x7ff61f45c280",
+      "site": "0x7ff61f45c5bc",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtQueryInformationFile"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xff41c180",
+      "api_sources": [
+        "0x7ff61f45c5b7"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f45c5b2"
+      ]
+    },
+    {
+      "function": "0x7ff61f45e8c0",
+      "site": "0x7ff61f45ebf2",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtQueryInformationFile"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xff41c180",
+      "api_sources": [
+        "0x7ff61f45ebed"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f45ebe8"
+      ]
+    },
+    {
+      "function": "0x7ff61f461000",
+      "site": "0x7ff61f4615e2",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtReadFile"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xabfc03f8",
+      "api_sources": [
+        "0x7ff61f4615dd"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f4615d8"
+      ]
+    },
+    {
+      "function": "0x7ff61f464180",
+      "site": "0x7ff61f4646d8",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtWriteFile"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x33cff6a6",
+      "api_sources": [
+        "0x7ff61f4646d3"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f4646ce"
+      ]
+    },
+    {
+      "function": "0x7ff61f4674a0",
+      "site": "0x7ff61f4677da",
+      "transfer": "call",
+      "resolver": "0x7ff61f27fa40",
+      "api_candidates": [
+        "ntdll.dll!NtQueryDirectoryFile"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x2f5efef9",
+      "api_sources": [
+        "0x7ff61f4677d5"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61f4677d0"
+      ]
+    },
+    {
+      "function": "0x7ff61fb42085",
+      "site": "0x7ff61fb42451",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "win32u.dll!NtUserQueryWindow"
+      ],
+      "module_candidates": [
+        "win32u.dll"
+      ],
+      "api_hash": "0x32f8ed33",
+      "api_sources": [
+        "0x7ff61fb42447"
+      ],
+      "module_hash": "0xd688095a",
+      "module_sources": [
+        "0x7ff61fb42442"
+      ]
+    },
+    {
+      "function": "0x7ff61fb49676",
+      "site": "0x7ff61fb4a910",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtDuplicateObject"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xdb0f6eff",
+      "api_sources": [
+        "0x7ff61fb4a906"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fb4a8fb"
+      ]
+    },
+    {
+      "function": "0x7ff61fb4ea42",
+      "site": "0x7ff61fb4f0fd",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtSetContextThread"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xe8712965",
+      "api_sources": [
+        "0x7ff61fb4f0f3"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fb4f0eb"
+      ]
+    },
+    {
+      "function": "0x7ff61fb57ef4",
+      "site": "0x7ff61fb58274",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtQuerySystemInformation"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x9ec93165",
+      "api_sources": [
+        "0x7ff61fb5826a"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fb58265"
+      ]
+    },
+    {
+      "function": "0x7ff61fb57ef4",
+      "site": "0x7ff61fb5ad40",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtQuerySystemInformation"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x9ec93165",
+      "api_sources": [
+        "0x7ff61fb5ad3b"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fb5ad34"
+      ]
+    },
+    {
+      "function": "0x7ff61fb63996",
+      "site": "0x7ff61fb63f6a",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtFreeVirtualMemory"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xe0e2dca3",
+      "api_sources": [
+        "0x7ff61fb63f60"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fb63f56"
+      ]
+    },
+    {
+      "function": "0x7ff61fb671cb",
+      "site": "0x7ff61fb6846d",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtDuplicateObject"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xdb0f6eff",
+      "api_sources": [
+        "0x7ff61fb68463"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fb6845e"
+      ]
+    },
+    {
+      "function": "0x7ff61fb671cb",
+      "site": "0x7ff61fb6bdd3",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtQueryInformationProcess"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xacf05ead",
+      "api_sources": [
+        "0x7ff61fb6bdc9"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fb6bdc4"
+      ]
+    },
+    {
+      "function": "0x7ff61fb6f8de",
+      "site": "0x7ff61fb6fe9f",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "win32u.dll!NtUserSetWindowDisplayAffinity"
+      ],
+      "module_candidates": [
+        "win32u.dll"
+      ],
+      "api_hash": "0x7908505c",
+      "api_sources": [
+        "0x7ff61fb6fe95"
+      ],
+      "module_hash": "0xd688095a",
+      "module_sources": [
+        "0x7ff61fb6fe86"
+      ]
+    },
+    {
+      "function": "0x7ff61fb6f8de",
+      "site": "0x7ff61fb75b84",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "win32u.dll!NtUserSetWindowDisplayAffinity"
+      ],
+      "module_candidates": [
+        "win32u.dll"
+      ],
+      "api_hash": "0x7908505c",
+      "api_sources": [
+        "0x7ff61fb75b7a"
+      ],
+      "module_hash": "0xd688095a",
+      "module_sources": [
+        "0x7ff61fb75b73"
+      ]
+    },
+    {
+      "function": "0x7ff61fb7a79f",
+      "site": "0x7ff61fb7ba34",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtDuplicateObject"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xdb0f6eff",
+      "api_sources": [
+        "0x7ff61fb7ba2a"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fb7ba19"
+      ]
+    },
+    {
+      "function": "0x7ff61fb7a79f",
+      "site": "0x7ff61fb7f495",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtQueryInformationProcess"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xacf05ead",
+      "api_sources": [
+        "0x7ff61fb7f48b"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fb7f481"
+      ]
+    },
+    {
+      "function": "0x7ff61fb9234b",
+      "site": "0x7ff61fb92838",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtSuspendThread"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xb8aea4ff",
+      "api_sources": [
+        "0x7ff61fb9282e"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fb92826"
+      ]
+    },
+    {
+      "function": "0x7ff61fb9c9c8",
+      "site": "0x7ff61fb9cd7a",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtAllocateVirtualMemory"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xe9423d16",
+      "api_sources": [
+        "0x7ff61fb9cd75"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fb9cd68"
+      ]
+    },
+    {
+      "function": "0x7ff61fbb3163",
+      "site": "0x7ff61fbb4429",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtDuplicateObject"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xdb0f6eff",
+      "api_sources": [
+        "0x7ff61fbb4424"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fbb441f"
+      ]
+    },
+    {
+      "function": "0x7ff61fbb8800",
+      "site": "0x7ff61fbb8c4e",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtQueryVirtualMemory"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xac2e171",
+      "api_sources": [
+        "0x7ff61fbb8c44"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fbb8c3f"
+      ]
+    },
+    {
+      "function": "0x7ff61fbbbd33",
+      "site": "0x7ff61fbbc031",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "win32u.dll!NtUserBuildHwndList"
+      ],
+      "module_candidates": [
+        "win32u.dll"
+      ],
+      "api_hash": "0x3296b783",
+      "api_sources": [
+        "0x7ff61fbbc027"
+      ],
+      "module_hash": "0xd688095a",
+      "module_sources": [
+        "0x7ff61fbbc022"
+      ]
+    },
+    {
+      "function": "0x7ff61fbbbd33",
+      "site": "0x7ff61fbbeb52",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "win32u.dll!NtUserBuildHwndList"
+      ],
+      "module_candidates": [],
+      "api_hash": "0x3296b783",
+      "api_sources": [
+        "0x7ff61fbbeb48"
+      ],
+      "module_unresolved": true
+    },
+    {
+      "function": "0x7ff61fbc260b",
+      "site": "0x7ff61fbc28a9",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtReadVirtualMemory"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x881620ef",
+      "api_sources": [
+        "0x7ff61fbc289f"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fbc289a"
+      ]
+    },
+    {
+      "function": "0x7ff61fbc5752",
+      "site": "0x7ff61fbc59dd",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtQueueApcThreadEx"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x7375bab7",
+      "api_sources": [
+        "0x7ff61fbc59d3"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fbc59ce"
+      ]
+    },
+    {
+      "function": "0x7ff61fbc8cc6",
+      "site": "0x7ff61fbc91ad",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtProtectVirtualMemory"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x5519086a",
+      "api_sources": [
+        "0x7ff61fbc91a8"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fbc91a3"
+      ]
+    },
+    {
+      "function": "0x7ff61fbcc21a",
+      "site": "0x7ff61fbcd6e1",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtDuplicateObject"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xdb0f6eff",
+      "api_sources": [
+        "0x7ff61fbcd6d7"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fbcd6d2"
+      ]
+    },
+    {
+      "function": "0x7ff61fbd32b3",
+      "site": "0x7ff61fbd3713",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtResumeThread"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x6b47a78f",
+      "api_sources": [
+        "0x7ff61fbd370e"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fbd3709"
+      ]
+    },
+    {
+      "function": "0x7ff61fbd8c66",
+      "site": "0x7ff61fbd903f",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "win32u.dll!NtUserQueryWindow"
+      ],
+      "module_candidates": [
+        "win32u.dll"
+      ],
+      "api_hash": "0x32f8ed33",
+      "api_sources": [
+        "0x7ff61fbd9035"
+      ],
+      "module_hash": "0xd688095a",
+      "module_sources": [
+        "0x7ff61fbd902d"
+      ]
+    },
+    {
+      "function": "0x7ff61fbdc7cd",
+      "site": "0x7ff61fbdcd61",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtFreeVirtualMemory"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xe0e2dca3",
+      "api_sources": [
+        "0x7ff61fbdcd57"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fbdcd50"
+      ]
+    },
+    {
+      "function": "0x7ff61fbdfdbc",
+      "site": "0x7ff61fbe012e",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtQueryInformationProcess"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xacf05ead",
+      "api_sources": [
+        "0x7ff61fbe0124"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fbe011a"
+      ]
+    },
+    {
+      "function": "0x7ff61fbeaf42",
+      "site": "0x7ff61fbeb33b",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtResumeThread"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x6b47a78f",
+      "api_sources": [
+        "0x7ff61fbeb331"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fbeb329"
+      ]
+    },
+    {
+      "function": "0x7ff61fbf2ea4",
+      "site": "0x7ff61fbf4240",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtDuplicateObject"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xdb0f6eff",
+      "api_sources": [
+        "0x7ff61fbf4236"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fbf4231"
+      ]
+    },
+    {
+      "function": "0x7ff61fbf8c6c",
+      "site": "0x7ff61fbf9103",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtQueryInformationThread"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x38272789",
+      "api_sources": [
+        "0x7ff61fbf90f9"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fbf90eb"
+      ]
+    },
+    {
+      "function": "0x7ff61fbfbf1a",
+      "site": "0x7ff61fbfc37a",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtOpenProcess"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xd2c79348",
+      "api_sources": [
+        "0x7ff61fbfc370"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fbfc35e"
+      ]
+    },
+    {
+      "function": "0x7ff61fbff3ca",
+      "site": "0x7ff61fbff850",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtCreateThreadEx"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x294754a7",
+      "api_sources": [
+        "0x7ff61fbff846"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fbff83c"
+      ]
+    },
+    {
+      "function": "0x7ff61fc028d5",
+      "site": "0x7ff61fc02d38",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtCreateThreadEx"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x294754a7",
+      "api_sources": [
+        "0x7ff61fc02d33"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fc02d22"
+      ]
+    },
+    {
+      "function": "0x7ff61fc028d5",
+      "site": "0x7ff61fc05a4a",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtQueryInformationThread"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x38272789",
+      "api_sources": [
+        "0x7ff61fc05a45"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fc05a40"
+      ]
+    },
+    {
+      "function": "0x7ff61fc1f44e",
+      "site": "0x7ff61fc1fa43",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtSetContextThread"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xe8712965",
+      "api_sources": [
+        "0x7ff61fc1fa39"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fc1fa2b"
+      ]
+    },
+    {
+      "function": "0x7ff61fc371a9",
+      "site": "0x7ff61fc375e8",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtOpenThread"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xbe967f84",
+      "api_sources": [
+        "0x7ff61fc375e3"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fc375de"
+      ]
+    },
+    {
+      "function": "0x7ff61fc3b5c9",
+      "site": "0x7ff61fc3b960",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtTerminateThread"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x6e555827",
+      "api_sources": [
+        "0x7ff61fc3b956"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fc3b94c"
+      ]
+    },
+    {
+      "function": "0x7ff61fc40fe9",
+      "site": "0x7ff61fc4139c",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtGetContextThread"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xda675b7c",
+      "api_sources": [
+        "0x7ff61fc41397"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fc4138d"
+      ]
+    },
+    {
+      "function": "0x7ff61fc47ed9",
+      "site": "0x7ff61fc483e6",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtClose"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x43dd5ad",
+      "api_sources": [
+        "0x7ff61fc483e1"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fc483d3"
+      ]
+    },
+    {
+      "function": "0x7ff61fc4e434",
+      "site": "0x7ff61fc4e90a",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "win32u.dll!NtUserGetClassName"
+      ],
+      "module_candidates": [
+        "win32u.dll"
+      ],
+      "api_hash": "0x9615bc1d",
+      "api_sources": [
+        "0x7ff61fc4e900"
+      ],
+      "module_hash": "0xd688095a",
+      "module_sources": [
+        "0x7ff61fc4e8f2"
+      ]
+    },
+    {
+      "function": "0x7ff61fb4645a",
+      "site": "0x7ff61fb467e3",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtAllocateVirtualMemory"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xe9423d16",
+      "api_sources": [
+        "0x7ff61fb467d9"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fb467d0"
+      ]
+    },
+    {
+      "function": "0x7ff61fbe34da",
+      "site": "0x7ff61fbe3ea1",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtQuerySystemInformation"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x9ec93165",
+      "api_sources": [
+        "0x7ff61fbe3e97"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fbe3e86"
+      ]
+    },
+    {
+      "function": "0x7ff61fbe34da",
+      "site": "0x7ff61fbe6b5a",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtQuerySystemInformation"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0x9ec93165",
+      "api_sources": [
+        "0x7ff61fbe6b55"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fbe6b4a"
+      ]
+    },
+    {
+      "function": "0x7ff61fc15709",
+      "site": "0x7ff61fc169d4",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtDuplicateObject"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xdb0f6eff",
+      "api_sources": [
+        "0x7ff61fc169ca"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fc169bf"
+      ]
+    },
+    {
+      "function": "0x7ff61fc15709",
+      "site": "0x7ff61fc1a419",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtQueryInformationProcess"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xacf05ead",
+      "api_sources": [
+        "0x7ff61fc1a40f"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fc1a40a"
+      ]
+    },
+    {
+      "function": "0x7ff61fc31575",
+      "site": "0x7ff61fc3199e",
+      "transfer": "call",
+      "resolver": "0x7ff61fb8415b",
+      "api_candidates": [
+        "ntdll.dll!NtGetContextThread"
+      ],
+      "module_candidates": [
+        "ntdll.dll"
+      ],
+      "api_hash": "0xda675b7c",
+      "api_sources": [
+        "0x7ff61fc31994"
+      ],
+      "module_hash": "0x2f4d6c8a",
+      "module_sources": [
+        "0x7ff61fc31987"
+      ]
+    }
+  ]
+}

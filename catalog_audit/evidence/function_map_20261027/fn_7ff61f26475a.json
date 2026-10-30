@@ -1,0 +1,85 @@
+{
+  "va": "0x7ff61f26475a",
+  "rva": "0x5475a",
+  "name": "sub_7FF61F26475A",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f264762",
+  "chunks": [
+    [
+      "0x7ff61f26475a",
+      "0x7ff61f264762"
+    ]
+  ],
+  "chunk_bytes_sha256": "f6013107d768aae4d10623889bad8f4ebdf4e442fc4a4063abad09c0ce0b12bc",
+  "byte_count": 8,
+  "instructions": [
+    {
+      "va": "0x7ff61f26475a",
+      "text": "pop     rcx",
+      "bytes": "59"
+    },
+    {
+      "va": "0x7ff61f26475b",
+      "text": "push    r8",
+      "bytes": "4150"
+    },
+    {
+      "va": "0x7ff61f26475d",
+      "text": "call    sub_7FF61F3FF88D",
+      "bytes": "e82bb11900"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f26475d",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff61f3ff88d",
+        "rva": "0x1ef88d",
+        "name": "sub_7FF61F3FF88D",
+        "segment": ".text"
+      },
+      "function_start": "0x7ff61f3ff88d",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f264755",
+      "type": 21,
+      "code": true,
+      "owner": null
+    },
+    {
+      "from": "0x7ff61f28da81",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f28d810",
+        "rva": "0x7d810",
+        "name": "Exens_Updater_WaitPidAndSpawnInstaller",
+        "segment": ".text"
+      }
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 3,
+  "blocks": [
+    {
+      "start": "0x7ff61f26475a",
+      "end": "0x7ff61f264762",
+      "successors": [
+        "0x7ff61f264762"
+      ]
+    },
+    {
+      "start": "0x7ff61f264762",
+      "end": "0x7ff61f264762",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

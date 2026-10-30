@@ -1,0 +1,95 @@
+{
+  "va": "0x7ff61f21a586",
+  "rva": "0xa586",
+  "name": "sub_7FF61F21A586",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f21a58f",
+  "chunks": [
+    [
+      "0x7ff61f21a586",
+      "0x7ff61f21a58f"
+    ]
+  ],
+  "chunk_bytes_sha256": "314f1d4d4e3f8fbc47245a3beb5e3c00c19c4943f80556464d3b659fe919688a",
+  "byte_count": 9,
+  "instructions": [
+    {
+      "va": "0x7ff61f21a586",
+      "text": "push    rbx",
+      "bytes": "53"
+    },
+    {
+      "va": "0x7ff61f21a587",
+      "text": "call    sub_7FF61FABBD54",
+      "bytes": "e8c8178a00"
+    },
+    {
+      "va": "0x7ff61f21a58c",
+      "text": "xor     eax, eax",
+      "bytes": "31c0"
+    },
+    {
+      "va": "0x7ff61f21a58e",
+      "text": "retn",
+      "bytes": "c3"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f21a587",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff61fabbd54",
+        "rva": "0x8abd54",
+        "name": "sub_7FF61FABBD54",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff61fabbd54",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f21a581",
+      "type": 21,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f21a571",
+        "rva": "0xa571",
+        "name": "sub_7FF61F21A571",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61fbc2d9e",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61fbc260b",
+        "rva": "0x9b260b",
+        "name": "Exens_Mem_NtReadVirtualMemory",
+        "segment": ".nIq"
+      }
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 4,
+  "blocks": [
+    {
+      "start": "0x7ff61f21a586",
+      "end": "0x7ff61f21a58c",
+      "successors": [
+        "0x7ff61f21a58c"
+      ]
+    },
+    {
+      "start": "0x7ff61f21a58c",
+      "end": "0x7ff61f21a58f",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

@@ -1,0 +1,103 @@
+{
+  "va": "0x7ff61f2a9750",
+  "rva": "0x99750",
+  "name": "sub_7FF61F2A9750",
+  "segment": ".text",
+  "type": "__int64 __fastcall(__int64, __int64)",
+  "end_va": "0x7ff61f2a9755",
+  "chunks": [
+    [
+      "0x7ff61f2a9750",
+      "0x7ff61f2a9755"
+    ]
+  ],
+  "chunk_bytes_sha256": "05705ff88a810f576000d4f0ce669d75b91efaeee1657aafd30a116890eba696",
+  "byte_count": 5,
+  "instructions": [
+    {
+      "va": "0x7ff61f2a9750",
+      "text": "jmp     sub_7FF61FC3F99A",
+      "bytes": "e945629900"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f2a9750",
+      "kind": "jmp",
+      "target": {
+        "va": "0x7ff61fc3f99a",
+        "rva": "0xa2f99a",
+        "name": "sub_7FF61FC3F99A",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff61fc3f99a",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f2121b4",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f2114b0",
+        "rva": "0x14b0",
+        "name": "sub_7FF61F2114B0",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f37324e",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f373170",
+        "rva": "0x163170",
+        "name": "Exens_ProcInspector_EnumRemoteLdrModules",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f3d8a64",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f3d44e0",
+        "rva": "0x1c44e0",
+        "name": "sub_7FF61F3D44E0",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f9fb21c",
+      "type": 1,
+      "code": false,
+      "owner": null
+    },
+    {
+      "from": "0x7ff620ed9980",
+      "type": 1,
+      "code": false,
+      "owner": null
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 1,
+  "blocks": [
+    {
+      "start": "0x7ff61f2a9750",
+      "end": "0x7ff61f2a9755",
+      "successors": [
+        "0x7ff61fc3f99a"
+      ]
+    },
+    {
+      "start": "0x7ff61fc3f99a",
+      "end": "0x7ff61fc3f99a",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

@@ -1,0 +1,99 @@
+{
+  "va": "0x7ff61f2acf90",
+  "rva": "0x9cf90",
+  "name": "sub_7FF61F2ACF90",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f2acfa8",
+  "chunks": [
+    [
+      "0x7ff61f2acf90",
+      "0x7ff61f2acfa8"
+    ]
+  ],
+  "chunk_bytes_sha256": "d3693712e008e593106959dbd693f5de65e8d53a5d87ff9e158e107ad8b9133b",
+  "byte_count": 24,
+  "instructions": [
+    {
+      "va": "0x7ff61f2acf90",
+      "text": "pop     rsi",
+      "bytes": "5e"
+    },
+    {
+      "va": "0x7ff61f2acf91",
+      "text": "push    r11",
+      "bytes": "4153"
+    },
+    {
+      "va": "0x7ff61f2acf93",
+      "text": "push    r8",
+      "bytes": "4150"
+    },
+    {
+      "va": "0x7ff61f2acf95",
+      "text": "mov     r8, 680E010E600A1539h",
+      "bytes": "49b839150a600e010e68"
+    },
+    {
+      "va": "0x7ff61f2acf9f",
+      "text": "pushfq",
+      "bytes": "9c"
+    },
+    {
+      "va": "0x7ff61f2acfa0",
+      "text": "neg     r8d",
+      "bytes": "41f7d8"
+    },
+    {
+      "va": "0x7ff61f2acfa3",
+      "text": "call    sub_7FF6203388C8",
+      "bytes": "e820b90801"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f2acfa3",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff6203388c8",
+        "rva": "0x11288c8",
+        "name": "sub_7FF6203388C8",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff6203388c8",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f28dabe",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f28d810",
+        "rva": "0x7d810",
+        "name": "Exens_Updater_WaitPidAndSpawnInstaller",
+        "segment": ".text"
+      }
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 7,
+  "blocks": [
+    {
+      "start": "0x7ff61f2acf90",
+      "end": "0x7ff61f2acfa8",
+      "successors": [
+        "0x7ff61f2acfa8"
+      ]
+    },
+    {
+      "start": "0x7ff61f2acfa8",
+      "end": "0x7ff61f2acfa8",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

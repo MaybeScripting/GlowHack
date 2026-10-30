@@ -1,0 +1,117 @@
+{
+  "va": "0x7ff61f34d480",
+  "rva": "0x13d480",
+  "name": "sub_7FF61F34D480",
+  "chunks": [
+    [
+      "0x7ff61f34d480",
+      "0x7ff61f34d48c"
+    ]
+  ],
+  "chunk_bytes_sha256": "593762b72e24979f88da3d808bdc79ae0ee1c54ca736f63adf657597b007408f",
+  "instructions": [
+    {
+      "va": "0x7ff61f34d480",
+      "text": "call    near ptr sub_7FF61FF9513D",
+      "bytes": "e8b87cc400"
+    },
+    {
+      "va": "0x7ff61f34d485",
+      "text": "pop     rsi",
+      "bytes": "5e"
+    },
+    {
+      "va": "0x7ff61f34d486",
+      "text": "call    sub_7FF61F2691D0",
+      "bytes": "e845bdf1ff"
+    },
+    {
+      "va": "0x7ff61f34d48b",
+      "text": "int     3; Trap to Debugger",
+      "bytes": "cc"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff61f349608",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61ff31124"
+    },
+    {
+      "site": "0x7ff61f349e98",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61ff31124"
+    },
+    {
+      "site": "0x7ff61f34cb38",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61fe64a52"
+    },
+    {
+      "site": "0x7ff61f34d228",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61ff31124"
+    },
+    {
+      "site": "0x7ff61f34d388",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61f33a589"
+    },
+    {
+      "site": "0x7ff61fa12ca4",
+      "code": false,
+      "type": 1,
+      "owner": null
+    },
+    {
+      "site": "0x7ff620ee05f8",
+      "code": false,
+      "type": 1,
+      "owner": null
+    },
+    {
+      "site": "0x7ff620ee0604",
+      "code": false,
+      "type": 1,
+      "owner": null
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f34d480",
+      "target": "0x7ff61ff9513d",
+      "name": "sub_7FF61FF9513D",
+      "kind": "call"
+    },
+    {
+      "site": "0x7ff61f34d486",
+      "target": "0x7ff61f2691d0",
+      "name": "sub_7FF61F2691D0",
+      "kind": "call"
+    }
+  ],
+  "data_refs": [],
+  "pseudocode": {
+    "file": "fn_7ff61f34d480.c",
+    "sha256": "fb54878ea8824218810e75fa19fc72dd1d695f209a8ab497a7f411b641e91283",
+    "warnings": [
+      {
+        "ea": "0x7ff61f34d486",
+        "text": "positive sp value 10 has been found"
+      },
+      {
+        "ea": "0x7ff61f2691d0",
+        "text": "using guessed type __int64 __fastcall sub_7FF61F2691D0();"
+      },
+      {
+        "ea": "0x7ff61ff9513d",
+        "text": "using guessed type __int64 __fastcall __far sub_7FF61FF9513D();"
+      }
+    ]
+  }
+}

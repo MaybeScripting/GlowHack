@@ -1,0 +1,165 @@
+{
+  "va": "0x7ff61f3d0970",
+  "rva": "0x1c0970",
+  "name": "sub_7FF61F3D0970",
+  "chunks": [
+    [
+      "0x7ff61f3d0970",
+      "0x7ff61f3d09b5"
+    ]
+  ],
+  "chunk_bytes_sha256": "660f87aa31442d2b4c5f9ec518b8bfdf6970b05a74d47cfba5a5ed7fe853a069",
+  "instructions": [
+    {
+      "va": "0x7ff61f3d0970",
+      "text": "push    rsi",
+      "bytes": "56"
+    },
+    {
+      "va": "0x7ff61f3d0971",
+      "text": "push    rdi",
+      "bytes": "57"
+    },
+    {
+      "va": "0x7ff61f3d0972",
+      "text": "sub     rsp, 28h",
+      "bytes": "4883ec28"
+    },
+    {
+      "va": "0x7ff61f3d0976",
+      "text": "mov     rsi, rcx",
+      "bytes": "4889ce"
+    },
+    {
+      "va": "0x7ff61f3d0979",
+      "text": "movups  xmm0, xmmword ptr [rdx]",
+      "bytes": "0f1002"
+    },
+    {
+      "va": "0x7ff61f3d097c",
+      "text": "xorps   xmm1, xmm1",
+      "bytes": "0f57c9"
+    },
+    {
+      "va": "0x7ff61f3d097f",
+      "text": "movups  xmmword ptr [rdx], xmm1",
+      "bytes": "0f110a"
+    },
+    {
+      "va": "0x7ff61f3d0982",
+      "text": "mov     rdi, [rcx+8]",
+      "bytes": "488b7908"
+    },
+    {
+      "va": "0x7ff61f3d0986",
+      "text": "movups  xmmword ptr [rcx], xmm0",
+      "bytes": "0f1101"
+    },
+    {
+      "va": "0x7ff61f3d0989",
+      "text": "test    rdi, rdi",
+      "bytes": "4885ff"
+    },
+    {
+      "va": "0x7ff61f3d098c",
+      "text": "jz      short loc_7FF61F3D09AB",
+      "bytes": "741d"
+    },
+    {
+      "va": "0x7ff61f3d098e",
+      "text": "lock dec dword ptr [rdi+8]",
+      "bytes": "f0ff4f08"
+    },
+    {
+      "va": "0x7ff61f3d0992",
+      "text": "jnz     short loc_7FF61F3D09AB",
+      "bytes": "7517"
+    },
+    {
+      "va": "0x7ff61f3d0994",
+      "text": "mov     rax, [rdi]",
+      "bytes": "488b07"
+    },
+    {
+      "va": "0x7ff61f3d0997",
+      "text": "mov     rcx, rdi",
+      "bytes": "4889f9"
+    },
+    {
+      "va": "0x7ff61f3d099a",
+      "text": "call    qword ptr [rax]",
+      "bytes": "ff10"
+    },
+    {
+      "va": "0x7ff61f3d099c",
+      "text": "lock dec dword ptr [rdi+0Ch]",
+      "bytes": "f0ff4f0c"
+    },
+    {
+      "va": "0x7ff61f3d09a0",
+      "text": "jnz     short loc_7FF61F3D09AB",
+      "bytes": "7509"
+    },
+    {
+      "va": "0x7ff61f3d09a2",
+      "text": "mov     rax, [rdi]",
+      "bytes": "488b07"
+    },
+    {
+      "va": "0x7ff61f3d09a5",
+      "text": "mov     rcx, rdi",
+      "bytes": "4889f9"
+    },
+    {
+      "va": "0x7ff61f3d09a8",
+      "text": "call    qword ptr [rax+8]",
+      "bytes": "ff5008"
+    },
+    {
+      "va": "0x7ff61f3d09ab",
+      "text": "mov     rax, rsi",
+      "bytes": "4889f0"
+    },
+    {
+      "va": "0x7ff61f3d09ae",
+      "text": "add     rsp, 28h",
+      "bytes": "4883c428"
+    },
+    {
+      "va": "0x7ff61f3d09b2",
+      "text": "pop     rdi",
+      "bytes": "5f"
+    },
+    {
+      "va": "0x7ff61f3d09b3",
+      "text": "pop     rsi",
+      "bytes": "5e"
+    },
+    {
+      "va": "0x7ff61f3d09b4",
+      "text": "retn",
+      "bytes": "c3"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff61f3d05b7",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61f3d01b0"
+    },
+    {
+      "site": "0x7ff620ee6598",
+      "code": false,
+      "type": 1,
+      "owner": null
+    }
+  ],
+  "transfers": [],
+  "data_refs": [],
+  "pseudocode": {
+    "file": "fn_7ff61f3d0970.c",
+    "sha256": "c1a249b751bd5d050e8212c76e69d3a93d57802034649661a6155e416133db59",
+    "warnings": []
+  }
+}

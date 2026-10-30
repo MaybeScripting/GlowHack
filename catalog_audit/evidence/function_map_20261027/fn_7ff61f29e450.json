@@ -1,0 +1,197 @@
+{
+  "va": "0x7ff61f29e450",
+  "rva": "0x8e450",
+  "name": "sub_7FF61F29E450",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f29e473",
+  "chunks": [
+    [
+      "0x7ff61f29e450",
+      "0x7ff61f29e473"
+    ],
+    [
+      "0x7ff61f29e480",
+      "0x7ff61f29e494"
+    ]
+  ],
+  "chunk_bytes_sha256": "3a57d9506211c63809b44d907a07f2d6174f8a141722b56fb53dfd9653a34651",
+  "byte_count": 55,
+  "instructions": [
+    {
+      "va": "0x7ff61f29e450",
+      "text": "push    rbp",
+      "bytes": "55"
+    },
+    {
+      "va": "0x7ff61f29e451",
+      "text": "sub     rsp, 30h",
+      "bytes": "4883ec30"
+    },
+    {
+      "va": "0x7ff61f29e455",
+      "text": "lea     rbp, [rsp+30h]",
+      "bytes": "488d6c2430"
+    },
+    {
+      "va": "0x7ff61f29e45a",
+      "text": "mov     [rbp+var_8], 0FFFFFFFFFFFFFFFEh",
+      "bytes": "48c745f8feffffff"
+    },
+    {
+      "va": "0x7ff61f29e462",
+      "text": "test    rcx, rcx",
+      "bytes": "4885c9"
+    },
+    {
+      "va": "0x7ff61f29e465",
+      "text": "jz      short loc_7FF61F29E46C",
+      "bytes": "7405"
+    },
+    {
+      "va": "0x7ff61f29e467",
+      "text": "call    sub_7FF61F874FC0",
+      "bytes": "e8546b5d00"
+    },
+    {
+      "va": "0x7ff61f29e46c",
+      "text": "nop",
+      "bytes": "90"
+    },
+    {
+      "va": "0x7ff61f29e46d",
+      "text": "add     rsp, 30h",
+      "bytes": "4883c430"
+    },
+    {
+      "va": "0x7ff61f29e471",
+      "text": "pop     rbp",
+      "bytes": "5d"
+    },
+    {
+      "va": "0x7ff61f29e472",
+      "text": "retn",
+      "bytes": "c3"
+    },
+    {
+      "va": "0x7ff61f29e480",
+      "text": "mov     [rsp-8+arg_8], rdx",
+      "bytes": "4889542410"
+    },
+    {
+      "va": "0x7ff61f29e485",
+      "text": "push    rbp",
+      "bytes": "55"
+    },
+    {
+      "va": "0x7ff61f29e486",
+      "text": "sub     rsp, 20h",
+      "bytes": "4883ec20"
+    },
+    {
+      "va": "0x7ff61f29e48a",
+      "text": "lea     rbp, [rdx+30h]",
+      "bytes": "488d6a30"
+    },
+    {
+      "va": "0x7ff61f29e48e",
+      "text": "call    loc_7FF61F7EBE74",
+      "bytes": "e8e1d95400"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f29e467",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff61f874fc0",
+        "rva": "0x664fc0",
+        "name": "sub_7FF61F874FC0",
+        "segment": ".text"
+      },
+      "function_start": "0x7ff61f874fc0",
+      "entry_matches": true,
+      "external_to_function": true
+    },
+    {
+      "site": "0x7ff61f29e48e",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff61f7ebe74",
+        "rva": "0x5dbe74",
+        "name": "loc_7FF61F7EBE74",
+        "segment": ".text"
+      },
+      "function_start": "0x7ff61f852cd4",
+      "entry_matches": false,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f295245",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f28d810",
+        "rva": "0x7d810",
+        "name": "Exens_Updater_WaitPidAndSpawnInstaller",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f9f8ae0",
+      "type": 1,
+      "code": false,
+      "owner": null
+    },
+    {
+      "from": "0x7ff620ed8ff0",
+      "type": 1,
+      "code": false,
+      "owner": null
+    },
+    {
+      "from": "0x7ff620ed8ffc",
+      "type": 1,
+      "code": false,
+      "owner": null
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 16,
+  "blocks": [
+    {
+      "start": "0x7ff61f29e450",
+      "end": "0x7ff61f29e467",
+      "successors": [
+        "0x7ff61f29e467",
+        "0x7ff61f29e46c"
+      ]
+    },
+    {
+      "start": "0x7ff61f29e467",
+      "end": "0x7ff61f29e46c",
+      "successors": []
+    },
+    {
+      "start": "0x7ff61f29e46c",
+      "end": "0x7ff61f29e46d",
+      "successors": [
+        "0x7ff61f29e46d"
+      ]
+    },
+    {
+      "start": "0x7ff61f29e46d",
+      "end": "0x7ff61f29e473",
+      "successors": []
+    },
+    {
+      "start": "0x7ff61f29e480",
+      "end": "0x7ff61f29e493",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

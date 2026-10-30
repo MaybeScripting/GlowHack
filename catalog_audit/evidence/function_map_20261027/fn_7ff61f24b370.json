@@ -1,0 +1,180 @@
+{
+  "va": "0x7ff61f24b370",
+  "rva": "0x3b370",
+  "name": "j_Exens_Proc_NtOpenProcess",
+  "segment": ".text",
+  "type": "__int64 __fastcall(_QWORD, _QWORD, _QWORD, _QWORD)",
+  "end_va": "0x7ff61f24b375",
+  "chunks": [
+    [
+      "0x7ff61f24b370",
+      "0x7ff61f24b375"
+    ]
+  ],
+  "chunk_bytes_sha256": "dce66fa87176da17aa01b8307b24553547ad79ca9a2dbd30d59e4ba810c3cffc",
+  "byte_count": 5,
+  "instructions": [
+    {
+      "va": "0x7ff61f24b370",
+      "text": "jmp     Exens_Proc_NtOpenProcess",
+      "bytes": "e9a50b9b00"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f24b370",
+      "kind": "jmp",
+      "target": {
+        "va": "0x7ff61fbfbf1a",
+        "rva": "0x9ebf1a",
+        "name": "Exens_Proc_NtOpenProcess",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff61fbfbf1a",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f3e6e2f",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f3e6d40",
+        "rva": "0x1d6d40",
+        "name": "Exens_HandleScan_NtDuplicateObject_0",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f3ead49",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f3eac60",
+        "rva": "0x1dac60",
+        "name": "Exens_HandleScan_NtDuplicateObject_1",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f3ee87b",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f3ee7d0",
+        "rva": "0x1de7d0",
+        "name": "Exens_OpenTargetProcess_WithPebCheck",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f3efb37",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f3ef910",
+        "rva": "0x1df910",
+        "name": "Exens_HandleScan_NtDuplicateObject_2",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f3f4595",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f3f44b0",
+        "rva": "0x1e44b0",
+        "name": "Exens_HandleScan_NtDuplicateObject_3",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f409427",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f409330",
+        "rva": "0x1f9330",
+        "name": "Exens_HandleScan_NtDuplicateObject_4",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f40d33d",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f40d250",
+        "rva": "0x1fd250",
+        "name": "Exens_HandleScan_NtDuplicateObject_5",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f410e6f",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f410dc0",
+        "rva": "0x200dc0",
+        "name": "sub_7FF61F410DC0",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f412129",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f411f00",
+        "rva": "0x201f00",
+        "name": "Exens_HandleScan_NtDuplicateObject_6",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f416b94",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f416aa0",
+        "rva": "0x206aa0",
+        "name": "Exens_HandleScan_NtDuplicateObject_7",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f9ec0ac",
+      "type": 1,
+      "code": false,
+      "owner": null
+    },
+    {
+      "from": "0x7ff620ed5c00",
+      "type": 1,
+      "code": false,
+      "owner": null
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 1,
+  "blocks": [
+    {
+      "start": "0x7ff61f24b370",
+      "end": "0x7ff61f24b375",
+      "successors": [
+        "0x7ff61fbfbf1a"
+      ]
+    },
+    {
+      "start": "0x7ff61fbfbf1a",
+      "end": "0x7ff61fbfbf1a",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

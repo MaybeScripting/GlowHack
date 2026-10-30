@@ -1,0 +1,66 @@
+{
+  "va": "0x7ff61f46cfed",
+  "rva": "0x25cfed",
+  "name": "sub_7FF61F46CFED",
+  "chunks": [
+    [
+      "0x7ff61f46cfed",
+      "0x7ff61f46cff8"
+    ]
+  ],
+  "chunk_bytes_sha256": "6543ae905647fd36dc03c848468860f2a32abea9f678ef7dce0c022588b41b9a",
+  "instructions": [
+    {
+      "va": "0x7ff61f46cfed",
+      "text": "call    sub_7FF61F3FC697",
+      "bytes": "e8a5f6f8ff"
+    },
+    {
+      "va": "0x7ff61f46cff2",
+      "text": "call    sub_7FF6202479C3",
+      "bytes": "e8cca9dd00"
+    },
+    {
+      "va": "0x7ff61f46cff7",
+      "text": "int     3; Trap to Debugger",
+      "bytes": "cc"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff61fabc86f",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61fabc45a"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f46cfed",
+      "target": "0x7ff61f3fc697",
+      "name": "sub_7FF61F3FC697",
+      "kind": "call"
+    },
+    {
+      "site": "0x7ff61f46cff2",
+      "target": "0x7ff6202479c3",
+      "name": "sub_7FF6202479C3",
+      "kind": "call"
+    }
+  ],
+  "data_refs": [],
+  "pseudocode": {
+    "file": "fn_7ff61f46cfed.c",
+    "sha256": "af31507183b8808f53124efb9fb018270d5c3323cab0a83cdf0f1fbce3edba81",
+    "warnings": [
+      {
+        "ea": "0x7ff61f3fc697",
+        "text": "using guessed type __int64 sub_7FF61F3FC697(void);"
+      },
+      {
+        "ea": "0x7ff6202479c3",
+        "text": "using guessed type __int64 sub_7FF6202479C3(void);"
+      }
+    ]
+  }
+}

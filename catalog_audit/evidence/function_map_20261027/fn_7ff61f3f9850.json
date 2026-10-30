@@ -1,0 +1,127 @@
+{
+  "va": "0x7ff61f3f9850",
+  "rva": "0x1e9850",
+  "name": "sub_7FF61F3F9850",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f3f9872",
+  "chunks": [
+    [
+      "0x7ff61f3f9850",
+      "0x7ff61f3f9872"
+    ]
+  ],
+  "chunk_bytes_sha256": "7c2ddec63baaaee96ef8664b2f6d666b6cd5062b8da671143c7f1e251d52c9c6",
+  "byte_count": 34,
+  "instructions": [
+    {
+      "va": "0x7ff61f3f9850",
+      "text": "push    rsi",
+      "bytes": "56"
+    },
+    {
+      "va": "0x7ff61f3f9851",
+      "text": "sub     rsp, 20h",
+      "bytes": "4883ec20"
+    },
+    {
+      "va": "0x7ff61f3f9855",
+      "text": "mov     rsi, rcx",
+      "bytes": "4889ce"
+    },
+    {
+      "va": "0x7ff61f3f9858",
+      "text": "test    edx, edx",
+      "bytes": "85d2"
+    },
+    {
+      "va": "0x7ff61f3f985a",
+      "text": "jz      short loc_7FF61F3F9869",
+      "bytes": "740d"
+    },
+    {
+      "va": "0x7ff61f3f985c",
+      "text": "mov     edx, 8",
+      "bytes": "ba08000000"
+    },
+    {
+      "va": "0x7ff61f3f9861",
+      "text": "mov     rcx, rsi",
+      "bytes": "4889f1"
+    },
+    {
+      "va": "0x7ff61f3f9864",
+      "text": "call    sub_7FF61F55F4AC",
+      "bytes": "e8435c1600"
+    },
+    {
+      "va": "0x7ff61f3f9869",
+      "text": "mov     rax, rsi",
+      "bytes": "4889f0"
+    },
+    {
+      "va": "0x7ff61f3f986c",
+      "text": "add     rsp, 20h",
+      "bytes": "4883c420"
+    },
+    {
+      "va": "0x7ff61f3f9870",
+      "text": "pop     rsi",
+      "bytes": "5e"
+    },
+    {
+      "va": "0x7ff61f3f9871",
+      "text": "retn",
+      "bytes": "c3"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f3f9864",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff61f55f4ac",
+        "rva": "0x34f4ac",
+        "name": "sub_7FF61F55F4AC",
+        "segment": ".text"
+      },
+      "function_start": "0x7ff61f55f4ac",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff620ee7eb8",
+      "type": 1,
+      "code": false,
+      "owner": null
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 12,
+  "blocks": [
+    {
+      "start": "0x7ff61f3f9850",
+      "end": "0x7ff61f3f985c",
+      "successors": [
+        "0x7ff61f3f985c",
+        "0x7ff61f3f9869"
+      ]
+    },
+    {
+      "start": "0x7ff61f3f985c",
+      "end": "0x7ff61f3f9869",
+      "successors": [
+        "0x7ff61f3f9869"
+      ]
+    },
+    {
+      "start": "0x7ff61f3f9869",
+      "end": "0x7ff61f3f9872",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 0
+}

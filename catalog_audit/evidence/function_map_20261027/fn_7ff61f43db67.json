@@ -1,0 +1,155 @@
+{
+  "va": "0x7ff61f43db67",
+  "rva": "0x22db67",
+  "name": "sub_7FF61F43DB67",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f43dba2",
+  "chunks": [
+    [
+      "0x7ff61f43db67",
+      "0x7ff61f43dba2"
+    ]
+  ],
+  "chunk_bytes_sha256": "d560e450c898a86b798c5191c5e279aa1f14a1c8ddcd87244306a13d0fe46a1d",
+  "byte_count": 59,
+  "instructions": [
+    {
+      "va": "0x7ff61f43db67",
+      "text": "push    rax",
+      "bytes": "50"
+    },
+    {
+      "va": "0x7ff61f43db68",
+      "text": "pushfq",
+      "bytes": "9c"
+    },
+    {
+      "va": "0x7ff61f43db69",
+      "text": "push    r9",
+      "bytes": "4151"
+    },
+    {
+      "va": "0x7ff61f43db6b",
+      "text": "mov     r9, 0F20309049CB95797h",
+      "bytes": "49b99757b99c040903f2"
+    },
+    {
+      "va": "0x7ff61f43db75",
+      "text": "add     r9d, r9d",
+      "bytes": "4503c9"
+    },
+    {
+      "va": "0x7ff61f43db78",
+      "text": "setle   r9b",
+      "bytes": "410f9ec1"
+    },
+    {
+      "va": "0x7ff61f43db7c",
+      "text": "lea     r9, [r9-5DCAC4DBh]",
+      "bytes": "4d8d8c21253b35a2"
+    },
+    {
+      "va": "0x7ff61f43db84",
+      "text": "call    sub_7FF620343474",
+      "bytes": "e8eb58f000"
+    },
+    {
+      "va": "0x7ff61f43db89",
+      "text": "mov     rdi, [rsp+18h+arg_28]",
+      "bytes": "488b7c2448"
+    },
+    {
+      "va": "0x7ff61f43db8e",
+      "text": "neg     [rsp+18h+arg_18]",
+      "bytes": "f75c2438"
+    },
+    {
+      "va": "0x7ff61f43db92",
+      "text": "setl    cl",
+      "bytes": "0f9cc1"
+    },
+    {
+      "va": "0x7ff61f43db95",
+      "text": "neg     [rsp+18h+arg_60]",
+      "bytes": "66f79c2480000000"
+    },
+    {
+      "va": "0x7ff61f43db9d",
+      "text": "call    sub_7FF62035AF3B",
+      "bytes": "e899d3f100"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f43db84",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff620343474",
+        "rva": "0x1133474",
+        "name": "sub_7FF620343474",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff620343474",
+      "entry_matches": true,
+      "external_to_function": true
+    },
+    {
+      "site": "0x7ff61f43db9d",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff62035af3b",
+        "rva": "0x114af3b",
+        "name": "sub_7FF62035AF3B",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff62035af3b",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f43db66",
+      "type": 21,
+      "code": true,
+      "owner": null
+    },
+    {
+      "from": "0x7ff61fb78631",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61fb6f8de",
+        "rva": "0x95f8de",
+        "name": "Exens_ScreenCapture_BypassDisplayAffinity_And_NtGdiBitBlt",
+        "segment": ".nIq"
+      }
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 13,
+  "blocks": [
+    {
+      "start": "0x7ff61f43db67",
+      "end": "0x7ff61f43db89",
+      "successors": [
+        "0x7ff61f43db89"
+      ]
+    },
+    {
+      "start": "0x7ff61f43db89",
+      "end": "0x7ff61f43dba2",
+      "successors": [
+        "0x7ff61f43dba2"
+      ]
+    },
+    {
+      "start": "0x7ff61f43dba2",
+      "end": "0x7ff61f43dba2",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

@@ -1,0 +1,5 @@
+void __noreturn sub_7FF61F23A95E()
+{
+  sub_7FF61F33AE53();
+  JUMPOUT(0x7FF61F23A970i64);
+}

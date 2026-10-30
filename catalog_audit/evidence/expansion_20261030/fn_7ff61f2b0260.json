@@ -1,0 +1,197 @@
+{
+  "va": "0x7ff61f2b0260",
+  "rva": "0xa0260",
+  "name": "sub_7FF61F2B0260",
+  "chunks": [
+    [
+      "0x7ff61f2b0260",
+      "0x7ff61f2b02af"
+    ]
+  ],
+  "chunk_bytes_sha256": "588b2db9da684d2e633a3c825bab4f66dceb55b7270ad4b4ab089fa6ef04f188",
+  "instructions": [
+    {
+      "va": "0x7ff61f2b0260",
+      "text": "push    rsi",
+      "bytes": "56"
+    },
+    {
+      "va": "0x7ff61f2b0261",
+      "text": "push    rdi",
+      "bytes": "57"
+    },
+    {
+      "va": "0x7ff61f2b0262",
+      "text": "sub     rsp, 28h",
+      "bytes": "4883ec28"
+    },
+    {
+      "va": "0x7ff61f2b0266",
+      "text": "mov     rsi, [rcx]",
+      "bytes": "488b31"
+    },
+    {
+      "va": "0x7ff61f2b0269",
+      "text": "test    rsi, rsi",
+      "bytes": "4885f6"
+    },
+    {
+      "va": "0x7ff61f2b026c",
+      "text": "jz      short loc_7FF61F2B02A7",
+      "bytes": "7439"
+    },
+    {
+      "va": "0x7ff61f2b026e",
+      "text": "mov     rdi, [rsi+8]",
+      "bytes": "488b7e08"
+    },
+    {
+      "va": "0x7ff61f2b0272",
+      "text": "test    rdi, rdi",
+      "bytes": "4885ff"
+    },
+    {
+      "va": "0x7ff61f2b0275",
+      "text": "jz      short loc_7FF61F2B0294",
+      "bytes": "741d"
+    },
+    {
+      "va": "0x7ff61f2b0277",
+      "text": "lock dec dword ptr [rdi+8]",
+      "bytes": "f0ff4f08"
+    },
+    {
+      "va": "0x7ff61f2b027b",
+      "text": "jnz     short loc_7FF61F2B0294",
+      "bytes": "7517"
+    },
+    {
+      "va": "0x7ff61f2b027d",
+      "text": "mov     rax, [rdi]",
+      "bytes": "488b07"
+    },
+    {
+      "va": "0x7ff61f2b0280",
+      "text": "mov     rcx, rdi",
+      "bytes": "4889f9"
+    },
+    {
+      "va": "0x7ff61f2b0283",
+      "text": "call    qword ptr [rax]",
+      "bytes": "ff10"
+    },
+    {
+      "va": "0x7ff61f2b0285",
+      "text": "lock dec dword ptr [rdi+0Ch]",
+      "bytes": "f0ff4f0c"
+    },
+    {
+      "va": "0x7ff61f2b0289",
+      "text": "jnz     short loc_7FF61F2B0294",
+      "bytes": "7509"
+    },
+    {
+      "va": "0x7ff61f2b028b",
+      "text": "mov     rax, [rdi]",
+      "bytes": "488b07"
+    },
+    {
+      "va": "0x7ff61f2b028e",
+      "text": "mov     rcx, rdi",
+      "bytes": "4889f9"
+    },
+    {
+      "va": "0x7ff61f2b0291",
+      "text": "call    qword ptr [rax+8]",
+      "bytes": "ff5008"
+    },
+    {
+      "va": "0x7ff61f2b0294",
+      "text": "mov     edx, 10h",
+      "bytes": "ba10000000"
+    },
+    {
+      "va": "0x7ff61f2b0299",
+      "text": "mov     rcx, rsi",
+      "bytes": "4889f1"
+    },
+    {
+      "va": "0x7ff61f2b029c",
+      "text": "add     rsp, 28h",
+      "bytes": "4883c428"
+    },
+    {
+      "va": "0x7ff61f2b02a0",
+      "text": "pop     rdi",
+      "bytes": "5f"
+    },
+    {
+      "va": "0x7ff61f2b02a1",
+      "text": "pop     rsi",
+      "bytes": "5e"
+    },
+    {
+      "va": "0x7ff61f2b02a2",
+      "text": "jmp     sub_7FF61F55F4AC",
+      "bytes": "e905f22a00"
+    },
+    {
+      "va": "0x7ff61f2b02a7",
+      "text": "nop",
+      "bytes": "90"
+    },
+    {
+      "va": "0x7ff61f2b02a8",
+      "text": "add     rsp, 28h",
+      "bytes": "4883c428"
+    },
+    {
+      "va": "0x7ff61f2b02ac",
+      "text": "pop     rdi",
+      "bytes": "5f"
+    },
+    {
+      "va": "0x7ff61f2b02ad",
+      "text": "pop     rsi",
+      "bytes": "5e"
+    },
+    {
+      "va": "0x7ff61f2b02ae",
+      "text": "retn",
+      "bytes": "c3"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff61f2af1c5",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61f2aadad"
+    },
+    {
+      "site": "0x7ff620ed9efc",
+      "code": false,
+      "type": 1,
+      "owner": null
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f2b02a2",
+      "target": "0x7ff61f55f4ac",
+      "name": "sub_7FF61F55F4AC",
+      "kind": "jmp"
+    }
+  ],
+  "data_refs": [],
+  "pseudocode": {
+    "file": "fn_7ff61f2b0260.c",
+    "sha256": "288ddb3ae82d3bf5ac866107eb2e1e1e5da7584c5ece6d12a56a1eb63c763098",
+    "warnings": [
+      {
+        "ea": "0x7ff61f55f4ac",
+        "text": "using guessed type __int64 __fastcall sub_7FF61F55F4AC(_QWORD);"
+      }
+    ]
+  }
+}

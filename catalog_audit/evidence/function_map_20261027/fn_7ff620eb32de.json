@@ -1,0 +1,92 @@
+{
+  "va": "0x7ff620eb32de",
+  "rva": "0x1ca32de",
+  "name": "TlsCallback_0_VMP",
+  "segment": ".$gN",
+  "type": null,
+  "end_va": "0x7ff620eb32f0",
+  "chunks": [
+    [
+      "0x7ff620eb32de",
+      "0x7ff620eb32f0"
+    ]
+  ],
+  "chunk_bytes_sha256": "6c4c552b6843fab7dff1c92f7c0dad89c95deaa404b21f0936153dbe325bdc1d",
+  "byte_count": 18,
+  "instructions": [
+    {
+      "va": "0x7ff620eb32de",
+      "text": "cmp     edx, 1",
+      "bytes": "81fa01000000"
+    },
+    {
+      "va": "0x7ff620eb32e4",
+      "text": "jnz     locret_7FF620EB32EF",
+      "bytes": "0f8505000000"
+    },
+    {
+      "va": "0x7ff620eb32ea",
+      "text": "jmp     loc_7FF620DF90C4",
+      "bytes": "e9d55df4ff"
+    },
+    {
+      "va": "0x7ff620eb32ef",
+      "text": "retn",
+      "bytes": "c3"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff620eb32ea",
+      "kind": "jmp",
+      "target": {
+        "va": "0x7ff620df90c4",
+        "rva": "0x1be90c4",
+        "name": "loc_7FF620DF90C4",
+        "segment": ".$gN"
+      },
+      "function_start": null,
+      "entry_matches": false,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff6203db0c0",
+      "type": 1,
+      "code": false,
+      "owner": null
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 4,
+  "blocks": [
+    {
+      "start": "0x7ff620eb32de",
+      "end": "0x7ff620eb32ea",
+      "successors": [
+        "0x7ff620eb32ea",
+        "0x7ff620eb32ef"
+      ]
+    },
+    {
+      "start": "0x7ff620eb32ea",
+      "end": "0x7ff620eb32ef",
+      "successors": [
+        "0x7ff620df90c4"
+      ]
+    },
+    {
+      "start": "0x7ff620eb32ef",
+      "end": "0x7ff620eb32f0",
+      "successors": []
+    },
+    {
+      "start": "0x7ff620df90c4",
+      "end": "0x7ff620df90c4",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 0
+}

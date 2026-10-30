@@ -1,0 +1,89 @@
+{
+  "va": "0x7ff61f39be9c",
+  "rva": "0x18be9c",
+  "name": "sub_7FF61F39BE9C",
+  "chunks": [
+    [
+      "0x7ff61f39be9c",
+      "0x7ff61f39beb9"
+    ]
+  ],
+  "chunk_bytes_sha256": "db37a0421bd9d0c5f3eb1c8abc56c2bff4bab8224aa478ac41ba737bba553c06",
+  "instructions": [
+    {
+      "va": "0x7ff61f39be9c",
+      "text": "push    rdi",
+      "bytes": "57"
+    },
+    {
+      "va": "0x7ff61f39be9d",
+      "text": "mov     rdi, 513CA104F823BE37h",
+      "bytes": "48bf37be23f804a13c51"
+    },
+    {
+      "va": "0x7ff61f39bea7",
+      "text": "push    r11",
+      "bytes": "4153"
+    },
+    {
+      "va": "0x7ff61f39bea9",
+      "text": "pushfq",
+      "bytes": "9c"
+    },
+    {
+      "va": "0x7ff61f39beaa",
+      "text": "mov     rsi, 3EB0EE2C6AAEC91Ah",
+      "bytes": "48be1ac9ae6a2ceeb03e"
+    },
+    {
+      "va": "0x7ff61f39beb4",
+      "text": "call    sub_7FF6202C7426",
+      "bytes": "e86db5f200"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff61f39be97",
+      "code": true,
+      "type": 21,
+      "owner": "0x7ff61f39be28"
+    },
+    {
+      "site": "0x7ff6202d66d6",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff6202d66d2"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f39beb4",
+      "target": "0x7ff6202c7426",
+      "name": "sub_7FF6202C7426",
+      "kind": "call"
+    }
+  ],
+  "data_refs": [],
+  "pseudocode": {
+    "file": "fn_7ff61f39be9c.c",
+    "sha256": "dc362c511499c64a1d6d37e53bd74737821206b6a981e5ed6214e65cccedb410",
+    "warnings": [
+      {
+        "ea": "0x7ff61f39bea9",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      },
+      {
+        "ea": "0x7ff61f39bea7",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      },
+      {
+        "ea": "0x7ff61f39beb9",
+        "text": "using guessed type void __noreturn sub_7FF61F39BEB9(void);"
+      },
+      {
+        "ea": "0x7ff6202c7426",
+        "text": "using guessed type __int64 sub_7FF6202C7426(void);"
+      }
+    ]
+  }
+}

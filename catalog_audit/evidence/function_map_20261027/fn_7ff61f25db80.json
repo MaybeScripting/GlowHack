@@ -1,0 +1,103 @@
+{
+  "va": "0x7ff61f25db80",
+  "rva": "0x4db80",
+  "name": "j_Exens_Mem_NtFreeVirtualMemory_1",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f25db85",
+  "chunks": [
+    [
+      "0x7ff61f25db80",
+      "0x7ff61f25db85"
+    ]
+  ],
+  "chunk_bytes_sha256": "38dcdb3b51034cf48dea3f91500c683b8124efa5967eb8b3fc08db27fb14e52e",
+  "byte_count": 5,
+  "instructions": [
+    {
+      "va": "0x7ff61f25db80",
+      "text": "jmp     Exens_Mem_NtFreeVirtualMemory_1",
+      "bytes": "e948ec9700"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f25db80",
+      "kind": "jmp",
+      "target": {
+        "va": "0x7ff61fbdc7cd",
+        "rva": "0x9cc7cd",
+        "name": "Exens_Mem_NtFreeVirtualMemory_1",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff61fbdc7cd",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f3034c3",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f3034a0",
+        "rva": "0xf34a0",
+        "name": "sub_7FF61F3034A0",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f30350e",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f3034f0",
+        "rva": "0xf34f0",
+        "name": "sub_7FF61F3034F0",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f44c70a",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f44bc20",
+        "rva": "0x23bc20",
+        "name": "Exens_File_NtSetInformationFile_0",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f9ef0dc",
+      "type": 1,
+      "code": false,
+      "owner": null
+    },
+    {
+      "from": "0x7ff620ed6848",
+      "type": 1,
+      "code": false,
+      "owner": null
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 1,
+  "blocks": [
+    {
+      "start": "0x7ff61f25db80",
+      "end": "0x7ff61f25db85",
+      "successors": [
+        "0x7ff61fbdc7cd"
+      ]
+    },
+    {
+      "start": "0x7ff61fbdc7cd",
+      "end": "0x7ff61fbdc7cd",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

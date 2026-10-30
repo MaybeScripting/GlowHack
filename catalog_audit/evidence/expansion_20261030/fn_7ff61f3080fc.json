@@ -1,0 +1,101 @@
+{
+  "va": "0x7ff61f3080fc",
+  "rva": "0xf80fc",
+  "name": "sub_7FF61F3080FC",
+  "chunks": [
+    [
+      "0x7ff61f3080fc",
+      "0x7ff61f308118"
+    ]
+  ],
+  "chunk_bytes_sha256": "9d478e71dc7902a3dcacc6a43a694b1edfb657c4f9f3c4ef5e38d9a4e3ce640a",
+  "instructions": [
+    {
+      "va": "0x7ff61f3080fc",
+      "text": "mov     r15, rdi",
+      "bytes": "4c8bff"
+    },
+    {
+      "va": "0x7ff61f3080ff",
+      "text": "jbe     loc_7FF62018AED8",
+      "bytes": "0f86d32de800"
+    },
+    {
+      "va": "0x7ff61f308105",
+      "text": "add     qword ptr [rsp+0], 21D94h",
+      "bytes": "4881442400941d0200"
+    },
+    {
+      "va": "0x7ff61f30810e",
+      "text": "sub     dil, 1Bh",
+      "bytes": "4080ef1b"
+    },
+    {
+      "va": "0x7ff61f308112",
+      "text": "push    rbp",
+      "bytes": "55"
+    },
+    {
+      "va": "0x7ff61f308113",
+      "text": "call    sub_7FF61F34154B",
+      "bytes": "e833940300"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff61f3080f6",
+      "code": true,
+      "type": 21,
+      "owner": "0x7ff61f3080e3"
+    },
+    {
+      "site": "0x7ff62021f0d6",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff62021f0c0"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f308113",
+      "target": "0x7ff61f34154b",
+      "name": "sub_7FF61F34154B",
+      "kind": "call"
+    }
+  ],
+  "data_refs": [],
+  "pseudocode": {
+    "file": "fn_7ff61f3080fc.c",
+    "sha256": "f3bc9dd262739a4ae689b980a70b1b21a3e2b3caf6947d7619099e718bb57e3e",
+    "warnings": [
+      {
+        "ea": "0x7ff61f308113",
+        "text": "control flows out of bounds to 7FF61F308118"
+      },
+      {
+        "ea": "0x7ff61f3080ff",
+        "text": "control flows out of bounds to 7FF62018AED8"
+      },
+      {
+        "ea": "0x7ff61f308112",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      },
+      {
+        "ea": "0x7ff61f308105",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      },
+      {
+        "ea": "0x7ff61f3080ff",
+        "text": "variable 'v0' is possibly undefined"
+      },
+      {
+        "ea": "0x7ff61f3080ff",
+        "text": "variable 'v1' is possibly undefined"
+      },
+      {
+        "ea": "0x7ff61f34154b",
+        "text": "using guessed type __int64 sub_7FF61F34154B(void);"
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "va": "0x7ff61f43df58",
+  "rva": "0x22df58",
+  "name": "sub_7FF61F43DF58",
+  "segment": ".text",
+  "type": "void __fastcall __noreturn(_QWORD)",
+  "end_va": "0x7ff61f43df5e",
+  "chunks": [
+    [
+      "0x7ff61f43df58",
+      "0x7ff61f43df5e"
+    ]
+  ],
+  "chunk_bytes_sha256": "7d3c22ae5a0f2dfe11040320cd497508cf88144ea34bc635917c8f2f42548e73",
+  "byte_count": 6,
+  "instructions": [
+    {
+      "va": "0x7ff61f43df58",
+      "text": "push    rax",
+      "bytes": "50"
+    },
+    {
+      "va": "0x7ff61f43df59",
+      "text": "call    sub_7FF62023DA3B",
+      "bytes": "e8ddfadf00"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f43df59",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff62023da3b",
+        "rva": "0x102da3b",
+        "name": "sub_7FF62023DA3B",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff62023da3b",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61fb8f444",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61fb8415b",
+        "rva": "0x97415b",
+        "name": "Exens_ResolveSSN_FromCleanDiskOrKnownDlls",
+        "segment": ".nIq"
+      }
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 2,
+  "blocks": [
+    {
+      "start": "0x7ff61f43df58",
+      "end": "0x7ff61f43df5e",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

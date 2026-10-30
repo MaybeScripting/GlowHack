@@ -1,0 +1,174 @@
+{
+  "va": "0x7ff6202d1787",
+  "rva": "0x10c1787",
+  "name": "sub_7FF6202D1787",
+  "chunks": [
+    [
+      "0x7ff6202d1787",
+      "0x7ff6202d17df"
+    ]
+  ],
+  "chunk_bytes_sha256": "dbfcdb6266f73c7bd4b591011faf1f3245c6fc126542cb993ed9bb92336dd6f4",
+  "instructions": [
+    {
+      "va": "0x7ff6202d1787",
+      "text": "pop     rcx",
+      "bytes": "59"
+    },
+    {
+      "va": "0x7ff6202d1788",
+      "text": "push    r12",
+      "bytes": "4154"
+    },
+    {
+      "va": "0x7ff6202d178a",
+      "text": "pushfq",
+      "bytes": "9c"
+    },
+    {
+      "va": "0x7ff6202d178b",
+      "text": "mov     r12, 54197BB605892336h",
+      "bytes": "49bc36238905b67b1954"
+    },
+    {
+      "va": "0x7ff6202d1795",
+      "text": "lea     r12, [r12-4BF97DEDh]",
+      "bytes": "4d8da424138206b4"
+    },
+    {
+      "va": "0x7ff6202d179d",
+      "text": "lea     r12, [r12+r12+6FAE33BBh]",
+      "bytes": "4f8da424bb33ae6f"
+    },
+    {
+      "va": "0x7ff6202d17a5",
+      "text": "push    r15",
+      "bytes": "4157"
+    },
+    {
+      "va": "0x7ff6202d17a7",
+      "text": "call    loc_7FF61FAB86AE",
+      "bytes": "e8026f7eff"
+    },
+    {
+      "va": "0x7ff6202d17ac",
+      "text": "bswap   esi",
+      "bytes": "0fce"
+    },
+    {
+      "va": "0x7ff6202d17ae",
+      "text": "shl     byte ptr [rsp+10h+var_8], 0EFh",
+      "bytes": "c0642408ef"
+    },
+    {
+      "va": "0x7ff6202d17b3",
+      "text": "not     byte ptr [rsp+10h+var_8]",
+      "bytes": "f6542408"
+    },
+    {
+      "va": "0x7ff6202d17b7",
+      "text": "add     word ptr [rsp+10h+var_8], 3C3Fh",
+      "bytes": "66814424083f3c"
+    },
+    {
+      "va": "0x7ff6202d17be",
+      "text": "add     [rsp+10h+var_8], 0FFFFFFFF9A0388BAh",
+      "bytes": "4881442408ba88039a"
+    },
+    {
+      "va": "0x7ff6202d17c7",
+      "text": "mov     rsi, [rsp+10h+arg_0]",
+      "bytes": "488b742418"
+    },
+    {
+      "va": "0x7ff6202d17cc",
+      "text": "add     [rsp+10h+var_10], 0FFFFFFFFFF5C6B8Ah",
+      "bytes": "48814424008a6b5cff"
+    },
+    {
+      "va": "0x7ff6202d17d5",
+      "text": "shr     byte ptr [rsp+10h+var_8], 4Fh",
+      "bytes": "c06c24084f"
+    },
+    {
+      "va": "0x7ff6202d17da",
+      "text": "call    sub_7FF62034F308",
+      "bytes": "e829db0700"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff6202d1781",
+      "code": true,
+      "type": 21,
+      "owner": "0x7ff6202d1760"
+    },
+    {
+      "site": "0x7ff61f3246e5",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61f324690"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff6202d17a7",
+      "target": "0x7ff61fab86ae",
+      "name": "loc_7FF61FAB86AE",
+      "kind": "call"
+    },
+    {
+      "site": "0x7ff6202d17da",
+      "target": "0x7ff62034f308",
+      "name": "sub_7FF62034F308",
+      "kind": "call"
+    }
+  ],
+  "data_refs": [],
+  "pseudocode": {
+    "file": "fn_7ff6202d1787.c",
+    "sha256": "7a7efc1a2bd85b7e2470154dd7e54801b683cdc477528ab7653c58973d2289c0",
+    "warnings": [
+      {
+        "ea": "0x7ff6202d1788",
+        "text": "positive sp value 8 has been found"
+      },
+      {
+        "ea": "0x7ff6202d17da",
+        "text": "control flows out of bounds to 7FF6202D17DF"
+      },
+      {
+        "ea": "0x7ff6202d17a5",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      },
+      {
+        "ea": "0x7ff6202d178a",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      },
+      {
+        "ea": "0x7ff6202d1788",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      },
+      {
+        "ea": "0x7ff6202d17d5",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      },
+      {
+        "ea": "0x7ff6202d17cc",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      },
+      {
+        "ea": "0x7ff6202d17be",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      },
+      {
+        "ea": "0x7ff6202d17b7",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      },
+      {
+        "ea": "0x7ff6202d17b3",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      }
+    ]
+  }
+}

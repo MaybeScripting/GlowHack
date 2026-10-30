@@ -1,0 +1,285 @@
+{
+  "va": "0x7ff61f226300",
+  "rva": "0x16300",
+  "name": "sub_7FF61F226300",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f226341",
+  "chunks": [
+    [
+      "0x7ff61f226300",
+      "0x7ff61f226341"
+    ]
+  ],
+  "chunk_bytes_sha256": "53aa7db16f2dca4ab99619baeb22c722ec64986c091978c9f46d3a68835bfa9d",
+  "byte_count": 65,
+  "instructions": [
+    {
+      "va": "0x7ff61f226300",
+      "text": "push    rsi",
+      "bytes": "56"
+    },
+    {
+      "va": "0x7ff61f226301",
+      "text": "sub     rsp, 20h",
+      "bytes": "4883ec20"
+    },
+    {
+      "va": "0x7ff61f226305",
+      "text": "cmp     byte ptr [rcx+0B8h], 1",
+      "bytes": "80b9b800000001"
+    },
+    {
+      "va": "0x7ff61f22630c",
+      "text": "jnz     short loc_7FF61F22633A",
+      "bytes": "752c"
+    },
+    {
+      "va": "0x7ff61f22630e",
+      "text": "mov     rsi, [rcx+8]",
+      "bytes": "488b7108"
+    },
+    {
+      "va": "0x7ff61f226312",
+      "text": "test    rsi, rsi",
+      "bytes": "4885f6"
+    },
+    {
+      "va": "0x7ff61f226315",
+      "text": "jz      short loc_7FF61F22633A",
+      "bytes": "7423"
+    },
+    {
+      "va": "0x7ff61f226317",
+      "text": "lock dec dword ptr [rsi+8]",
+      "bytes": "f0ff4e08"
+    },
+    {
+      "va": "0x7ff61f22631b",
+      "text": "jnz     short loc_7FF61F22633A",
+      "bytes": "751d"
+    },
+    {
+      "va": "0x7ff61f22631d",
+      "text": "mov     rax, [rsi]",
+      "bytes": "488b06"
+    },
+    {
+      "va": "0x7ff61f226320",
+      "text": "mov     rcx, rsi",
+      "bytes": "4889f1"
+    },
+    {
+      "va": "0x7ff61f226323",
+      "text": "call    qword ptr [rax]",
+      "bytes": "ff10"
+    },
+    {
+      "va": "0x7ff61f226325",
+      "text": "lock dec dword ptr [rsi+0Ch]",
+      "bytes": "f0ff4e0c"
+    },
+    {
+      "va": "0x7ff61f226329",
+      "text": "jnz     short loc_7FF61F22633A",
+      "bytes": "750f"
+    },
+    {
+      "va": "0x7ff61f22632b",
+      "text": "mov     rax, [rsi]",
+      "bytes": "488b06"
+    },
+    {
+      "va": "0x7ff61f22632e",
+      "text": "mov     rcx, rsi",
+      "bytes": "4889f1"
+    },
+    {
+      "va": "0x7ff61f226331",
+      "text": "add     rsp, 20h",
+      "bytes": "4883c420"
+    },
+    {
+      "va": "0x7ff61f226335",
+      "text": "pop     rsi",
+      "bytes": "5e"
+    },
+    {
+      "va": "0x7ff61f226336",
+      "text": "jmp     qword ptr [rax+8]",
+      "bytes": "48ff6008"
+    },
+    {
+      "va": "0x7ff61f22633a",
+      "text": "nop",
+      "bytes": "90"
+    },
+    {
+      "va": "0x7ff61f22633b",
+      "text": "add     rsp, 20h",
+      "bytes": "4883c420"
+    },
+    {
+      "va": "0x7ff61f22633f",
+      "text": "pop     rsi",
+      "bytes": "5e"
+    },
+    {
+      "va": "0x7ff61f226340",
+      "text": "retn",
+      "bytes": "c3"
+    }
+  ],
+  "transfers": [],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f215a78",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f2114b0",
+        "rva": "0x14b0",
+        "name": "sub_7FF61F2114B0",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f216638",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f2114b0",
+        "rva": "0x14b0",
+        "name": "sub_7FF61F2114B0",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f2a4298",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61fb9601a",
+        "rva": "0x98601a",
+        "name": "Exens_PebWalk_FindRemoteModuleByName",
+        "segment": ".nIq"
+      }
+    },
+    {
+      "from": "0x7ff61f2a4628",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61fb9601a",
+        "rva": "0x98601a",
+        "name": "Exens_PebWalk_FindRemoteModuleByName",
+        "segment": ".nIq"
+      }
+    },
+    {
+      "from": "0x7ff61f374ac8",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f373170",
+        "rva": "0x163170",
+        "name": "Exens_ProcInspector_EnumRemoteLdrModules",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f374de8",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f373170",
+        "rva": "0x163170",
+        "name": "Exens_ProcInspector_EnumRemoteLdrModules",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f3e48d8",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f3d44e0",
+        "rva": "0x1c44e0",
+        "name": "sub_7FF61F3D44E0",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f3e4ba8",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f3d44e0",
+        "rva": "0x1c44e0",
+        "name": "sub_7FF61F3D44E0",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff620ed4370",
+      "type": 1,
+      "code": false,
+      "owner": null
+    }
+  ],
+  "indirect_transfers": [
+    {
+      "site": "0x7ff61f226323",
+      "kind": "call",
+      "text": "call    qword ptr [rax]",
+      "operand": "qword ptr [rax]"
+    }
+  ],
+  "instruction_count": 23,
+  "blocks": [
+    {
+      "start": "0x7ff61f226300",
+      "end": "0x7ff61f22630e",
+      "successors": [
+        "0x7ff61f22630e",
+        "0x7ff61f22633a"
+      ]
+    },
+    {
+      "start": "0x7ff61f22630e",
+      "end": "0x7ff61f226317",
+      "successors": [
+        "0x7ff61f226317",
+        "0x7ff61f22633a"
+      ]
+    },
+    {
+      "start": "0x7ff61f226317",
+      "end": "0x7ff61f22631d",
+      "successors": [
+        "0x7ff61f22631d",
+        "0x7ff61f22633a"
+      ]
+    },
+    {
+      "start": "0x7ff61f22631d",
+      "end": "0x7ff61f22632b",
+      "successors": [
+        "0x7ff61f22632b",
+        "0x7ff61f22633a"
+      ]
+    },
+    {
+      "start": "0x7ff61f22632b",
+      "end": "0x7ff61f22633a",
+      "successors": []
+    },
+    {
+      "start": "0x7ff61f22633a",
+      "end": "0x7ff61f226341",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

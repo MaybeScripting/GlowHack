@@ -1,0 +1,55 @@
+{
+  "va": "0x7ff61f2aa918",
+  "rva": "0x9a918",
+  "name": "sub_7FF61F2AA918",
+  "chunks": [
+    [
+      "0x7ff61f2aa918",
+      "0x7ff61f2aa926"
+    ]
+  ],
+  "chunk_bytes_sha256": "c7876c3c4cdf8f17b7b62174866b2216b950cc61be6a0466f6af4d05fe05bf83",
+  "instructions": [
+    {
+      "va": "0x7ff61f2aa918",
+      "text": "mov     qword ptr [rsp+0], 0FFFFFFFF81E6AC3Ah",
+      "bytes": "48c74424003aace681"
+    },
+    {
+      "va": "0x7ff61f2aa921",
+      "text": "call    loc_7FF61FB0CECD",
+      "bytes": "e8a7258600"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff6202ee175",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff6202ee175"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f2aa921",
+      "target": "0x7ff61fb0cecd",
+      "name": "loc_7FF61FB0CECD",
+      "kind": "call"
+    }
+  ],
+  "data_refs": [],
+  "pseudocode": {
+    "file": "fn_7ff61f2aa918.c",
+    "sha256": "23f2b12e0666139f0855ff349c11a70a135ef03740206afdd791a9a63a45b6fa",
+    "warnings": [
+      {
+        "ea": "0x7ff61f2aa918",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      },
+      {
+        "ea": "0x7ff61f2aa926",
+        "text": "using guessed type void __noreturn sub_7FF61F2AA926(void);"
+      }
+    ]
+  }
+}

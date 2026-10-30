@@ -1,0 +1,124 @@
+{
+  "va": "0x7ff61f3aa0f0",
+  "rva": "0x19a0f0",
+  "name": "sub_7FF61F3AA0F0",
+  "segment": ".text",
+  "type": "void __fastcall __noreturn(_QWORD)",
+  "end_va": "0x7ff61f3aa11a",
+  "chunks": [
+    [
+      "0x7ff61f3aa0f0",
+      "0x7ff61f3aa11a"
+    ]
+  ],
+  "chunk_bytes_sha256": "512d39dabcf115d29d17edc5efcecc550c63202371659dbc0929d7182d6ca086",
+  "byte_count": 42,
+  "instructions": [
+    {
+      "va": "0x7ff61f3aa0f0",
+      "text": "sub     rsp, 38h",
+      "bytes": "4883ec38"
+    },
+    {
+      "va": "0x7ff61f3aa0f4",
+      "text": "xorps   xmm0, xmm0",
+      "bytes": "0f57c0"
+    },
+    {
+      "va": "0x7ff61f3aa0f7",
+      "text": "movups  [rsp+38h+var_10], xmm0",
+      "bytes": "0f11442428"
+    },
+    {
+      "va": "0x7ff61f3aa0fc",
+      "text": "lea     rax, unk_7FF61F992200",
+      "bytes": "488d05fd805e00"
+    },
+    {
+      "va": "0x7ff61f3aa103",
+      "text": "mov     [rsp+38h+var_18], rax",
+      "bytes": "4889442420"
+    },
+    {
+      "va": "0x7ff61f3aa108",
+      "text": "lea     rdx, __TI2?AVbad_variant_access@std@@; throw info for 'class std::bad_variant_access'",
+      "bytes": "488d15a1a76600"
+    },
+    {
+      "va": "0x7ff61f3aa10f",
+      "text": "lea     rcx, [rsp+38h+var_18]",
+      "bytes": "488d4c2420"
+    },
+    {
+      "va": "0x7ff61f3aa114",
+      "text": "call    sub_7FF61F7EAA78",
+      "bytes": "e85f094400"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f3aa114",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff61f7eaa78",
+        "rva": "0x5daa78",
+        "name": "sub_7FF61F7EAA78",
+        "segment": ".text"
+      },
+      "function_start": "0x7ff61f7eaa78",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [
+    {
+      "site": "0x7ff61f3aa0fc",
+      "target": {
+        "va": "0x7ff61f992200",
+        "rva": "0x782200",
+        "name": "unk_7FF61F992200",
+        "segment": ".rdata"
+      },
+      "string": null
+    },
+    {
+      "site": "0x7ff61f3aa108",
+      "target": {
+        "va": "0x7ff61fa148b0",
+        "rva": "0x8048b0",
+        "name": "__TI2?AVbad_variant_access@std@@",
+        "segment": ".rdata"
+      },
+      "string": null
+    }
+  ],
+  "callers": [
+    {
+      "from": "0x7ff61f358dd8",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f3578a0",
+        "rva": "0x1478a0",
+        "name": "Exens_RegistryAndRegexScanner",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff620ee5158",
+      "type": 1,
+      "code": false,
+      "owner": null
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 8,
+  "blocks": [
+    {
+      "start": "0x7ff61f3aa0f0",
+      "end": "0x7ff61f3aa119",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

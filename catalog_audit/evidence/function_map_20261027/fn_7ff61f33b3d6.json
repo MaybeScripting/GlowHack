@@ -1,0 +1,80 @@
+{
+  "va": "0x7ff61f33b3d6",
+  "rva": "0x12b3d6",
+  "name": "sub_7FF61F33B3D6",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f33b3dc",
+  "chunks": [
+    [
+      "0x7ff61f33b3d6",
+      "0x7ff61f33b3dc"
+    ]
+  ],
+  "chunk_bytes_sha256": "5258e297310b93ca520fbc7b989fe9bdcec04aef7e1faf30822bf102b0a477ae",
+  "byte_count": 6,
+  "instructions": [
+    {
+      "va": "0x7ff61f33b3d6",
+      "text": "push    rax",
+      "bytes": "50"
+    },
+    {
+      "va": "0x7ff61f33b3d7",
+      "text": "call    sub_7FF620343ABF",
+      "bytes": "e8e3860001"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f33b3d7",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff620343abf",
+        "rva": "0x1133abf",
+        "name": "sub_7FF620343ABF",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff620343abf",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f33b3d5",
+      "type": 21,
+      "code": true,
+      "owner": null
+    },
+    {
+      "from": "0x7ff61fb729ef",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61fb6f8de",
+        "rva": "0x95f8de",
+        "name": "Exens_ScreenCapture_BypassDisplayAffinity_And_NtGdiBitBlt",
+        "segment": ".nIq"
+      }
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 2,
+  "blocks": [
+    {
+      "start": "0x7ff61f33b3d6",
+      "end": "0x7ff61f33b3dc",
+      "successors": [
+        "0x7ff61f33b3dc"
+      ]
+    },
+    {
+      "start": "0x7ff61f33b3dc",
+      "end": "0x7ff61f33b3dc",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

@@ -1,0 +1,62 @@
+{
+  "va": "0x7ff61f367070",
+  "rva": "0x157070",
+  "name": "Exens_Window_GetDisplayAffinity",
+  "segment": ".text",
+  "type": "void()",
+  "end_va": "0x7ff61f367079",
+  "chunks": [
+    [
+      "0x7ff61f367070",
+      "0x7ff61f367079"
+    ]
+  ],
+  "chunk_bytes_sha256": "d60343226341be9435400615c75b6717ac5f6bdfbfb93a164bc390a5db532480",
+  "byte_count": 9,
+  "instructions": [
+    {
+      "va": "0x7ff61f367070",
+      "text": "add     rcx, 8",
+      "bytes": "4883c108"
+    },
+    {
+      "va": "0x7ff61f367074",
+      "text": "jmp     loc_7FF61F43ED50",
+      "bytes": "e9d77c0d00"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f367074",
+      "kind": "jmp",
+      "target": {
+        "va": "0x7ff61f43ed50",
+        "rva": "0x22ed50",
+        "name": "loc_7FF61F43ED50",
+        "segment": ".text"
+      },
+      "function_start": "0x7ff61f43ed35",
+      "entry_matches": false,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [],
+  "indirect_transfers": [],
+  "instruction_count": 2,
+  "blocks": [
+    {
+      "start": "0x7ff61f367070",
+      "end": "0x7ff61f367079",
+      "successors": [
+        "0x7ff61f43ed50"
+      ]
+    },
+    {
+      "start": "0x7ff61f43ed50",
+      "end": "0x7ff61f43ed50",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 0
+}

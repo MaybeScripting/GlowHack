@@ -1,0 +1,83 @@
+{
+  "va": "0x7ff61f437fc0",
+  "rva": "0x227fc0",
+  "name": "sub_7FF61F437FC0",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f437fc8",
+  "chunks": [
+    [
+      "0x7ff61f437fc0",
+      "0x7ff61f437fc8"
+    ]
+  ],
+  "chunk_bytes_sha256": "c4b8b7f1d35c02970a07c56306991e5a882a4c895d4cc6ac837dfa5d16a7e1cb",
+  "byte_count": 8,
+  "instructions": [
+    {
+      "va": "0x7ff61f437fc0",
+      "text": "pop     rdx",
+      "bytes": "5a"
+    },
+    {
+      "va": "0x7ff61f437fc1",
+      "text": "push    r15",
+      "bytes": "4157"
+    },
+    {
+      "va": "0x7ff61f437fc3",
+      "text": "call    sub_7FF620362642",
+      "bytes": "e87aa6f200"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f437fc3",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff620362642",
+        "rva": "0x1152642",
+        "name": "sub_7FF620362642",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff620362642",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f437fbb",
+      "type": 21,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f437f99",
+        "rva": "0x227f99",
+        "name": "sub_7FF61F437F99",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f40d3ed",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f40d250",
+        "rva": "0x1fd250",
+        "name": "Exens_HandleScan_NtDuplicateObject_5",
+        "segment": ".text"
+      }
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 3,
+  "blocks": [
+    {
+      "start": "0x7ff61f437fc0",
+      "end": "0x7ff61f437fc8",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

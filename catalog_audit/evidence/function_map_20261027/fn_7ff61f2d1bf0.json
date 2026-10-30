@@ -1,0 +1,269 @@
+{
+  "va": "0x7ff61f2d1bf0",
+  "rva": "0xc1bf0",
+  "name": "TlsCallback_2_CRTInit",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f2d647c",
+  "chunks": [
+    [
+      "0x7ff61f2d1bf0",
+      "0x7ff61f2d647c"
+    ]
+  ],
+  "chunk_bytes_sha256": "86d613558717229c3a8dcf86ef628d424abf37df0dc534d7f9b0ff8e77b53157",
+  "byte_count": 18572,
+  "instructions": [
+    {
+      "va": "0x7ff61f2d1bf0",
+      "text": "push    r15",
+      "bytes": "4157"
+    },
+    {
+      "va": "0x7ff61f2d1bf2",
+      "text": "push    r14",
+      "bytes": "4156"
+    },
+    {
+      "va": "0x7ff61f2d1bf4",
+      "text": "push    r13",
+      "bytes": "4155"
+    },
+    {
+      "va": "0x7ff61f2d1bf6",
+      "text": "push    r12",
+      "bytes": "4154"
+    },
+    {
+      "va": "0x7ff61f2d1bf8",
+      "text": "push    rsi",
+      "bytes": "56"
+    },
+    {
+      "va": "0x7ff61f2d1bf9",
+      "text": "push    rdi",
+      "bytes": "57"
+    },
+    {
+      "va": "0x7ff61f2d1bfa",
+      "text": "push    rbp",
+      "bytes": "55"
+    },
+    {
+      "va": "0x7ff61f2d1bfb",
+      "text": "push    rbx",
+      "bytes": "53"
+    },
+    {
+      "va": "0x7ff61f2d1bfc",
+      "text": "mov     eax, 2B08h",
+      "bytes": "b8082b0000"
+    },
+    {
+      "va": "0x7ff61f2d1c01",
+      "text": "call    __alloca_probe",
+      "bytes": "e8aa783000"
+    },
+    {
+      "va": "0x7ff61f2d1c06",
+      "text": "sub     rsp, rax",
+      "bytes": "4829c4"
+    },
+    {
+      "va": "0x7ff61f2d1c09",
+      "text": "cmp     edx, 1",
+      "bytes": "83fa01"
+    },
+    {
+      "va": "0x7ff61f2d1c0c",
+      "text": "jnz     loc_7FF61F2D6468",
+      "bytes": "0f8556480000"
+    },
+    {
+      "va": "0x7ff61f2d1c12",
+      "text": "lea     r14, [rsp+2B48h+var_2750]",
+      "bytes": "4c8db424f8030000"
+    },
+    {
+      "va": "0x7ff61f2d1c1a",
+      "text": "mov     rcx, r14",
+      "bytes": "4c89f1"
+    },
+    {
+      "va": "0x7ff61f2d1c1d",
+      "text": "call    cs:imp_KERNEL32__QueryPerformanceCounter",
+      "bytes": "ff1555746c00"
+    },
+    {
+      "va": "0x7ff61f2d1c23",
+      "text": "mov     esi, [rsp+2B48h+var_2750]",
+      "bytes": "8bb424f8030000"
+    },
+    {
+      "va": "0x7ff61f2d1c2a",
+      "text": "call    loc_7FF61FACDB58",
+      "bytes": "e829bf7f00"
+    },
+    {
+      "va": "0x7ff61f2d1c2f",
+      "text": "test    [rcx+0FF131C1h], ecx",
+      "bytes": "8589c131f10f"
+    },
+    {
+      "va": "0x7ff61f2d1c35",
+      "text": "xor     [rcx], esi",
+      "bytes": "3131"
+    },
+    {
+      "va": "0x7ff61f2d1c37",
+      "text": "enter   0FFFFFFFFFFFF84C7h, 24h",
+      "bytes": "c8c78424"
+    },
+    {
+      "va": "0x7ff61f2d1c3b",
+      "text": "add     al, 2Bh ; '+'",
+      "bytes": "042b"
+    },
+    {
+      "va": "0x7ff61f2d6468",
+      "text": "add     rsp, 2B08h",
+      "bytes": "4881c4082b0000"
+    },
+    {
+      "va": "0x7ff61f2d646f",
+      "text": "pop     rbx",
+      "bytes": "5b"
+    },
+    {
+      "va": "0x7ff61f2d6470",
+      "text": "pop     rbp",
+      "bytes": "5d"
+    },
+    {
+      "va": "0x7ff61f2d6471",
+      "text": "pop     rdi",
+      "bytes": "5f"
+    },
+    {
+      "va": "0x7ff61f2d6472",
+      "text": "pop     rsi",
+      "bytes": "5e"
+    },
+    {
+      "va": "0x7ff61f2d6473",
+      "text": "pop     r12",
+      "bytes": "415c"
+    },
+    {
+      "va": "0x7ff61f2d6475",
+      "text": "pop     r13",
+      "bytes": "415d"
+    },
+    {
+      "va": "0x7ff61f2d6477",
+      "text": "pop     r14",
+      "bytes": "415e"
+    },
+    {
+      "va": "0x7ff61f2d6479",
+      "text": "pop     r15",
+      "bytes": "415f"
+    },
+    {
+      "va": "0x7ff61f2d647b",
+      "text": "retn",
+      "bytes": "c3"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f2d1c01",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff61f5d94b0",
+        "rva": "0x3c94b0",
+        "name": "__alloca_probe",
+        "segment": ".text"
+      },
+      "function_start": "0x7ff61f5d94b0",
+      "entry_matches": true,
+      "external_to_function": true
+    },
+    {
+      "site": "0x7ff61f2d1c2a",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff61facdb58",
+        "rva": "0x8bdb58",
+        "name": "loc_7FF61FACDB58",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff61facda3d",
+      "entry_matches": false,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [
+    {
+      "site": "0x7ff61f2d1c1d",
+      "target": {
+        "va": "0x7ff61f999078",
+        "rva": "0x789078",
+        "name": "imp_KERNEL32__QueryPerformanceCounter",
+        "segment": ".rdata"
+      },
+      "string": null
+    }
+  ],
+  "callers": [
+    {
+      "from": "0x7ff6203db0d0",
+      "type": 1,
+      "code": false,
+      "owner": null
+    },
+    {
+      "from": "0x7ff620edb12c",
+      "type": 1,
+      "code": false,
+      "owner": null
+    }
+  ],
+  "indirect_transfers": [
+    {
+      "site": "0x7ff61f2d1c1d",
+      "kind": "call",
+      "text": "call    cs:imp_KERNEL32__QueryPerformanceCounter",
+      "operand": "cs:imp_KERNEL32__QueryPerformanceCounter"
+    }
+  ],
+  "instruction_count": 32,
+  "blocks": [
+    {
+      "start": "0x7ff61f2d1bf0",
+      "end": "0x7ff61f2d1c12",
+      "successors": [
+        "0x7ff61f2d1c12",
+        "0x7ff61f2d6468"
+      ]
+    },
+    {
+      "start": "0x7ff61f2d1c12",
+      "end": "0x7ff61f2d1c3d",
+      "successors": [
+        "0x7ff61f2d1c3d"
+      ]
+    },
+    {
+      "start": "0x7ff61f2d6468",
+      "end": "0x7ff61f2d647c",
+      "successors": []
+    },
+    {
+      "start": "0x7ff61f2d1c3d",
+      "end": "0x7ff61f2d1c3d",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 0
+}

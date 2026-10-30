@@ -1,0 +1,160 @@
+{
+  "va": "0x7ff61f31c3c7",
+  "rva": "0x10c3c7",
+  "name": "sub_7FF61F31C3C7",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f31c3f3",
+  "chunks": [
+    [
+      "0x7ff61f31c3c7",
+      "0x7ff61f31c3f3"
+    ]
+  ],
+  "chunk_bytes_sha256": "25a563a81087f13a11d2a47ca06be3e14efd2c5641a5e72f3d169de5c99fd383",
+  "byte_count": 44,
+  "instructions": [
+    {
+      "va": "0x7ff61f31c3c7",
+      "text": "pop     rax",
+      "bytes": "58"
+    },
+    {
+      "va": "0x7ff61f31c3c8",
+      "text": "push    r15",
+      "bytes": "4157"
+    },
+    {
+      "va": "0x7ff61f31c3ca",
+      "text": "mov     r15, 0ED90F43ED123D723h",
+      "bytes": "49bf23d723d13ef490ed"
+    },
+    {
+      "va": "0x7ff61f31c3d4",
+      "text": "pushfq",
+      "bytes": "9c"
+    },
+    {
+      "va": "0x7ff61f31c3d5",
+      "text": "neg     r15b",
+      "bytes": "41f6df"
+    },
+    {
+      "va": "0x7ff61f31c3d8",
+      "text": "push    r15",
+      "bytes": "4157"
+    },
+    {
+      "va": "0x7ff61f31c3da",
+      "text": "shl     [rsp+10h+var_10], 85h",
+      "bytes": "48c164240085"
+    },
+    {
+      "va": "0x7ff61f31c3e0",
+      "text": "not     dword ptr [rsp+10h+var_10]",
+      "bytes": "f7542400"
+    },
+    {
+      "va": "0x7ff61f31c3e4",
+      "text": "call    sub_7FF61F2A8220",
+      "bytes": "e837bef8ff"
+    },
+    {
+      "va": "0x7ff61f31c3e9",
+      "text": "sub     ch, ch",
+      "bytes": "28ed"
+    },
+    {
+      "va": "0x7ff61f31c3eb",
+      "text": "int     3; Trap to Debugger",
+      "bytes": "cc"
+    },
+    {
+      "va": "0x7ff61f31c3ec",
+      "text": "int     3; Trap to Debugger",
+      "bytes": "cc"
+    },
+    {
+      "va": "0x7ff61f31c3ed",
+      "text": "int     3; Trap to Debugger",
+      "bytes": "cc"
+    },
+    {
+      "va": "0x7ff61f31c3ee",
+      "text": "int     3; Trap to Debugger",
+      "bytes": "cc"
+    },
+    {
+      "va": "0x7ff61f31c3ef",
+      "text": "int     3; Trap to Debugger",
+      "bytes": "cc"
+    },
+    {
+      "va": "0x7ff61f31c3f0",
+      "text": "xor     eax, eax",
+      "bytes": "31c0"
+    },
+    {
+      "va": "0x7ff61f31c3f2",
+      "text": "retn",
+      "bytes": "c3"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f31c3e4",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff61f2a8220",
+        "rva": "0x98220",
+        "name": "sub_7FF61F2A8220",
+        "segment": ".text"
+      },
+      "function_start": "0x7ff61f2a8220",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f31c3c5",
+      "type": 21,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f31c3c0",
+        "rva": "0x10c3c0",
+        "name": "sub_7FF61F31C3C0",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f28d979",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f28d810",
+        "rva": "0x7d810",
+        "name": "Exens_Updater_WaitPidAndSpawnInstaller",
+        "segment": ".text"
+      }
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 17,
+  "blocks": [
+    {
+      "start": "0x7ff61f31c3c7",
+      "end": "0x7ff61f31c3eb",
+      "successors": [
+        "0x7ff61f31c3eb"
+      ]
+    },
+    {
+      "start": "0x7ff61f31c3eb",
+      "end": "0x7ff61f31c3f3",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

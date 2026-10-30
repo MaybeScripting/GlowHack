@@ -1,0 +1,158 @@
+{
+  "va": "0x7ff61f237984",
+  "rva": "0x27984",
+  "name": "sub_7FF61F237984",
+  "chunks": [
+    [
+      "0x7ff61f237984",
+      "0x7ff61f2379d3"
+    ]
+  ],
+  "chunk_bytes_sha256": "c9e8f830d91915576c50463b86cb26640673283180cb90955f7a68f89ddaff6a",
+  "instructions": [
+    {
+      "va": "0x7ff61f237984",
+      "text": "sub     r8w, 1628h",
+      "bytes": "664181e82816"
+    },
+    {
+      "va": "0x7ff61f23798a",
+      "text": "or      r8w, 1A7h",
+      "bytes": "664181c8a701"
+    },
+    {
+      "va": "0x7ff61f237990",
+      "text": "or      r8w, 671Eh",
+      "bytes": "664181c81e67"
+    },
+    {
+      "va": "0x7ff61f237996",
+      "text": "movzx   r8w, r8b",
+      "bytes": "66450fb6c0"
+    },
+    {
+      "va": "0x7ff61f23799b",
+      "text": "test    r8b, 0B7h",
+      "bytes": "41f6c0b7"
+    },
+    {
+      "va": "0x7ff61f23799f",
+      "text": "xchg    rbx, [rsp+arg_10]",
+      "bytes": "48875c2418"
+    },
+    {
+      "va": "0x7ff61f2379a4",
+      "text": "mov     r8b, 0Ch",
+      "bytes": "41b00c"
+    },
+    {
+      "va": "0x7ff61f2379a7",
+      "text": "jb      loc_7FF61F855047",
+      "bytes": "0f829ad66100"
+    },
+    {
+      "va": "0x7ff61f2379ad",
+      "text": "test    r8d, 5016F23Bh",
+      "bytes": "41f7c03bf21650"
+    },
+    {
+      "va": "0x7ff61f2379b4",
+      "text": "push    rdi",
+      "bytes": "57"
+    },
+    {
+      "va": "0x7ff61f2379b5",
+      "text": "mov     r8, [rsp+8+arg_8]",
+      "bytes": "4c8b442418"
+    },
+    {
+      "va": "0x7ff61f2379ba",
+      "text": "mov     [rsp+8+arg_8], rbx",
+      "bytes": "48895c2418"
+    },
+    {
+      "va": "0x7ff61f2379bf",
+      "text": "mov     rdi, 0B78FFAAFDA0A479Eh",
+      "bytes": "48bf9e470adaaffa8fb7"
+    },
+    {
+      "va": "0x7ff61f2379c9",
+      "text": "push    2BBA038Ah",
+      "bytes": "688a03ba2b"
+    },
+    {
+      "va": "0x7ff61f2379ce",
+      "text": "call    loc_7FF620263B91",
+      "bytes": "e8bec10201"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff61f23797e",
+      "code": true,
+      "type": 21,
+      "owner": "0x7ff61f237916"
+    },
+    {
+      "site": "0x7ff6202e2aa3",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff6202e2a95"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f2379ce",
+      "target": "0x7ff620263b91",
+      "name": "loc_7FF620263B91",
+      "kind": "call"
+    }
+  ],
+  "data_refs": [],
+  "pseudocode": {
+    "file": "fn_7ff61f237984.c",
+    "sha256": "76321456842979d8234df359c4e1adde2a36a7ffcea0f516f2a39482afa220e2",
+    "warnings": [
+      {
+        "ea": "0x7ff61f2379c9",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      },
+      {
+        "ea": "0x7ff61f2379b4",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      },
+      {
+        "ea": "0x7ff61f2379ba",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      },
+      {
+        "ea": "0x7ff61f23799f",
+        "text": "variable 'v11' is possibly undefined"
+      },
+      {
+        "ea": "0x7ff61f2379cf",
+        "text": "variable 'v13' is possibly undefined"
+      },
+      {
+        "ea": "0x7ff61f2379cf",
+        "text": "variable 'v12' is possibly undefined"
+      },
+      {
+        "ea": "0x7ff61f2379cf",
+        "text": "variable 'v14' is possibly undefined"
+      },
+      {
+        "ea": "0x7ff61f2379cf",
+        "text": "variable 'v15' is possibly undefined"
+      },
+      {
+        "ea": "0x7ff61f2379d3",
+        "text": "using guessed type __int64 __fastcall sub_7FF61F2379D3(_DWORD, _DWORD, _DWORD, _DWORD, _DWORD, __int64, _DWORD, _DWORD, _DWORD, _DWORD, __int64);"
+      },
+      {
+        "ea": "0x7ff620263b91",
+        "text": "using guessed type __int64 __fastcall sub_7FF620263B91();"
+      }
+    ]
+  }
+}

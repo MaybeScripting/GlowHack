@@ -1,0 +1,115 @@
+{
+  "va": "0x7ff61f46e1fe",
+  "rva": "0x25e1fe",
+  "name": "sub_7FF61F46E1FE",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f46e227",
+  "chunks": [
+    [
+      "0x7ff61f46e1fe",
+      "0x7ff61f46e227"
+    ]
+  ],
+  "chunk_bytes_sha256": "f73613873f00275852d2d960d5fc0180a3beb8d23d5e4732f0671c70783c17c6",
+  "byte_count": 41,
+  "instructions": [
+    {
+      "va": "0x7ff61f46e1fe",
+      "text": "push    rax",
+      "bytes": "50"
+    },
+    {
+      "va": "0x7ff61f46e1ff",
+      "text": "push    r11",
+      "bytes": "4153"
+    },
+    {
+      "va": "0x7ff61f46e201",
+      "text": "pushfq",
+      "bytes": "9c"
+    },
+    {
+      "va": "0x7ff61f46e202",
+      "text": "mov     r11, 2B1651102B15A7A1h",
+      "bytes": "49bba1a7152b1051162b"
+    },
+    {
+      "va": "0x7ff61f46e20c",
+      "text": "or      r11w, 0CD3Ch",
+      "bytes": "664181cb3ccd"
+    },
+    {
+      "va": "0x7ff61f46e212",
+      "text": "shr     r11d, 66h",
+      "bytes": "41c1eb66"
+    },
+    {
+      "va": "0x7ff61f46e216",
+      "text": "sub     r11d, 34920A8Bh",
+      "bytes": "4181eb8b0a9234"
+    },
+    {
+      "va": "0x7ff61f46e21d",
+      "text": "mov     rax, [rsp+18h]",
+      "bytes": "488b442418"
+    },
+    {
+      "va": "0x7ff61f46e222",
+      "text": "call    sub_7FF62022BB12",
+      "bytes": "e8ebd8db00"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f46e222",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff62022bb12",
+        "rva": "0x101bb12",
+        "name": "sub_7FF62022BB12",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff62022bb12",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f46e1f9",
+      "type": 21,
+      "code": true,
+      "owner": null
+    },
+    {
+      "from": "0x7ff61f2ff8cb",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f2fe2f0",
+        "rva": "0xee2f0",
+        "name": "Exens_ResolveExportByOrdinalOrHash",
+        "segment": ".text"
+      }
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 9,
+  "blocks": [
+    {
+      "start": "0x7ff61f46e1fe",
+      "end": "0x7ff61f46e227",
+      "successors": [
+        "0x7ff61f46e227"
+      ]
+    },
+    {
+      "start": "0x7ff61f46e227",
+      "end": "0x7ff61f46e227",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

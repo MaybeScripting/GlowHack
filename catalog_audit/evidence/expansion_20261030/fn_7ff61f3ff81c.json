@@ -1,0 +1,88 @@
+{
+  "va": "0x7ff61f3ff81c",
+  "rva": "0x1ef81c",
+  "name": "sub_7FF61F3FF81C",
+  "chunks": [
+    [
+      "0x7ff61f3ff81c",
+      "0x7ff61f3ff82f"
+    ]
+  ],
+  "chunk_bytes_sha256": "0a10d4b2f42d9bf25932f443e1c324c0361222ba74ce5bfac2cc5a20d53c2522",
+  "instructions": [
+    {
+      "va": "0x7ff61f3ff81c",
+      "text": "pop     rcx",
+      "bytes": "59"
+    },
+    {
+      "va": "0x7ff61f3ff81d",
+      "text": "push    r10",
+      "bytes": "4152"
+    },
+    {
+      "va": "0x7ff61f3ff81f",
+      "text": "pushfq",
+      "bytes": "9c"
+    },
+    {
+      "va": "0x7ff61f3ff820",
+      "text": "mov     r10, 0F1B0E28A0184323Eh",
+      "bytes": "49ba3e3284018ae2b0f1"
+    },
+    {
+      "va": "0x7ff61f3ff82a",
+      "text": "call    sub_7FF61FABCE11",
+      "bytes": "e8e2d56b00"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff61f3ff817",
+      "code": true,
+      "type": 21,
+      "owner": "0x7ff61f3ff7b5"
+    },
+    {
+      "site": "0x7ff61f7eaac9",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61f7eaa78"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f3ff82a",
+      "target": "0x7ff61fabce11",
+      "name": "sub_7FF61FABCE11",
+      "kind": "call"
+    }
+  ],
+  "data_refs": [],
+  "pseudocode": {
+    "file": "fn_7ff61f3ff81c.c",
+    "sha256": "79660051bf04a17b2aeff068893f472b99b05e18b522b4bb0261989351583ab9",
+    "warnings": [
+      {
+        "ea": "0x7ff61f3ff81d",
+        "text": "positive sp value 8 has been found"
+      },
+      {
+        "ea": "0x7ff61f3ff81f",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      },
+      {
+        "ea": "0x7ff61f3ff81d",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      },
+      {
+        "ea": "0x7ff61f3ff82f",
+        "text": "using guessed type __int64 __fastcall sub_7FF61F3FF82F();"
+      },
+      {
+        "ea": "0x7ff61fabce11",
+        "text": "using guessed type __int64 __fastcall sub_7FF61FABCE11();"
+      }
+    ]
+  }
+}

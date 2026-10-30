@@ -1,0 +1,116 @@
+{
+  "va": "0x7ff61f24531e",
+  "rva": "0x3531e",
+  "name": "sub_7FF61F24531E",
+  "chunks": [
+    [
+      "0x7ff61f24531e",
+      "0x7ff61f24536c"
+    ]
+  ],
+  "chunk_bytes_sha256": "5b557c8f70ed073d9839c408ded66cf8cae3d72c60227d5695f57a00f26bd3d2",
+  "instructions": [
+    {
+      "va": "0x7ff61f24531e",
+      "text": "mov     r8, 910C6B1BF21C4B3Ch",
+      "bytes": "49b83c4b1cf21b6b0c91"
+    },
+    {
+      "va": "0x7ff61f245328",
+      "text": "push    r14",
+      "bytes": "4156"
+    },
+    {
+      "va": "0x7ff61f24532a",
+      "text": "pushfq",
+      "bytes": "9c"
+    },
+    {
+      "va": "0x7ff61f24532b",
+      "text": "xor     r8d, 0D27B39Bh",
+      "bytes": "4181f09bb3270d"
+    },
+    {
+      "va": "0x7ff61f245332",
+      "text": "neg     r8",
+      "bytes": "49f7d8"
+    },
+    {
+      "va": "0x7ff61f245335",
+      "text": "mov     r8b, 36h ; '6'",
+      "bytes": "41b036"
+    },
+    {
+      "va": "0x7ff61f245338",
+      "text": "push    rcx",
+      "bytes": "51"
+    },
+    {
+      "va": "0x7ff61f245339",
+      "text": "add     qword ptr [rsp+18h], 0FFFFFFFFFFF90C2Ch",
+      "bytes": "48814424182c0cf9ff"
+    },
+    {
+      "va": "0x7ff61f245342",
+      "text": "call    sub_7FF61F39B5AC",
+      "bytes": "e865621500"
+    },
+    {
+      "va": "0x7ff61f245347",
+      "text": "xchg    rsi, [rsp+rbp*8+arg_30]",
+      "bytes": "4887b4ec38000000"
+    },
+    {
+      "va": "0x7ff61f24534f",
+      "text": "mov     r9, [rsp+rbp+arg_0]",
+      "bytes": "4c8b8c2c08000000"
+    },
+    {
+      "va": "0x7ff61f245357",
+      "text": "setnl   [rsp+rbp+arg_28]",
+      "bytes": "0f9d842c30000000"
+    },
+    {
+      "va": "0x7ff61f24535f",
+      "text": "cmp     [rsp+rbp*2+arg_28], 1Ah",
+      "bytes": "80bc6c300000001a"
+    },
+    {
+      "va": "0x7ff61f245367",
+      "text": "call    sub_7FF6202A63B8",
+      "bytes": "e84c100601"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff61f245319",
+      "code": true,
+      "type": 21,
+      "owner": "0x7ff61f2452e6"
+    },
+    {
+      "site": "0x7ff620359c34",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff620359c31"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f245342",
+      "target": "0x7ff61f39b5ac",
+      "name": "sub_7FF61F39B5AC",
+      "kind": "call"
+    },
+    {
+      "site": "0x7ff61f245367",
+      "target": "0x7ff6202a63b8",
+      "name": "sub_7FF6202A63B8",
+      "kind": "call"
+    }
+  ],
+  "data_refs": [],
+  "pseudocode": {
+    "error": "No pseudocode"
+  }
+}

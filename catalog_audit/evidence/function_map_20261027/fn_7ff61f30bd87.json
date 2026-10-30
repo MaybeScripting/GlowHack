@@ -1,0 +1,161 @@
+{
+  "va": "0x7ff61f30bd87",
+  "rva": "0xfbd87",
+  "name": "sub_7FF61F30BD87",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f30bdc1",
+  "chunks": [
+    [
+      "0x7ff61f30bd87",
+      "0x7ff61f30bdc1"
+    ]
+  ],
+  "chunk_bytes_sha256": "e5a3500378045a036be33461029825bbe7e9fd5db6a0ddadab28a4be1f10c08d",
+  "byte_count": 58,
+  "instructions": [
+    {
+      "va": "0x7ff61f30bd87",
+      "text": "push    rdx",
+      "bytes": "52"
+    },
+    {
+      "va": "0x7ff61f30bd88",
+      "text": "push    rcx",
+      "bytes": "51"
+    },
+    {
+      "va": "0x7ff61f30bd89",
+      "text": "pushfq",
+      "bytes": "9c"
+    },
+    {
+      "va": "0x7ff61f30bd8a",
+      "text": "mov     rcx, 0D0F270B4402289Ch",
+      "bytes": "48b99c2802440b270f0d"
+    },
+    {
+      "va": "0x7ff61f30bd94",
+      "text": "sub     cx, 0B623h",
+      "bytes": "6681e923b6"
+    },
+    {
+      "va": "0x7ff61f30bd99",
+      "text": "push    r14",
+      "bytes": "4156"
+    },
+    {
+      "va": "0x7ff61f30bd9b",
+      "text": "jle     loc_7FF6202B4AB1",
+      "bytes": "0f8e108dfa00"
+    },
+    {
+      "va": "0x7ff61f30bda1",
+      "text": "call    sub_7FF62030E8F9",
+      "bytes": "e8532b0001"
+    },
+    {
+      "va": "0x7ff61f30bda6",
+      "text": "mov     [rsp+20h+var_10], rdi",
+      "bytes": "48897c2410"
+    },
+    {
+      "va": "0x7ff61f30bdab",
+      "text": "push    r9",
+      "bytes": "4151"
+    },
+    {
+      "va": "0x7ff61f30bdad",
+      "text": "push    0FFFFFFFFA5A1BCA2h",
+      "bytes": "68a2bca1a5"
+    },
+    {
+      "va": "0x7ff61f30bdb2",
+      "text": "mov     r9, 0D50475B40AA423A3h",
+      "bytes": "49b9a323a40ab47504d5"
+    },
+    {
+      "va": "0x7ff61f30bdbc",
+      "text": "call    sub_7FF6201A9303",
+      "bytes": "e842d5e900"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f30bda1",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff62030e8f9",
+        "rva": "0x10fe8f9",
+        "name": "sub_7FF62030E8F9",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff62030e8f9",
+      "entry_matches": true,
+      "external_to_function": true
+    },
+    {
+      "site": "0x7ff61f30bdbc",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff6201a9303",
+        "rva": "0xf99303",
+        "name": "sub_7FF6201A9303",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff6201a9303",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f30bd86",
+      "type": 21,
+      "code": true,
+      "owner": null
+    },
+    {
+      "from": "0x7ff61fbb9393",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61fbb8800",
+        "rva": "0x9a8800",
+        "name": "Exens_Mem_NtQueryVirtualMemory",
+        "segment": ".nIq"
+      }
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 13,
+  "blocks": [
+    {
+      "start": "0x7ff61f30bd87",
+      "end": "0x7ff61f30bda1",
+      "successors": [
+        "0x7ff61f30bda1",
+        "0x7ff6202b4ab1"
+      ]
+    },
+    {
+      "start": "0x7ff61f30bda1",
+      "end": "0x7ff61f30bdc1",
+      "successors": [
+        "0x7ff61f30bdc1"
+      ]
+    },
+    {
+      "start": "0x7ff6202b4ab1",
+      "end": "0x7ff6202b4ab1",
+      "successors": []
+    },
+    {
+      "start": "0x7ff61f30bdc1",
+      "end": "0x7ff61f30bdc1",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

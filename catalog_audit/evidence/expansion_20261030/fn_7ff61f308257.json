@@ -1,0 +1,75 @@
+{
+  "va": "0x7ff61f308257",
+  "rva": "0xf8257",
+  "name": "sub_7FF61F308257",
+  "chunks": [
+    [
+      "0x7ff61f308257",
+      "0x7ff61f308271"
+    ]
+  ],
+  "chunk_bytes_sha256": "b5ae2020c942b9fe62d82fa07f8d10d7b49ccd340a5646edb1ff154feeea4508",
+  "instructions": [
+    {
+      "va": "0x7ff61f308257",
+      "text": "pushfq",
+      "bytes": "9c"
+    },
+    {
+      "va": "0x7ff61f308258",
+      "text": "add     qword ptr [rsp+8], 0FFFFFFFFFEFAEF46h",
+      "bytes": "488144240846effafe"
+    },
+    {
+      "va": "0x7ff61f308261",
+      "text": "xchg    rdi, [rsp+8+arg_0]",
+      "bytes": "48877c2410"
+    },
+    {
+      "va": "0x7ff61f308266",
+      "text": "push    [rsp+8+var_8]",
+      "bytes": "ff742400"
+    },
+    {
+      "va": "0x7ff61f30826a",
+      "text": "popfq",
+      "bytes": "9d"
+    },
+    {
+      "va": "0x7ff61f30826b",
+      "text": "lea     rsp, [rsp+8]",
+      "bytes": "488d642408"
+    },
+    {
+      "va": "0x7ff61f308270",
+      "text": "retn",
+      "bytes": "c3"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff61f308252",
+      "code": true,
+      "type": 21,
+      "owner": "0x7ff61f3081c2"
+    },
+    {
+      "site": "0x7ff62029447a",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff620294479"
+    }
+  ],
+  "transfers": [],
+  "data_refs": [],
+  "pseudocode": {
+    "file": "fn_7ff61f308257.c",
+    "sha256": "b01d00d53c95c6ead0d1d8c199c486fac5c19fa5401706947e13a0a08c1ccab8",
+    "warnings": [
+      {
+        "ea": "0x7ff61f308261",
+        "text": "variable 'v0' is possibly undefined"
+      }
+    ]
+  }
+}

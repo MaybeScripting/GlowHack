@@ -1,0 +1,103 @@
+{
+  "va": "0x7ff61f308274",
+  "rva": "0xf8274",
+  "name": "sub_7FF61F308274",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f30828a",
+  "chunks": [
+    [
+      "0x7ff61f308274",
+      "0x7ff61f30828a"
+    ]
+  ],
+  "chunk_bytes_sha256": "d6f6fca86cd4318f5909524bc8201bf7b67402aaaa5fe00ca244e318c3ef215b",
+  "byte_count": 22,
+  "instructions": [
+    {
+      "va": "0x7ff61f308274",
+      "text": "cmp     byte ptr [rcx+0B8h], 0",
+      "bytes": "80b9b800000000"
+    },
+    {
+      "va": "0x7ff61f30827b",
+      "text": "jz      loc_7FF61F21A58C",
+      "bytes": "0f840b23f1ff"
+    },
+    {
+      "va": "0x7ff61f308281",
+      "text": "mov     rax, [rcx+50h]",
+      "bytes": "488b4150"
+    },
+    {
+      "va": "0x7ff61f308285",
+      "text": "jmp     loc_7FF61F219CA9",
+      "bytes": "e91f1af1ff"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f308285",
+      "kind": "jmp",
+      "target": {
+        "va": "0x7ff61f219ca9",
+        "rva": "0x9ca9",
+        "name": "loc_7FF61F219CA9",
+        "segment": ".text"
+      },
+      "function_start": "0x7ff61f219c52",
+      "entry_matches": false,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f308273",
+      "type": 21,
+      "code": true,
+      "owner": null
+    },
+    {
+      "from": "0x7ff61f3b9970",
+      "type": 19,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f3b9970",
+        "rva": "0x1a9970",
+        "name": "Exens_ModInspector_GetSizeOfImage",
+        "segment": ".text"
+      }
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 4,
+  "blocks": [
+    {
+      "start": "0x7ff61f308274",
+      "end": "0x7ff61f308281",
+      "successors": [
+        "0x7ff61f308281",
+        "0x7ff61f21a58c"
+      ]
+    },
+    {
+      "start": "0x7ff61f308281",
+      "end": "0x7ff61f30828a",
+      "successors": [
+        "0x7ff61f219ca9"
+      ]
+    },
+    {
+      "start": "0x7ff61f21a58c",
+      "end": "0x7ff61f21a58c",
+      "successors": []
+    },
+    {
+      "start": "0x7ff61f219ca9",
+      "end": "0x7ff61f219ca9",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

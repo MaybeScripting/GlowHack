@@ -1,0 +1,188 @@
+{
+  "va": "0x7ff61f561aac",
+  "rva": "0x351aac",
+  "name": "sub_7FF61F561AAC",
+  "segment": ".text",
+  "type": "void __fastcall __noreturn(_QWORD)",
+  "end_va": "0x7ff61f561acf",
+  "chunks": [
+    [
+      "0x7ff61f561aac",
+      "0x7ff61f561acf"
+    ]
+  ],
+  "chunk_bytes_sha256": "9324d6bc7d9f37b7e74de03420c0e49d8b28b78373291f7d1b983d03cf9b404d",
+  "byte_count": 35,
+  "instructions": [
+    {
+      "va": "0x7ff61f561aac",
+      "text": "sub     rsp, 48h",
+      "bytes": "4883ec48"
+    },
+    {
+      "va": "0x7ff61f561ab0",
+      "text": "mov     rdx, rcx",
+      "bytes": "488bd1"
+    },
+    {
+      "va": "0x7ff61f561ab3",
+      "text": "lea     rcx, [rsp+48h+var_28]",
+      "bytes": "488d4c2420"
+    },
+    {
+      "va": "0x7ff61f561ab8",
+      "text": "call    sub_7FF61F561DB8",
+      "bytes": "e8fb020000"
+    },
+    {
+      "va": "0x7ff61f561abd",
+      "text": "lea     rdx, __TI3?AVout_of_range@std@@; throw info for 'class std::out_of_range'",
+      "bytes": "488d15dc5b4e00"
+    },
+    {
+      "va": "0x7ff61f561ac4",
+      "text": "lea     rcx, [rsp+48h+var_28]",
+      "bytes": "488d4c2420"
+    },
+    {
+      "va": "0x7ff61f561ac9",
+      "text": "call    sub_7FF61F7EAA78",
+      "bytes": "e8aa8f2800"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f561ab8",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff61f561db8",
+        "rva": "0x351db8",
+        "name": "sub_7FF61F561DB8",
+        "segment": ".text"
+      },
+      "function_start": "0x7ff61f561db8",
+      "entry_matches": true,
+      "external_to_function": true
+    },
+    {
+      "site": "0x7ff61f561ac9",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff61f7eaa78",
+        "rva": "0x5daa78",
+        "name": "sub_7FF61F7EAA78",
+        "segment": ".text"
+      },
+      "function_start": "0x7ff61f7eaa78",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [
+    {
+      "site": "0x7ff61f561abd",
+      "target": {
+        "va": "0x7ff61fa476a0",
+        "rva": "0x8376a0",
+        "name": "__TI3?AVout_of_range@std@@",
+        "segment": ".rdata"
+      },
+      "string": null
+    }
+  ],
+  "callers": [
+    {
+      "from": "0x7ff61f24e1ab",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f24e1a0",
+        "rva": "0x3e1a0",
+        "name": "sub_7FF61F24E1A0",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f25149b",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f251490",
+        "rva": "0x41490",
+        "name": "sub_7FF61F251490",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f35675b",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f356750",
+        "rva": "0x146750",
+        "name": "sub_7FF61F356750",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f4256eb",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f423e70",
+        "rva": "0x213e70",
+        "name": "Exens_Thread_NtTerminateThread_0",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f5859f2",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f5859d0",
+        "rva": "0x3759d0",
+        "name": "sub_7FF61F5859D0",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f587553",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f587548",
+        "rva": "0x377548",
+        "name": "sub_7FF61F587548",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f5c8d73",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f5c8d68",
+        "rva": "0x3b8d68",
+        "name": "sub_7FF61F5C8D68",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff620eee638",
+      "type": 1,
+      "code": false,
+      "owner": null
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 7,
+  "blocks": [
+    {
+      "start": "0x7ff61f561aac",
+      "end": "0x7ff61f561ace",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

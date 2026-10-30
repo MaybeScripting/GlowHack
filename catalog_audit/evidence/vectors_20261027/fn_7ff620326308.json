@@ -1,0 +1,66 @@
+{
+  "va": "0x7ff620326308",
+  "rva": "0x1116308",
+  "name": "sub_7FF620326308",
+  "chunks": [
+    [
+      "0x7ff620326308",
+      "0x7ff620326310"
+    ]
+  ],
+  "chunk_bytes_sha256": "d347698c386436009766cb9eaef9fe4381f5878626a327b53ad47d1334c994db",
+  "instructions": [
+    {
+      "va": "0x7ff620326308",
+      "text": "pop     rdi",
+      "bytes": "5f"
+    },
+    {
+      "va": "0x7ff620326309",
+      "text": "push    r13",
+      "bytes": "4155"
+    },
+    {
+      "va": "0x7ff62032630b",
+      "text": "call    loc_7FF620334FF0",
+      "bytes": "e8e0ec0000"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff620326303",
+      "code": true,
+      "type": 21,
+      "owner": "0x7ff6203262ad"
+    },
+    {
+      "site": "0x7ff61f324731",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61f324690"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff62032630b",
+      "target": "0x7ff620334ff0",
+      "name": "loc_7FF620334FF0",
+      "kind": "call"
+    }
+  ],
+  "data_refs": [],
+  "pseudocode": {
+    "file": "fn_7ff620326308.c",
+    "sha256": "18479d00882090adbbc15e68cb90b5de9cfbea9e27d972b70b7e0149f63412b4",
+    "warnings": [
+      {
+        "ea": "0x7ff620326309",
+        "text": "positive sp value 8 has been found"
+      },
+      {
+        "ea": "0x7ff620326309",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      }
+    ]
+  }
+}

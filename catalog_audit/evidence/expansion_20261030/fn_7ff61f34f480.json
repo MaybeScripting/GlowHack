@@ -1,0 +1,302 @@
+{
+  "va": "0x7ff61f34f480",
+  "rva": "0x13f480",
+  "name": "sub_7FF61F34F480",
+  "chunks": [
+    [
+      "0x7ff61f34f480",
+      "0x7ff61f34f4b8"
+    ]
+  ],
+  "chunk_bytes_sha256": "2b2ed7417717facb6f885ab9b9f2d1af907dc1d390dbad718cd549dd35758078",
+  "instructions": [
+    {
+      "va": "0x7ff61f34f480",
+      "text": "push    rsi",
+      "bytes": "56"
+    },
+    {
+      "va": "0x7ff61f34f481",
+      "text": "sub     rsp, 20h",
+      "bytes": "4883ec20"
+    },
+    {
+      "va": "0x7ff61f34f485",
+      "text": "mov     rsi, [rcx+8]",
+      "bytes": "488b7108"
+    },
+    {
+      "va": "0x7ff61f34f489",
+      "text": "test    rsi, rsi",
+      "bytes": "4885f6"
+    },
+    {
+      "va": "0x7ff61f34f48c",
+      "text": "jz      short loc_7FF61F34F4B1",
+      "bytes": "7423"
+    },
+    {
+      "va": "0x7ff61f34f48e",
+      "text": "lock dec dword ptr [rsi+8]",
+      "bytes": "f0ff4e08"
+    },
+    {
+      "va": "0x7ff61f34f492",
+      "text": "jnz     short loc_7FF61F34F4B1",
+      "bytes": "751d"
+    },
+    {
+      "va": "0x7ff61f34f494",
+      "text": "mov     rax, [rsi]",
+      "bytes": "488b06"
+    },
+    {
+      "va": "0x7ff61f34f497",
+      "text": "mov     rcx, rsi",
+      "bytes": "4889f1"
+    },
+    {
+      "va": "0x7ff61f34f49a",
+      "text": "call    qword ptr [rax]",
+      "bytes": "ff10"
+    },
+    {
+      "va": "0x7ff61f34f49c",
+      "text": "lock dec dword ptr [rsi+0Ch]",
+      "bytes": "f0ff4e0c"
+    },
+    {
+      "va": "0x7ff61f34f4a0",
+      "text": "jnz     short loc_7FF61F34F4B1",
+      "bytes": "750f"
+    },
+    {
+      "va": "0x7ff61f34f4a2",
+      "text": "mov     rax, [rsi]",
+      "bytes": "488b06"
+    },
+    {
+      "va": "0x7ff61f34f4a5",
+      "text": "mov     rcx, rsi",
+      "bytes": "4889f1"
+    },
+    {
+      "va": "0x7ff61f34f4a8",
+      "text": "add     rsp, 20h",
+      "bytes": "4883c420"
+    },
+    {
+      "va": "0x7ff61f34f4ac",
+      "text": "pop     rsi",
+      "bytes": "5e"
+    },
+    {
+      "va": "0x7ff61f34f4ad",
+      "text": "jmp     qword ptr [rax+8]",
+      "bytes": "48ff6008"
+    },
+    {
+      "va": "0x7ff61f34f4b1",
+      "text": "nop",
+      "bytes": "90"
+    },
+    {
+      "va": "0x7ff61f34f4b2",
+      "text": "add     rsp, 20h",
+      "bytes": "4883c420"
+    },
+    {
+      "va": "0x7ff61f34f4b6",
+      "text": "pop     rsi",
+      "bytes": "5e"
+    },
+    {
+      "va": "0x7ff61f34f4b7",
+      "text": "retn",
+      "bytes": "c3"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff61f348b28",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61fd98d46"
+    },
+    {
+      "site": "0x7ff61f348b78",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61fd98d46"
+    },
+    {
+      "site": "0x7ff61f348c18",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61fd98d46"
+    },
+    {
+      "site": "0x7ff61f348c68",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61fd98d46"
+    },
+    {
+      "site": "0x7ff61f348f48",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61fd98d46"
+    },
+    {
+      "site": "0x7ff61f349518",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61fd98d46"
+    },
+    {
+      "site": "0x7ff61f349908",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61fd98d46"
+    },
+    {
+      "site": "0x7ff61f349958",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61fd98d46"
+    },
+    {
+      "site": "0x7ff61f349d98",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61ff31124"
+    },
+    {
+      "site": "0x7ff61f34a3e8",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61ff31124"
+    },
+    {
+      "site": "0x7ff61f34a678",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61fd98d46"
+    },
+    {
+      "site": "0x7ff61f34acc8",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61ff31124"
+    },
+    {
+      "site": "0x7ff61f34b128",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61fe64a52"
+    },
+    {
+      "site": "0x7ff61f34b388",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61ff31124"
+    },
+    {
+      "site": "0x7ff61f34b3d8",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61ff31124"
+    },
+    {
+      "site": "0x7ff61f34b478",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61ff31124"
+    },
+    {
+      "site": "0x7ff61f34b4c8",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61ff31124"
+    },
+    {
+      "site": "0x7ff61f34b5b8",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61ff31124"
+    },
+    {
+      "site": "0x7ff61f34b608",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61ff31124"
+    },
+    {
+      "site": "0x7ff61f34b6a8",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61ff31124"
+    },
+    {
+      "site": "0x7ff61f34bae8",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61fe64a52"
+    },
+    {
+      "site": "0x7ff61f34bb38",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61fe64a52"
+    },
+    {
+      "site": "0x7ff61f34bbd8",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61fe64a52"
+    },
+    {
+      "site": "0x7ff61f34bc28",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61fe64a52"
+    },
+    {
+      "site": "0x7ff61f34bd18",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61fe64a52"
+    },
+    {
+      "site": "0x7ff61f34bd68",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61fe64a52"
+    },
+    {
+      "site": "0x7ff61f34be08",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61fe64a52"
+    },
+    {
+      "site": "0x7ff61f34c818",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61ff31124"
+    },
+    {
+      "site": "0x7ff620ee0880",
+      "code": false,
+      "type": 1,
+      "owner": null
+    }
+  ],
+  "transfers": [],
+  "data_refs": [],
+  "pseudocode": {
+    "file": "fn_7ff61f34f480.c",
+    "sha256": "ee5e82d66c669e8bb35490dd7edea946214561a2c6627a6fa72f4e56851ec274",
+    "warnings": []
+  }
+}

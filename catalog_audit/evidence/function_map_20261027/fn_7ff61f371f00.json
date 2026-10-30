@@ -1,0 +1,70 @@
+{
+  "va": "0x7ff61f371f00",
+  "rva": "0x161f00",
+  "name": "Exens_ProcInspector_ReadImagePathNameFromPeb",
+  "segment": ".text",
+  "type": "__int64 __fastcall(__int64, __int64)",
+  "end_va": "0x7ff61f371f05",
+  "chunks": [
+    [
+      "0x7ff61f371f00",
+      "0x7ff61f371f05"
+    ]
+  ],
+  "chunk_bytes_sha256": "5e262d158ca233c2b7eb2934b3a1145ca9928fe8db3ffe4b3b4c7d3c8430df6c",
+  "byte_count": 5,
+  "instructions": [
+    {
+      "va": "0x7ff61f371f00",
+      "text": "jmp     Exens_ProcInspector_ReadImagePathNameFromPeb_Impl",
+      "bytes": "e94e788e00"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f371f00",
+      "kind": "jmp",
+      "target": {
+        "va": "0x7ff61fc59753",
+        "rva": "0xa49753",
+        "name": "Exens_ProcInspector_ReadImagePathNameFromPeb_Impl",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff61fc59753",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61fa1af1c",
+      "type": 1,
+      "code": false,
+      "owner": null
+    },
+    {
+      "from": "0x7ff620ee27dc",
+      "type": 1,
+      "code": false,
+      "owner": null
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 1,
+  "blocks": [
+    {
+      "start": "0x7ff61f371f00",
+      "end": "0x7ff61f371f05",
+      "successors": [
+        "0x7ff61fc59753"
+      ]
+    },
+    {
+      "start": "0x7ff61fc59753",
+      "end": "0x7ff61fc59753",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 0
+}

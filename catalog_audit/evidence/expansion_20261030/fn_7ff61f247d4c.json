@@ -1,0 +1,106 @@
+{
+  "va": "0x7ff61f247d4c",
+  "rva": "0x37d4c",
+  "name": "sub_7FF61F247D4C",
+  "chunks": [
+    [
+      "0x7ff61f247d4c",
+      "0x7ff61f247d69"
+    ]
+  ],
+  "chunk_bytes_sha256": "e2cfe003590fd09f6772aa7a1abff3a9f59411cbe68e2642cc3a182398568a08",
+  "instructions": [
+    {
+      "va": "0x7ff61f247d4c",
+      "text": "push    r14",
+      "bytes": "4156"
+    },
+    {
+      "va": "0x7ff61f247d4e",
+      "text": "mov     r14, 0BA196E9B7C8F0A30h",
+      "bytes": "49be300a8f7c9b6e19ba"
+    },
+    {
+      "va": "0x7ff61f247d58",
+      "text": "push    r10",
+      "bytes": "4152"
+    },
+    {
+      "va": "0x7ff61f247d5a",
+      "text": "mov     r10, r14",
+      "bytes": "4d8bd6"
+    },
+    {
+      "va": "0x7ff61f247d5d",
+      "text": "not     r10",
+      "bytes": "49f7d2"
+    },
+    {
+      "va": "0x7ff61f247d60",
+      "text": "lea     rdx, [rdx+1]",
+      "bytes": "488d5201"
+    },
+    {
+      "va": "0x7ff61f247d64",
+      "text": "call    sub_7FF6202F07D9",
+      "bytes": "e8708a0a01"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff61f247d46",
+      "code": true,
+      "type": 21,
+      "owner": null
+    },
+    {
+      "site": "0x7ff61facdd94",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61facda3d"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f247d64",
+      "target": "0x7ff6202f07d9",
+      "name": "sub_7FF6202F07D9",
+      "kind": "call"
+    }
+  ],
+  "data_refs": [],
+  "pseudocode": {
+    "file": "fn_7ff61f247d4c.c",
+    "sha256": "59790858f6d09d342f17e1ea621d15eae67dc8b151a259c4f7b18732e846dc65",
+    "warnings": [
+      {
+        "ea": "0x7ff61f247d58",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      },
+      {
+        "ea": "0x7ff61f247d65",
+        "text": "variable 'v12' is possibly undefined"
+      },
+      {
+        "ea": "0x7ff61f247d65",
+        "text": "variable 'v11' is possibly undefined"
+      },
+      {
+        "ea": "0x7ff61f247d65",
+        "text": "variable 'v13' is possibly undefined"
+      },
+      {
+        "ea": "0x7ff61f247d65",
+        "text": "variable 'v14' is possibly undefined"
+      },
+      {
+        "ea": "0x7ff61f247d69",
+        "text": "using guessed type __int64 __fastcall sub_7FF61F247D69(_DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, _DWORD, char, __int64);"
+      },
+      {
+        "ea": "0x7ff6202f07d9",
+        "text": "using guessed type __int64 __fastcall sub_7FF6202F07D9(_QWORD, _QWORD);"
+      }
+    ]
+  }
+}

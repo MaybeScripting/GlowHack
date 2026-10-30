@@ -1,0 +1,230 @@
+{
+  "va": "0x7ff61f2955b0",
+  "rva": "0x855b0",
+  "name": "Exens_SetServiceStatus",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f295604",
+  "chunks": [
+    [
+      "0x7ff61f2955b0",
+      "0x7ff61f295604"
+    ]
+  ],
+  "chunk_bytes_sha256": "1e622b4e859d6d0f45325ee3b9aa9083a10ee00bfabd55fc1c049f5a18f86fe2",
+  "byte_count": 84,
+  "instructions": [
+    {
+      "va": "0x7ff61f2955b0",
+      "text": "push    rbp",
+      "bytes": "55"
+    },
+    {
+      "va": "0x7ff61f2955b1",
+      "text": "push    rsi",
+      "bytes": "56"
+    },
+    {
+      "va": "0x7ff61f2955b2",
+      "text": "push    rdi",
+      "bytes": "57"
+    },
+    {
+      "va": "0x7ff61f2955b3",
+      "text": "sub     rsp, 90h",
+      "bytes": "4881ec90000000"
+    },
+    {
+      "va": "0x7ff61f2955ba",
+      "text": "lea     rbp, [rsp+80h]",
+      "bytes": "488dac2480000000"
+    },
+    {
+      "va": "0x7ff61f2955c2",
+      "text": "mov     [rbp+20h+var_18], 0FFFFFFFFFFFFFFFEh",
+      "bytes": "48c74508feffffff"
+    },
+    {
+      "va": "0x7ff61f2955ca",
+      "text": "mov     rsi, rcx",
+      "bytes": "4889ce"
+    },
+    {
+      "va": "0x7ff61f2955cd",
+      "text": "mov     eax, [rbp+20h+arg_20]",
+      "bytes": "8b4550"
+    },
+    {
+      "va": "0x7ff61f2955d0",
+      "text": "mov     [rbp+20h+var_34], 10h",
+      "bytes": "c745ec10000000"
+    },
+    {
+      "va": "0x7ff61f2955d7",
+      "text": "mov     [rbp+20h+var_30], edx",
+      "bytes": "8955f0"
+    },
+    {
+      "va": "0x7ff61f2955da",
+      "text": "mov     [rbp+20h+var_24], 0",
+      "bytes": "c745fc00000000"
+    },
+    {
+      "va": "0x7ff61f2955e1",
+      "text": "mov     [rbp+20h+var_28], r8d",
+      "bytes": "448945f8"
+    },
+    {
+      "va": "0x7ff61f2955e5",
+      "text": "mov     [rbp+20h+var_1C], r9d",
+      "bytes": "44894d04"
+    },
+    {
+      "va": "0x7ff61f2955e9",
+      "text": "mov     [rbp+20h+var_20], eax",
+      "bytes": "894500"
+    },
+    {
+      "va": "0x7ff61f2955ec",
+      "text": "mov     [rbp+20h+var_2C], 1",
+      "bytes": "c745f401000000"
+    },
+    {
+      "va": "0x7ff61f2955f3",
+      "text": "mov     rcx, cs:g_ServiceContextPtr",
+      "bytes": "488b0d16667c00"
+    },
+    {
+      "va": "0x7ff61f2955fa",
+      "text": "lea     rdx, [rbp+20h+var_34]",
+      "bytes": "488d55ec"
+    },
+    {
+      "va": "0x7ff61f2955fe",
+      "text": "push    rbp",
+      "bytes": "55"
+    },
+    {
+      "va": "0x7ff61f2955ff",
+      "text": "call    sub_7FF61F279253",
+      "bytes": "e84f3cfeff"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f2955ff",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff61f279253",
+        "rva": "0x69253",
+        "name": "sub_7FF61F279253",
+        "segment": ".text"
+      },
+      "function_start": "0x7ff61f279253",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [
+    {
+      "site": "0x7ff61f2955f3",
+      "target": {
+        "va": "0x7ff61fa5bc10",
+        "rva": "0x84bc10",
+        "name": "g_ServiceContextPtr",
+        "segment": ".data"
+      },
+      "string": null
+    }
+  ],
+  "callers": [
+    {
+      "from": "0x7ff61f29a50e",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f29a270",
+        "rva": "0x8a270",
+        "name": "Exens_ServiceMain_And_CLI",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f29a578",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f29a270",
+        "rva": "0x8a270",
+        "name": "Exens_ServiceMain_And_CLI",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f29ae7f",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f29a270",
+        "rva": "0x8a270",
+        "name": "Exens_ServiceMain_And_CLI",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f29af1b",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f29a270",
+        "rva": "0x8a270",
+        "name": "Exens_ServiceMain_And_CLI",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f29afcb",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f29a270",
+        "rva": "0x8a270",
+        "name": "Exens_ServiceMain_And_CLI",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f29e4f0",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f29e4a0",
+        "rva": "0x8e4a0",
+        "name": "Exens_ServiceCtrlHandlerEx",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f9f6d58",
+      "type": 1,
+      "code": false,
+      "owner": null
+    },
+    {
+      "from": "0x7ff620ed8894",
+      "type": 1,
+      "code": false,
+      "owner": null
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 19,
+  "blocks": [
+    {
+      "start": "0x7ff61f2955b0",
+      "end": "0x7ff61f295604",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 0
+}

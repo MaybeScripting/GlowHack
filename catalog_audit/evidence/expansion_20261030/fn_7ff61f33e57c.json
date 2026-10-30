@@ -1,0 +1,64 @@
+{
+  "va": "0x7ff61f33e57c",
+  "rva": "0x12e57c",
+  "name": "sub_7FF61F33E57C",
+  "chunks": [
+    [
+      "0x7ff61f33e57c",
+      "0x7ff61f33e587"
+    ]
+  ],
+  "chunk_bytes_sha256": "f44324c20c47ee1573880b0c55a5249081dd207ae3fbbad3a3a55e24248cb6e1",
+  "instructions": [
+    {
+      "va": "0x7ff61f33e57c",
+      "text": "push    [rsp+arg_50]",
+      "bytes": "ff742458"
+    },
+    {
+      "va": "0x7ff61f33e580",
+      "text": "popfq",
+      "bytes": "9d"
+    },
+    {
+      "va": "0x7ff61f33e581",
+      "text": "lea     rsp, [rsp+68h]",
+      "bytes": "488d642468"
+    },
+    {
+      "va": "0x7ff61f33e586",
+      "text": "retn",
+      "bytes": "c3"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff61f33e576",
+      "code": true,
+      "type": 21,
+      "owner": null
+    },
+    {
+      "site": "0x7ff61fab372d",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61fab3720"
+    }
+  ],
+  "transfers": [],
+  "data_refs": [],
+  "pseudocode": {
+    "file": "fn_7ff61f33e57c.c",
+    "sha256": "984aa8b815a48dd7645b65998316ca45396d6f69a3be880965ad3bddc98276e3",
+    "warnings": [
+      {
+        "ea": "0x7ff61f33e586",
+        "text": "positive sp value 68 has been found"
+      },
+      {
+        "ea": "0x7ff61f33e580",
+        "text": "variable 'v0' is possibly undefined"
+      }
+    ]
+  }
+}

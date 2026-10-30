@@ -1,0 +1,81 @@
+{
+  "va": "0x7ff61f2d04c1",
+  "rva": "0xc04c1",
+  "name": "sub_7FF61F2D04C1",
+  "chunks": [
+    [
+      "0x7ff61f2d04c1",
+      "0x7ff61f2d04d7"
+    ]
+  ],
+  "chunk_bytes_sha256": "ceb8e09902ada03b8bf327c1333b95febdb68d8dce608bf3bcbe32c0088db6fc",
+  "instructions": [
+    {
+      "va": "0x7ff61f2d04c1",
+      "text": "push    rsi",
+      "bytes": "56"
+    },
+    {
+      "va": "0x7ff61f2d04c2",
+      "text": "pushfq",
+      "bytes": "9c"
+    },
+    {
+      "va": "0x7ff61f2d04c3",
+      "text": "mov     rsi, 5B9938935F045A38h",
+      "bytes": "48be385a045f9338995b"
+    },
+    {
+      "va": "0x7ff61f2d04cd",
+      "text": "not     rsi",
+      "bytes": "48f7d6"
+    },
+    {
+      "va": "0x7ff61f2d04d0",
+      "text": "call    loc_7FF61F3A3487",
+      "bytes": "e8b22f0d00"
+    },
+    {
+      "va": "0x7ff61f2d04d5",
+      "text": "iretd",
+      "bytes": "41cf"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff61f2d04bc",
+      "code": true,
+      "type": 21,
+      "owner": "0x7ff61f2d049d"
+    },
+    {
+      "site": "0x7ff61fc736f9",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61fc736f8"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f2d04d0",
+      "target": "0x7ff61f3a3487",
+      "name": "loc_7FF61F3A3487",
+      "kind": "call"
+    }
+  ],
+  "data_refs": [],
+  "pseudocode": {
+    "file": "fn_7ff61f2d04c1.c",
+    "sha256": "dd27e5989731ffd196a71059e26d6a81469857f1ccb265763b260f32bf176e1a",
+    "warnings": [
+      {
+        "ea": "0x7ff61f2d04d5",
+        "text": "control flows out of bounds to 7FF61F2D04D7"
+      },
+      {
+        "ea": "0x7ff61f2d04c2",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      }
+    ]
+  }
+}

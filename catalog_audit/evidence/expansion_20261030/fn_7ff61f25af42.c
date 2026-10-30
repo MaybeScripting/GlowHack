@@ -1,0 +1,5 @@
+void sub_7FF61F25AF42()
+{
+  sub_7FF620241304();
+  JUMPOUT(0x7FF61F25AF5Ai64);
+}

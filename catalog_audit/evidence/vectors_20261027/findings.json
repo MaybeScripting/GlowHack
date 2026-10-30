@@ -1,0 +1,434 @@
+{
+  "scope": "saved IDB only; no target execution observed",
+  "reviewed_notes": {
+    "0x7ff61f371f00": "Цепочка через 0x7FF61FC59753 к 0x7FF61FC2F59C выбирает descriptor +0x70 из прочитанного блока ProcessParameters. В проверенной x64-разметке это CommandLine; исходная метка ImagePathName не соответствует выбранному полю. Статический вывод, без выполнения службы.",
+    "0x7ff61f372650": "Цепочка через 0x7FF61FBD83D0 к 0x7FF61FC560BE выбирает descriptor +0x38 из блока ProcessParameters. В проверенной x64-разметке это CurrentDirectory.DosPath; исходная метка CommandLine не соответствует выбранному полю. Статический вывод, без выполнения службы.",
+    "0x7ff61fc59753": "Передаёт this+8 в 0x7FF61FC2F59C и переносит строковый Result. См. проверку descriptor +0x70 в COLLECTION-VECTORS-RU.md.",
+    "0x7ff61fbd83d0": "Передаёт this+8 в 0x7FF61FC560BE и переносит строковый Result. См. проверку descriptor +0x38 в COLLECTION-VECTORS-RU.md.",
+    "0x7ff61f375b50": "Вызывает backend +0x38 с class=0 и buffer_size=0x30; затем backend +0x18 читает 0x70 байт по полученному указателю, с проверкой полного размера. Это снимок PEB-префикса; отдельного чтения ProcessParameters в этом теле не найдено.",
+    "0x7ff61f376da0": "Аналогичный путь class=0 / buffer_size=0x30, затем чтение 0x3C байт и проверка полного размера. Имя Wow64 не доказывает выбор корректного PEB32 backend; живое выполнение не проверялось.",
+    "0x7ff61f3b9670": "Thunk к 0x7FF61FC5BE52: создаёт объект с кэшем PE-заголовков через 0x7FF61F3D01B0 и возвращает Result через второй аргумент. Это не простой getter базы модуля.",
+    "0x7ff61f3d01b0": "Читает удалённый PE-префикс, проверяет MZ, PE, optional magic 0x10B/0x20B, вычисляет границу section table и создаёт локальный кэш. SizeOfImage ограничен 0x40000000. Полного чтения всех страниц образа этим телом не установлено.",
+    "0x7ff61f366650": "Через 0x7FF61F43CD70 вызывает 0x7FF61FC1006C и копирует wide-строку. Inline-resolver нижнего тела подтверждает user32.dll!GetWindowTextW; вызов (HWND, buffer, 256). Доказательство включает модульный и экспортный CRC, а не старое имя.",
+    "0x7ff61f43cd70": "Thunk к 0x7FF61FC1006C; нижний inline-resolver выбирает user32.dll!GetWindowTextW. Сохранённый cache slot нулевой, но статическая цель холодной ветви установлена по CRC и передаче export VA в call r14.",
+    "0x7ff61f35a230": "HKLM-ветвь с аргументом доступа 0x20119 перечисляет subkeys, затем формирует device path и запрос с IOCTL 0x170002 / OID 0x01010101 / output_size=6. Это запрос permanent MAC по NDIS-константам SDK; шесть байт форматируются с ':'. Subkey path и тела защищённых API-переходников не раскрыты; выполнения нет.",
+    "0x7ff61f324690": "Четыре запроса HKLM/Windows NT/CurrentVersion: CurrentMajorVersionNumber, CurrentMinorVersionNumber, CurrentBuild, UBR; выходные u32 +0/+4/+8/+0xC. Все четыре status проверяются. Псевдокод теряет хвост UBR; доказательство — инструкции. Соответствует OS-контексту SDK 0.11.3.",
+    "0x7ff61f324800": "Формирует OS-контекст: name, kernel_version, version, build. Поле version получает major.minor.CurrentBuild, build получает UBR. Вызывается из 0x7FF61F31F5C0 и сохраняется под ключом os. Сопоставление с SDK 0.11.3; не отдельное правило сканирования.",
+    "0x7ff61f31f5c0": "Инициализирует контекст библиотеки: 0x31F8C4 вызывает сборщик OS, 0x31F8E0 сохраняет его под os. В том же теле собираются name=sentry.native и version=0.11.3. Это атрибуция библиотечного пути; сетевое отправление не наблюдалось.",
+    "0x7ff61fc560be": "Читает PEB-префикс 0x70 и ProcessParameters-префикс 0x88; выбирает Unicode descriptor +0x38, затем вызывает 0x7FF61F2A6B20. Выбранное поле соответствует CurrentDirectory.DosPath в проверенной x64-разметке.",
+    "0x7ff61fc2f59c": "Читает PEB-префикс 0x70 и ProcessParameters-префикс 0x88; выбирает Unicode descriptor +0x70, затем вызывает 0x7FF61F2A6B20. Выбранное поле соответствует CommandLine в проверенной x64-разметке.",
+    "0x7ff61f2a6b20": "Обрабатывает 64-bit Unicode descriptor: u16 Length, qword Buffer по +8; Length<=1 даёт пустой успех, иначе читает Length байт через backend +0x18, сравнивает returned bytes с Length и формирует строковый Result. Length измеряется в байтах.",
+    "0x7ff61fc1006c": "Подготавливает wide-buffer и разрешает user32.dll!GetWindowTextW: модульные compare 0x49A4A611 и экспортный compare 0x327AF579 проверяют CRC перед двумя последними XOR. Выбранный export VA передаётся в call r14 на 0x7FF61FC122AF с capacity=256. Выполнение не наблюдалось.",
+    "0x7ff61fc5be52": "Создаёт объект с локальным PE-кэшем через 0x7FF61F3D01B0, сохраняет Result во второй аргумент и выставляет byte +0x10. Исходный thunk GetBaseAddress не соответствует этому телу."
+  },
+  "vectors": [
+    {
+      "id": "remote_parameter_strings",
+      "status": "static_dataflow_with_local_layout_check",
+      "source": "PEB+0x20 -> remote ProcessParameters; prefix reads 0x70 and 0x88",
+      "fields": {
+        "public_0x7ff61f371f00": "descriptor +0x70: CommandLine (x64)",
+        "public_0x7ff61f372650": "descriptor +0x38: CurrentDirectory.DosPath (x64)"
+      },
+      "sink": "returned string Result; downstream packet/decision not identified",
+      "anchors": [
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61fc2f59c.json",
+          "va": "0x7ff61fc3023d",
+          "contains": "[rbp+48h], rax"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61fc2f59c.json",
+          "va": "0x7ff61fc307a3",
+          "contains": "r9, [rbp-50h]"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61fc2f59c.json",
+          "va": "0x7ff61fc30e5d",
+          "contains": "r8d, 88h"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61fc2f59c.json",
+          "va": "0x7ff61fc3113b",
+          "contains": "r8, [rbp+20h]"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61fc2f59c.json",
+          "va": "0x7ff61fc31153",
+          "contains": "ReadRemoteUnicodeString"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61fc560be.json",
+          "va": "0x7ff61fc57277",
+          "contains": "r9, [rbp-50h]"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61fc560be.json",
+          "va": "0x7ff61fc57920",
+          "contains": "r8d, 88h"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61fc560be.json",
+          "va": "0x7ff61fc57bfd",
+          "contains": "r8, [rbp-18h]"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61fc560be.json",
+          "va": "0x7ff61fc57c10",
+          "contains": "ReadRemoteUnicodeString"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f2a6b20.json",
+          "va": "0x7ff61f2a6b49",
+          "contains": "word ptr [r8]"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f2a6b20.json",
+          "va": "0x7ff61f2a6c09",
+          "contains": "r8, [rdi+8]"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f2a6b20.json",
+          "va": "0x7ff61f2a6d82",
+          "contains": "rbx"
+        }
+      ]
+    },
+    {
+      "id": "os_context",
+      "status": "static_fields_and_library_attribution",
+      "source": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+      "fields": [
+        "CurrentMajorVersionNumber",
+        "CurrentMinorVersionNumber",
+        "CurrentBuild",
+        "UBR"
+      ],
+      "sink": "OS context keys name/kernel_version/version/build -> parent key os; observed SDK literal 0.11.3",
+      "anchors": [
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f324690.json",
+          "va": "0x7ff61f3246d0",
+          "contains": "aCurrentmajorve"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f324690.json",
+          "va": "0x7ff61f32471c",
+          "contains": "aCurrentminorve"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f324690.json",
+          "va": "0x7ff61f32476c",
+          "contains": "aCurrentbuild"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f324690.json",
+          "va": "0x7ff61f3247c5",
+          "contains": "aUbr"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f324690.json",
+          "va": "0x7ff61f3247e1",
+          "contains": "jnz"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f324690.json",
+          "va": "0x7ff61f3247e7",
+          "contains": "[rsi+0Ch], eax"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f324800.json",
+          "va": "0x7ff61f324a9d",
+          "contains": "var_4C"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f324800.json",
+          "va": "0x7ff61f324b21",
+          "contains": "aBuild"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f31f5c0.json",
+          "va": "0x7ff61f31f8c4",
+          "contains": "324800"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f31f5c0.json",
+          "va": "0x7ff61f31f8d0",
+          "contains": "aOs"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f31f5c0.json",
+          "va": "0x7ff61f31f9d2",
+          "contains": "98EDA9"
+        }
+      ]
+    },
+    {
+      "id": "peb_prefix_snapshots",
+      "status": "static_backend_calls",
+      "source": "backend QueryInformationProcess-like slot +0x38 class 0, 48-byte buffer",
+      "fields": {
+        "0x7ff61f375b50": "0x70-byte snapshot",
+        "0x7ff61f376da0": "0x3C-byte snapshot"
+      },
+      "sink": "snapshot Result; second ProcessParameters read not present in these bodies",
+      "anchors": [
+        {
+          "file": "evidence/function_map_20261027/fn_7ff61f375b50.json",
+          "va": "0x7ff61f375ba0",
+          "contains": "xor     r8d, r8d"
+        },
+        {
+          "file": "evidence/function_map_20261027/fn_7ff61f375b50.json",
+          "va": "0x7ff61f375ba3",
+          "contains": "[rax+38h]"
+        },
+        {
+          "file": "evidence/function_map_20261027/fn_7ff61f375b50.json",
+          "va": "0x7ff61f375ca5",
+          "contains": "70h"
+        },
+        {
+          "file": "evidence/function_map_20261027/fn_7ff61f376da0.json",
+          "va": "0x7ff61f376df3",
+          "contains": "xor     r8d, r8d"
+        },
+        {
+          "file": "evidence/function_map_20261027/fn_7ff61f376da0.json",
+          "va": "0x7ff61f376eec",
+          "contains": "3Ch"
+        }
+      ]
+    },
+    {
+      "id": "remote_pe_prefix_cache",
+      "status": "static_header_checks",
+      "source": "module state+0x50 when flag+0xB8 is nonzero -> 0x7ff61f3d01b0",
+      "fields": [
+        "MZ",
+        "e_lfanew",
+        "PE signature",
+        "OptionalHeader.Magic",
+        "SizeOfImage",
+        "section count",
+        "SizeOfOptionalHeader"
+      ],
+      "sink": "local PE cache object returned through Result; not a plain base-address scalar",
+      "anchors": [
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f3d01b0.json",
+          "va": "0x7ff61f3d02be",
+          "contains": "5A4Dh"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f3d01b0.json",
+          "va": "0x7ff61f3d02cb",
+          "contains": "[r12+3Ch]"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f3d01b0.json",
+          "va": "0x7ff61f3d0411",
+          "contains": "4550h"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f3d01b0.json",
+          "va": "0x7ff61f3d0436",
+          "contains": "20Bh"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f3d01b0.json",
+          "va": "0x7ff61f3d043e",
+          "contains": "10Bh"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f3d01b0.json",
+          "va": "0x7ff61f3d0560",
+          "contains": "40000000h"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61fc5be52.json",
+          "va": "0x7ff61fc5c29d",
+          "contains": "[rsi+10h], 1"
+        }
+      ]
+    },
+    {
+      "id": "bounded_window_string",
+      "status": "static_module_export_hash_and_pointer_flow",
+      "source": "WindowInspector+8 -> 0x7ff61f43cd70 -> 0x7ff61fc1006c",
+      "fields": [
+        "HWND",
+        "wide-character buffer",
+        "capacity 0x100"
+      ],
+      "sink": "user32.dll!GetWindowTextW -> returned wide string; external transmission unknown",
+      "anchors": [
+        {
+          "file": "evidence/function_map_20261027/fn_7ff61f43cd70.json",
+          "va": "0x7ff61f43cd70",
+          "contains": "7FF61FC1006C"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61fc1006c.json",
+          "va": "0x7ff61fc10161",
+          "contains": "qword_7FF61FA5C760"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61fc1006c.json",
+          "va": "0x7ff61fc104c9",
+          "contains": "dword_7FF61F9944E4"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61fc1006c.json",
+          "va": "0x7ff61fc10aae",
+          "contains": "49A4A611h"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61fc1006c.json",
+          "va": "0x7ff61fc11490",
+          "contains": "49A4A611h"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61fc1006c.json",
+          "va": "0x7ff61fc12417",
+          "contains": "327AF579h"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61fc1006c.json",
+          "va": "0x7ff61fc12423",
+          "contains": "1261B"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61fc1006c.json",
+          "va": "0x7ff61fc12661",
+          "contains": "[rax+rcx*4]"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61fc1006c.json",
+          "va": "0x7ff61fc12751",
+          "contains": "add     rdi, rax"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61fc1006c.json",
+          "va": "0x7ff61fc12771",
+          "contains": "r14, [rbp+58h]"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61fc1006c.json",
+          "va": "0x7ff61fc122a4",
+          "contains": "r8d, 100h"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61fc1006c.json",
+          "va": "0x7ff61fc122af",
+          "contains": "call    r14"
+        }
+      ]
+    },
+    {
+      "id": "registry_subkey_names",
+      "status": "partial_root_arguments_and_enumeration",
+      "source": "0x7ff61f35a230; HKLM argument, access 0x20119; encrypted subkey path unresolved",
+      "fields": [
+        "subkey count",
+        "maximum subkey length",
+        "enumerated subkey strings"
+      ],
+      "sink": "subsequent per-subkey device query; no executed match rule identified",
+      "anchors": [
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f35a230.json",
+          "va": "0x7ff61f35a2bd",
+          "contains": "0FFFFFFFF80000002h"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f35a230.json",
+          "va": "0x7ff61f35a2ca",
+          "contains": "20119h"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f35a230.json",
+          "va": "0x7ff61f35b0c7",
+          "contains": "aRegqueryinfoke"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f35a230.json",
+          "va": "0x7ff61f35b02b",
+          "contains": "aCannotEnumerat"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f35a230.json",
+          "va": "0x7ff61f35a901",
+          "contains": "inc     edx"
+        }
+      ]
+    },
+    {
+      "id": "ndis_permanent_address_request",
+      "status": "static_request_constants_and_six_byte_formatting",
+      "source": "0x7ff61f35a230 registry branch -> device path beginning \\\\.\\ -> protected API adapter 0x7ff61f3089b3",
+      "fields": {
+        "ioctl": "0x170002 / IOCTL_NDIS_QUERY_GLOBAL_STATS",
+        "oid": "0x01010101 / OID_802_3_PERMANENT_ADDRESS",
+        "input_bytes": 4,
+        "output_bytes": 6
+      },
+      "sink": "six returned bytes formatted with ':' separators, collected into returned Result; API-adapter body and actual device response unobserved",
+      "anchors": [
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f35a230.json",
+          "va": "0x7ff61f35aad7",
+          "contains": "asc_7FF61F9928E4"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f35a230.json",
+          "va": "0x7ff61f35ab78",
+          "contains": "1010101h"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f35a230.json",
+          "va": "0x7ff61f35abb3",
+          "contains": ", 6"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f35a230.json",
+          "va": "0x7ff61f35abbe",
+          "contains": "170002h"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f35a230.json",
+          "va": "0x7ff61f35abca",
+          "contains": "r9d, 4"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f35a230.json",
+          "va": "0x7ff61f35abd0",
+          "contains": "3089B3"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f35a230.json",
+          "va": "0x7ff61f35ac32",
+          "contains": "edi, 6"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f35a230.json",
+          "va": "0x7ff61f35ac5e",
+          "contains": "byte ptr"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f35a230.json",
+          "va": "0x7ff61f35ac76",
+          "contains": "rdx, rsi"
+        },
+        {
+          "file": "evidence/vectors_20261027/fn_7ff61f35a230.json",
+          "va": "0x7ff61f35afa7",
+          "contains": "[rbx+20h], 1"
+        }
+      ]
+    }
+  ],
+  "semantic_analysis_complete": false,
+  "layout_check": "local_layout_check.json",
+  "library_reference": "external_reference.json"
+}

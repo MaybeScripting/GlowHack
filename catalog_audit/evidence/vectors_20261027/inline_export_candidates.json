@@ -1,0 +1,79 @@
+{
+  "hash_table_va": "0x7ff61f9944e4",
+  "hash_table_rva": "0x7844e4",
+  "table_sha256": "97c6f3d0ce21f1297074230b30d44ee4a529c3ecb1eb3cc006a391c3dde6d6ec",
+  "equals_prior_resolver_table": true,
+  "sources": [
+    {
+      "module": "user32.dll",
+      "file_sha256": "f285937030bcb325cad39ee5be4818f6666241229adeadea4ff1ae469dfd7ef3"
+    },
+    {
+      "module": "advapi32.dll",
+      "file_sha256": "b864e1468a01a44f1901e03c05c1029e71655dd9abddd6d840bcfff5e7227d44"
+    },
+    {
+      "module": "kernel32.dll",
+      "file_sha256": "e132eba4166256e2f414b91fe7d5386590bc5ea8626aee5af9c9738383cf2ae1"
+    },
+    {
+      "module": "kernelbase.dll",
+      "file_sha256": "5c29b73622ce0976e1ada566f31f2197ba0f8beaea89c3ec033366126172c3d0"
+    },
+    {
+      "module": "ntdll.dll",
+      "file_sha256": "651ac9041af8e6b5ebd331d53163244c0a27d36d1433f0f15cac1f28c5f2e82c"
+    },
+    {
+      "module": "win32u.dll",
+      "file_sha256": "d46a695db805e808efa63d1095ce3e1b6be9c0155dad405d444530efc1ed0362"
+    },
+    {
+      "module": "iphlpapi.dll",
+      "file_sha256": "8521026d021cc5193a7cd7c0256bd14c7ab39738d22c019e6d544b37deee12c0"
+    },
+    {
+      "module": "psapi.dll",
+      "file_sha256": "6c8ebe6621224d11ded0c920873d67b5255fd515e8c4ea803cd587c8232bee5c"
+    }
+  ],
+  "matching_compares": [
+    {
+      "function": "0x7ff61fc1006c",
+      "site": "0x7ff61fc10aae",
+      "instruction": "cmp     r10d, 49A4A611h",
+      "compared_constant": "0x49a4a611",
+      "normalization": "before_last_round_xor_and_final_xor",
+      "normalized_hash": "0x41ce8bcd",
+      "api_candidates": [],
+      "module_candidates": [
+        "user32.dll"
+      ]
+    },
+    {
+      "function": "0x7ff61fc1006c",
+      "site": "0x7ff61fc11490",
+      "instruction": "cmp     r11d, 49A4A611h",
+      "compared_constant": "0x49a4a611",
+      "normalization": "before_last_round_xor_and_final_xor",
+      "normalized_hash": "0x41ce8bcd",
+      "api_candidates": [],
+      "module_candidates": [
+        "user32.dll"
+      ]
+    },
+    {
+      "function": "0x7ff61fc1006c",
+      "site": "0x7ff61fc12417",
+      "instruction": "cmp     r8d, 327AF579h",
+      "compared_constant": "0x327af579",
+      "normalization": "before_last_round_xor_and_final_xor",
+      "normalized_hash": "0x3a10d8a5",
+      "api_candidates": [
+        "user32.dll!GetWindowTextW"
+      ],
+      "module_candidates": []
+    }
+  ],
+  "warning": "Candidates require per-site accumulator provenance; constants alone do not prove an API call"
+}

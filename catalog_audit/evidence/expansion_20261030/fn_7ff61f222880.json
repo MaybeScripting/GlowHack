@@ -1,0 +1,306 @@
+{
+  "va": "0x7ff61f222880",
+  "rva": "0x12880",
+  "name": "sub_7FF61F222880",
+  "chunks": [
+    [
+      "0x7ff61f222880",
+      "0x7ff61f22290f"
+    ]
+  ],
+  "chunk_bytes_sha256": "5ce6ca3c5c1984aca36e4fa8cf72387f1b557122060fcf9906f66ab3d0bb6f12",
+  "instructions": [
+    {
+      "va": "0x7ff61f222880",
+      "text": "push    rsi",
+      "bytes": "56"
+    },
+    {
+      "va": "0x7ff61f222881",
+      "text": "sub     rsp, 60h",
+      "bytes": "4883ec60"
+    },
+    {
+      "va": "0x7ff61f222885",
+      "text": "or      edx, [rcx+10h]",
+      "bytes": "0b5110"
+    },
+    {
+      "va": "0x7ff61f222888",
+      "text": "xor     eax, eax",
+      "bytes": "31c0"
+    },
+    {
+      "va": "0x7ff61f22288a",
+      "text": "cmp     qword ptr [rcx+48h], 0",
+      "bytes": "4883794800"
+    },
+    {
+      "va": "0x7ff61f22288f",
+      "text": "setz    al",
+      "bytes": "0f94c0"
+    },
+    {
+      "va": "0x7ff61f222892",
+      "text": "shl     eax, 2",
+      "bytes": "c1e002"
+    },
+    {
+      "va": "0x7ff61f222895",
+      "text": "and     edx, 17h",
+      "bytes": "83e217"
+    },
+    {
+      "va": "0x7ff61f222898",
+      "text": "or      edx, eax",
+      "bytes": "09c2"
+    },
+    {
+      "va": "0x7ff61f22289a",
+      "text": "mov     [rcx+10h], edx",
+      "bytes": "895110"
+    },
+    {
+      "va": "0x7ff61f22289d",
+      "text": "and     edx, [rcx+14h]",
+      "bytes": "235114"
+    },
+    {
+      "va": "0x7ff61f2228a0",
+      "text": "jnz     short loc_7FF61F2228A8",
+      "bytes": "7506"
+    },
+    {
+      "va": "0x7ff61f2228a2",
+      "text": "add     rsp, 60h",
+      "bytes": "4883c460"
+    },
+    {
+      "va": "0x7ff61f2228a6",
+      "text": "pop     rsi",
+      "bytes": "5e"
+    },
+    {
+      "va": "0x7ff61f2228a7",
+      "text": "retn",
+      "bytes": "c3"
+    },
+    {
+      "va": "0x7ff61f2228a8",
+      "text": "test    r8b, r8b",
+      "bytes": "4584c0"
+    },
+    {
+      "va": "0x7ff61f2228ab",
+      "text": "jz      short loc_7FF61F2228B6",
+      "bytes": "7409"
+    },
+    {
+      "va": "0x7ff61f2228ad",
+      "text": "xor     ecx, ecx",
+      "bytes": "31c9"
+    },
+    {
+      "va": "0x7ff61f2228af",
+      "text": "xor     edx, edx",
+      "bytes": "31d2"
+    },
+    {
+      "va": "0x7ff61f2228b1",
+      "text": "call    sub_7FF61F7EAA78",
+      "bytes": "e8c2815c00"
+    },
+    {
+      "va": "0x7ff61f2228b6",
+      "text": "test    dl, 2",
+      "bytes": "f6c202"
+    },
+    {
+      "va": "0x7ff61f2228b9",
+      "text": "lea     rax, aIosBaseEofbitS; \"ios_base::eofbit set\"",
+      "bytes": "488d051b807600"
+    },
+    {
+      "va": "0x7ff61f2228c0",
+      "text": "lea     rcx, aIosBaseFailbit; \"ios_base::failbit set\"",
+      "bytes": "488d0dfe7f7600"
+    },
+    {
+      "va": "0x7ff61f2228c7",
+      "text": "cmovz   rcx, rax",
+      "bytes": "480f44c8"
+    },
+    {
+      "va": "0x7ff61f2228cb",
+      "text": "test    dl, 4",
+      "bytes": "f6c204"
+    },
+    {
+      "va": "0x7ff61f2228ce",
+      "text": "lea     rdx, aIosBaseBadbitS; \"ios_base::badbit set\"",
+      "bytes": "488d15db7f7600"
+    },
+    {
+      "va": "0x7ff61f2228d5",
+      "text": "cmovz   rdx, rcx",
+      "bytes": "480f44d1"
+    },
+    {
+      "va": "0x7ff61f2228d9",
+      "text": "mov     [rsp+68h+var_40], 1",
+      "bytes": "c744242801000000"
+    },
+    {
+      "va": "0x7ff61f2228e1",
+      "text": "lea     rax, off_7FF61F98A8F0",
+      "bytes": "488d0508807600"
+    },
+    {
+      "va": "0x7ff61f2228e8",
+      "text": "mov     [rsp+68h+var_38], rax",
+      "bytes": "4889442430"
+    },
+    {
+      "va": "0x7ff61f2228ed",
+      "text": "lea     rsi, [rsp+68h+var_30]",
+      "bytes": "488d742438"
+    },
+    {
+      "va": "0x7ff61f2228f2",
+      "text": "lea     r8, [rsp+68h+var_40]",
+      "bytes": "4c8d442428"
+    },
+    {
+      "va": "0x7ff61f2228f7",
+      "text": "mov     rcx, rsi",
+      "bytes": "4889f1"
+    },
+    {
+      "va": "0x7ff61f2228fa",
+      "text": "call    sub_7FF61F222910",
+      "bytes": "e811000000"
+    },
+    {
+      "va": "0x7ff61f2228ff",
+      "text": "lea     rdx, __TI5?AVfailure@ios_base@std@@; throw info for 'class std::ios_base::failure'",
+      "bytes": "488d1532e07b00"
+    },
+    {
+      "va": "0x7ff61f222906",
+      "text": "mov     rcx, rsi",
+      "bytes": "4889f1"
+    },
+    {
+      "va": "0x7ff61f222909",
+      "text": "call    sub_7FF61F7EAA78",
+      "bytes": "e86a815c00"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff61f222f19",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61f222d50"
+    },
+    {
+      "site": "0x7ff61f224a2a",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61f224830"
+    },
+    {
+      "site": "0x7ff620ed3f08",
+      "code": false,
+      "type": 1,
+      "owner": null
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f2228b1",
+      "target": "0x7ff61f7eaa78",
+      "name": "sub_7FF61F7EAA78",
+      "kind": "call"
+    },
+    {
+      "site": "0x7ff61f2228fa",
+      "target": "0x7ff61f222910",
+      "name": "sub_7FF61F222910",
+      "kind": "call"
+    },
+    {
+      "site": "0x7ff61f222909",
+      "target": "0x7ff61f7eaa78",
+      "name": "sub_7FF61F7EAA78",
+      "kind": "call"
+    }
+  ],
+  "data_refs": [
+    {
+      "site": "0x7ff61f2228b9",
+      "target": "0x7ff61f98a8db",
+      "name": "aIosBaseEofbitS",
+      "string_hex": "696f735f626173653a3a656f6662697420736574",
+      "string": "ios_base::eofbit set"
+    },
+    {
+      "site": "0x7ff61f2228c0",
+      "target": "0x7ff61f98a8c5",
+      "name": "aIosBaseFailbit",
+      "string_hex": "696f735f626173653a3a6661696c62697420736574",
+      "string": "ios_base::failbit set"
+    },
+    {
+      "site": "0x7ff61f2228ce",
+      "target": "0x7ff61f98a8b0",
+      "name": "aIosBaseBadbitS",
+      "string_hex": "696f735f626173653a3a62616462697420736574",
+      "string": "ios_base::badbit set"
+    },
+    {
+      "site": "0x7ff61f2228e1",
+      "target": "0x7ff61f98a8f0",
+      "name": "off_7FF61F98A8F0",
+      "string_hex": null,
+      "string": null
+    },
+    {
+      "site": "0x7ff61f2228ff",
+      "target": "0x7ff61f9e0938",
+      "name": "__TI5?AVfailure@ios_base@std@@",
+      "string_hex": null,
+      "string": null
+    }
+  ],
+  "pseudocode": {
+    "file": "fn_7ff61f222880.c",
+    "sha256": "8f3511d70f60a2f8f2db6995f57080c72cb78a9d4e45c6093e9b75f19ade45b8",
+    "warnings": [
+      {
+        "ea": "0x7ff61f222909",
+        "text": "control flows out of bounds to 7FF61F22290E"
+      },
+      {
+        "ea": "0x7ff61f2228b6",
+        "text": "variable 'v5' is possibly undefined"
+      },
+      {
+        "ea": "0x7ff61f222910",
+        "text": "using guessed type __int64 __fastcall sub_7FF61F222910(_QWORD, _QWORD, _QWORD);"
+      },
+      {
+        "ea": "0x7ff61f7eaa78",
+        "text": "using guessed type __int64 __fastcall sub_7FF61F7EAA78(_QWORD, _QWORD);"
+      },
+      {
+        "ea": "0x7ff61f98a8f0",
+        "text": "using guessed type void *off_7FF61F98A8F0;"
+      },
+      {
+        "ea": "0x7ff61f9e0938",
+        "text": "using guessed type __TI_flags _TI5_AVfailure_ios_base_std__;"
+      }
+    ]
+  }
+}

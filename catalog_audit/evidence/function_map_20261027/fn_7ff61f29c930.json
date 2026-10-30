@@ -1,0 +1,150 @@
+{
+  "va": "0x7ff61f29c930",
+  "rva": "0x8c930",
+  "name": "Exens_CheckUninstallRegistry",
+  "segment": ".text",
+  "type": "void __noreturn()",
+  "end_va": "0x7ff61f29c962",
+  "chunks": [
+    [
+      "0x7ff61f29c930",
+      "0x7ff61f29c962"
+    ]
+  ],
+  "chunk_bytes_sha256": "a1ce539b6ad2675cdadf6b5a3178e8c3cd46f25777382d0ee6f624c25052a609",
+  "byte_count": 50,
+  "instructions": [
+    {
+      "va": "0x7ff61f29c930",
+      "text": "push    rbp",
+      "bytes": "55"
+    },
+    {
+      "va": "0x7ff61f29c931",
+      "text": "push    r15",
+      "bytes": "4157"
+    },
+    {
+      "va": "0x7ff61f29c933",
+      "text": "push    r14",
+      "bytes": "4156"
+    },
+    {
+      "va": "0x7ff61f29c935",
+      "text": "push    rsi",
+      "bytes": "56"
+    },
+    {
+      "va": "0x7ff61f29c936",
+      "text": "push    rdi",
+      "bytes": "57"
+    },
+    {
+      "va": "0x7ff61f29c937",
+      "text": "push    rbx",
+      "bytes": "53"
+    },
+    {
+      "va": "0x7ff61f29c938",
+      "text": "sub     rsp, 0B8h",
+      "bytes": "4881ecb8000000"
+    },
+    {
+      "va": "0x7ff61f29c93f",
+      "text": "lea     rbp, [rsp+80h]",
+      "bytes": "488dac2480000000"
+    },
+    {
+      "va": "0x7ff61f29c947",
+      "text": "mov     [rbp+60h+var_30], 0FFFFFFFFFFFFFFFEh",
+      "bytes": "48c74530feffffff"
+    },
+    {
+      "va": "0x7ff61f29c94f",
+      "text": "mov     rsi, rcx",
+      "bytes": "4889ce"
+    },
+    {
+      "va": "0x7ff61f29c952",
+      "text": "xor     ecx, ecx",
+      "bytes": "31c9"
+    },
+    {
+      "va": "0x7ff61f29c954",
+      "text": "xor     edx, edx",
+      "bytes": "31d2"
+    },
+    {
+      "va": "0x7ff61f29c956",
+      "text": "mov     r8d, 3",
+      "bytes": "41b803000000"
+    },
+    {
+      "va": "0x7ff61f29c95c",
+      "text": "push    rbx",
+      "bytes": "53"
+    },
+    {
+      "va": "0x7ff61f29c95d",
+      "text": "call    sub_7FF62028E705",
+      "bytes": "e8a31dff00"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f29c95d",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff62028e705",
+        "rva": "0x107e705",
+        "name": "sub_7FF62028E705",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff62028e705",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f217bdd",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f217b70",
+        "rva": "0x7b70",
+        "name": "sub_7FF61F217B70",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f9f8694",
+      "type": 1,
+      "code": false,
+      "owner": null
+    },
+    {
+      "from": "0x7ff620ed8e34",
+      "type": 1,
+      "code": false,
+      "owner": null
+    },
+    {
+      "from": "0x7ff620ed8e40",
+      "type": 1,
+      "code": false,
+      "owner": null
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 15,
+  "blocks": [
+    {
+      "start": "0x7ff61f29c930",
+      "end": "0x7ff61f29c962",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 0
+}

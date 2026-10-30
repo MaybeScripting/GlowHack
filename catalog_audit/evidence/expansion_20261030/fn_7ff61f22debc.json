@@ -1,0 +1,70 @@
+{
+  "va": "0x7ff61f22debc",
+  "rva": "0x1debc",
+  "name": "sub_7FF61F22DEBC",
+  "chunks": [
+    [
+      "0x7ff61f22debc",
+      "0x7ff61f22ded1"
+    ]
+  ],
+  "chunk_bytes_sha256": "e92691957fe651837d57fa095db87ed144214d1e27e0296a7fe958c0f0458d46",
+  "instructions": [
+    {
+      "va": "0x7ff61f22debc",
+      "text": "call    loc_7FF620352A32",
+      "bytes": "e8714b1201"
+    },
+    {
+      "va": "0x7ff61f22dec1",
+      "text": "pop     rcx",
+      "bytes": "59"
+    },
+    {
+      "va": "0x7ff61f22dec2",
+      "text": "in      eax, 0CBh; DMA 8237A-5. mode register bits:",
+      "bytes": "43e5cb"
+    },
+    {
+      "va": "0x7ff61f22dec5",
+      "text": "nop     word ptr [rax+rax+00000000h]",
+      "bytes": "66662e0f1f840000000000"
+    },
+    {
+      "va": "0x7ff61f22ded0",
+      "text": "iret",
+      "bytes": "cf"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff61fabc70c",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61fabc45a"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f22debc",
+      "target": "0x7ff620352a32",
+      "name": "loc_7FF620352A32",
+      "kind": "call"
+    }
+  ],
+  "data_refs": [],
+  "pseudocode": {
+    "file": "fn_7ff61f22debc.c",
+    "sha256": "c737646af0cfee1b34719ff1c7ee50984c7f212ac21ce73e4426f3bdae62d484",
+    "warnings": [
+      {
+        "ea": "0x7ff61f22dec2",
+        "text": "positive sp value 8 has been found"
+      },
+      {
+        "ea": "0x7ff61f22ded0",
+        "text": "control flows out of bounds to 7FF61F22DED1"
+      }
+    ]
+  }
+}

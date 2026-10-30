@@ -1,0 +1,81 @@
+{
+  "sdk_version": "10.0.26100.0",
+  "headers": [
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared\\ntddndis.h",
+      "sha256": "c2d369a293e68fb895be2c2d7afad55af098ca395363f709c8c7eb6611852a40",
+      "matches": [
+        {
+          "line": 99,
+          "text": "#define IOCTL_NDIS_QUERY_GLOBAL_STATS   _NDIS_CONTROL_CODE(0, METHOD_OUT_DIRECT)"
+        },
+        {
+          "line": 863,
+          "text": "#define OID_802_3_PERMANENT_ADDRESS             0x01010101"
+        },
+        {
+          "line": 864,
+          "text": "#define OID_802_3_CURRENT_ADDRESS               0x01010102"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared\\ndis\\ioctltypes.h",
+      "sha256": "7fc3f0b87be7c2eaabb8fcbc5764f73f6564d69ac6847d32d823a64378f402ff",
+      "matches": [
+        {
+          "line": 25,
+          "text": "#define _NDIS_CONTROL_CODE(request,method) \\"
+        },
+        {
+          "line": 26,
+          "text": "CTL_CODE(FILE_DEVICE_PHYSICAL_NETCARD, request, method, FILE_ANY_ACCESS)"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared\\devioctl.h",
+      "sha256": "53517c9e0e43807f3e638c7d8db6179ee4ebb04bd860f3f0d16a8dd4585c27f8",
+      "matches": [
+        {
+          "line": 55,
+          "text": "#define FILE_DEVICE_PHYSICAL_NETCARD    0x00000017"
+        },
+        {
+          "line": 153,
+          "text": "#define METHOD_OUT_DIRECT               2"
+        },
+        {
+          "line": 180,
+          "text": "#define FILE_ANY_ACCESS                 0"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um\\winreg.h",
+      "sha256": "bff833e8d092a0cb657837e3162b8bb0cf35b43105203f4ce880972a501d61d6",
+      "matches": [
+        {
+          "line": 110,
+          "text": "#define HKEY_LOCAL_MACHINE                  (( HKEY ) (ULONG_PTR)((LONG)0x80000002) )"
+        }
+      ]
+    },
+    {
+      "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um\\winnt.h",
+      "sha256": "8693f0ad4ada355c912d40ca41ce929b480e92291bda2f9227acf56736bffbff",
+      "matches": [
+        {
+          "line": 24897,
+          "text": "#define KEY_WOW64_64KEY         (0x0100)"
+        }
+      ]
+    }
+  ],
+  "computed_ioctl": "0x170002",
+  "oid_permanent_address": "0x01010101",
+  "registry_root": "HKEY_LOCAL_MACHINE (0xFFFFFFFF80000002 on x64)",
+  "access_mask": "0x20119 = KEY_READ | KEY_WOW64_64KEY",
+  "semantic_reference": "https://learn.microsoft.com/en-us/windows-hardware/drivers/network/oid-802-3-permanent-address",
+  "scope": "header constants only; no device opened and no ioctl issued"
+}

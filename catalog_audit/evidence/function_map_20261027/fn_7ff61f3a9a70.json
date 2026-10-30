@@ -1,0 +1,127 @@
+{
+  "va": "0x7ff61f3a9a70",
+  "rva": "0x199a70",
+  "name": "Exens_Window_Dtor",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f3a9a92",
+  "chunks": [
+    [
+      "0x7ff61f3a9a70",
+      "0x7ff61f3a9a92"
+    ]
+  ],
+  "chunk_bytes_sha256": "b52f04176d94a8411e2323f635b6038e6019bfa6a0fcd0230c40dd547edcf9e6",
+  "byte_count": 34,
+  "instructions": [
+    {
+      "va": "0x7ff61f3a9a70",
+      "text": "push    rsi",
+      "bytes": "56"
+    },
+    {
+      "va": "0x7ff61f3a9a71",
+      "text": "sub     rsp, 20h",
+      "bytes": "4883ec20"
+    },
+    {
+      "va": "0x7ff61f3a9a75",
+      "text": "mov     rsi, rcx",
+      "bytes": "4889ce"
+    },
+    {
+      "va": "0x7ff61f3a9a78",
+      "text": "test    edx, edx",
+      "bytes": "85d2"
+    },
+    {
+      "va": "0x7ff61f3a9a7a",
+      "text": "jz      short loc_7FF61F3A9A89",
+      "bytes": "740d"
+    },
+    {
+      "va": "0x7ff61f3a9a7c",
+      "text": "mov     edx, 10h",
+      "bytes": "ba10000000"
+    },
+    {
+      "va": "0x7ff61f3a9a81",
+      "text": "mov     rcx, rsi",
+      "bytes": "4889f1"
+    },
+    {
+      "va": "0x7ff61f3a9a84",
+      "text": "call    sub_7FF61F55F4AC",
+      "bytes": "e8235a1b00"
+    },
+    {
+      "va": "0x7ff61f3a9a89",
+      "text": "mov     rax, rsi",
+      "bytes": "4889f0"
+    },
+    {
+      "va": "0x7ff61f3a9a8c",
+      "text": "add     rsp, 20h",
+      "bytes": "4883c420"
+    },
+    {
+      "va": "0x7ff61f3a9a90",
+      "text": "pop     rsi",
+      "bytes": "5e"
+    },
+    {
+      "va": "0x7ff61f3a9a91",
+      "text": "retn",
+      "bytes": "c3"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f3a9a84",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff61f55f4ac",
+        "rva": "0x34f4ac",
+        "name": "sub_7FF61F55F4AC",
+        "segment": ".text"
+      },
+      "function_start": "0x7ff61f55f4ac",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff620ee50b0",
+      "type": 1,
+      "code": false,
+      "owner": null
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 12,
+  "blocks": [
+    {
+      "start": "0x7ff61f3a9a70",
+      "end": "0x7ff61f3a9a7c",
+      "successors": [
+        "0x7ff61f3a9a7c",
+        "0x7ff61f3a9a89"
+      ]
+    },
+    {
+      "start": "0x7ff61f3a9a7c",
+      "end": "0x7ff61f3a9a89",
+      "successors": [
+        "0x7ff61f3a9a89"
+      ]
+    },
+    {
+      "start": "0x7ff61f3a9a89",
+      "end": "0x7ff61f3a9a92",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 0
+}

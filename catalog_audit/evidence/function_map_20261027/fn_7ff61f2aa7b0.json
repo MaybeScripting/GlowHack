@@ -1,0 +1,81 @@
+{
+  "va": "0x7ff61f2aa7b0",
+  "rva": "0x9a7b0",
+  "name": "sub_7FF61F2AA7B0",
+  "segment": ".text",
+  "type": "__int64()",
+  "end_va": "0x7ff61f2aa7b5",
+  "chunks": [
+    [
+      "0x7ff61f2aa7b0",
+      "0x7ff61f2aa7b5"
+    ]
+  ],
+  "chunk_bytes_sha256": "15c583c58d006047c29a929607789497adef651ba2e711554ef9ef5011fe8a56",
+  "byte_count": 5,
+  "instructions": [
+    {
+      "va": "0x7ff61f2aa7b0",
+      "text": "call    sub_7FF61F34047F",
+      "bytes": "e8ca5c0900"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f2aa7b0",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff61f34047f",
+        "rva": "0x13047f",
+        "name": "sub_7FF61F34047F",
+        "segment": ".text"
+      },
+      "function_start": "0x7ff61f34047f",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f211452",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f2113f0",
+        "rva": "0x13f0",
+        "name": "Exens_ClientSessionMonitorThread",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f9fb490",
+      "type": 1,
+      "code": false,
+      "owner": null
+    },
+    {
+      "from": "0x7ff620ed9a94",
+      "type": 1,
+      "code": false,
+      "owner": null
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 1,
+  "blocks": [
+    {
+      "start": "0x7ff61f2aa7b0",
+      "end": "0x7ff61f2aa7b5",
+      "successors": [
+        "0x7ff61f2aa7b5"
+      ]
+    },
+    {
+      "start": "0x7ff61f2aa7b5",
+      "end": "0x7ff61f2aa7b5",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

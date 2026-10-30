@@ -1,0 +1,108 @@
+{
+  "va": "0x7ff61f38b805",
+  "rva": "0x17b805",
+  "name": "sub_7FF61F38B805",
+  "segment": ".text",
+  "type": "__int64 __fastcall(_QWORD, _QWORD, _QWORD, _QWORD, _DWORD, _DWORD, _DWORD, _QWORD)",
+  "end_va": "0x7ff61f38b810",
+  "chunks": [
+    [
+      "0x7ff61f38b805",
+      "0x7ff61f38b810"
+    ]
+  ],
+  "chunk_bytes_sha256": "887f2579af447680fe89699dfc63840942ea4d5def297f5a06f99690a71e7921",
+  "byte_count": 11,
+  "instructions": [
+    {
+      "va": "0x7ff61f38b805",
+      "text": "push    rdi",
+      "bytes": "57"
+    },
+    {
+      "va": "0x7ff61f38b806",
+      "text": "pushfq",
+      "bytes": "9c"
+    },
+    {
+      "va": "0x7ff61f38b807",
+      "text": "call    sub_7FF61F232A46",
+      "bytes": "e83a72eaff"
+    },
+    {
+      "va": "0x7ff61f38b80c",
+      "text": "nop     dword ptr [rax+00h]",
+      "bytes": "0f1f4000"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f38b807",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff61f232a46",
+        "rva": "0x22a46",
+        "name": "sub_7FF61F232A46",
+        "segment": ".text"
+      },
+      "function_start": "0x7ff61f232a46",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f38b800",
+      "type": 21,
+      "code": true,
+      "owner": null
+    },
+    {
+      "from": "0x7ff61f3fbf0b",
+      "type": 19,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f3fbee3",
+        "rva": "0x1ebee3",
+        "name": "sub_7FF61F3FBEE3",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61fb95b27",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61fb9592b",
+        "rva": "0x98592b",
+        "name": "Exens_CreatePermissiveNamedPipe",
+        "segment": ".nIq"
+      }
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 4,
+  "blocks": [
+    {
+      "start": "0x7ff61f38b805",
+      "end": "0x7ff61f38b80c",
+      "successors": [
+        "0x7ff61f38b80c"
+      ]
+    },
+    {
+      "start": "0x7ff61f38b80c",
+      "end": "0x7ff61f38b810",
+      "successors": [
+        "0x7ff61f38b810"
+      ]
+    },
+    {
+      "start": "0x7ff61f38b810",
+      "end": "0x7ff61f38b810",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

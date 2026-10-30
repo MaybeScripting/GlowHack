@@ -1,0 +1,113 @@
+{
+  "va": "0x7ff61f34eb4f",
+  "rva": "0x13eb4f",
+  "name": "sub_7FF61F34EB4F",
+  "chunks": [
+    [
+      "0x7ff61f34eb4f",
+      "0x7ff61f34eb56"
+    ],
+    [
+      "0x7ff61f34eb70",
+      "0x7ff61f34eb86"
+    ]
+  ],
+  "chunk_bytes_sha256": "d4a47d5c347ca088b3ce321c9ee04c3e63ebd4c444f4f3cd9f33e7b9145de0bd",
+  "instructions": [
+    {
+      "va": "0x7ff61f34eb4f",
+      "text": "push    rbx",
+      "bytes": "53"
+    },
+    {
+      "va": "0x7ff61f34eb50",
+      "text": "call    sub_7FF62013A170",
+      "bytes": "e81bb6de00"
+    },
+    {
+      "va": "0x7ff61f34eb55",
+      "text": "int     3; Trap to Debugger",
+      "bytes": "cc"
+    },
+    {
+      "va": "0x7ff61f34eb70",
+      "text": "mov     [rsp+arg_8], rdx",
+      "bytes": "4889542410"
+    },
+    {
+      "va": "0x7ff61f34eb75",
+      "text": "push    rbp",
+      "bytes": "55"
+    },
+    {
+      "va": "0x7ff61f34eb76",
+      "text": "push    rsi",
+      "bytes": "56"
+    },
+    {
+      "va": "0x7ff61f34eb77",
+      "text": "push    rdi",
+      "bytes": "57"
+    },
+    {
+      "va": "0x7ff61f34eb78",
+      "text": "sub     rsp, 30h",
+      "bytes": "4883ec30"
+    },
+    {
+      "va": "0x7ff61f34eb7c",
+      "text": "lea     rbp, [rdx+30h]",
+      "bytes": "488d6a30"
+    },
+    {
+      "va": "0x7ff61f34eb80",
+      "text": "call    loc_7FF61F7EBE74",
+      "bytes": "e8efd24900"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff61f34eb4a",
+      "code": true,
+      "type": 21,
+      "owner": "0x7ff61f34eb4a"
+    },
+    {
+      "site": "0x7ff61f31c610",
+      "code": true,
+      "type": 19,
+      "owner": "0x7ff61f31c610"
+    },
+    {
+      "site": "0x7ff620319713",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff620319712"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f34eb50",
+      "target": "0x7ff62013a170",
+      "name": "sub_7FF62013A170",
+      "kind": "call"
+    },
+    {
+      "site": "0x7ff61f34eb80",
+      "target": "0x7ff61f7ebe74",
+      "name": "loc_7FF61F7EBE74",
+      "kind": "call"
+    }
+  ],
+  "data_refs": [],
+  "pseudocode": {
+    "file": "fn_7ff61f34eb4f.c",
+    "sha256": "bcce2f967a6f6a16042e0c0eac100ee5ef7d43a630890daedb24f3628b46ce41",
+    "warnings": [
+      {
+        "ea": "0x7ff62013a170",
+        "text": "using guessed type __int64 sub_7FF62013A170(void);"
+      }
+    ]
+  }
+}

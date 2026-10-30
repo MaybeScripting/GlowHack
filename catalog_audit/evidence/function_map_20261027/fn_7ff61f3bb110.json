@@ -1,0 +1,76 @@
+{
+  "va": "0x7ff61f3bb110",
+  "rva": "0x1ab110",
+  "name": "Exens_ModInspector_ReadPeHeaders",
+  "segment": ".text",
+  "type": "char **__fastcall(__int64 _RCX, char **, int)",
+  "end_va": "0x7ff61f3bb115",
+  "chunks": [
+    [
+      "0x7ff61f3bb110",
+      "0x7ff61f3bb115"
+    ]
+  ],
+  "chunk_bytes_sha256": "44167c1fe3087f79a2cbf69cafedc8c1cb41f03e8ad981d05784f3559a903a05",
+  "byte_count": 5,
+  "instructions": [
+    {
+      "va": "0x7ff61f3bb110",
+      "text": "jmp     Exens_ModInspector_ReadPeHeaders_Impl",
+      "bytes": "e9fa108700"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f3bb110",
+      "kind": "jmp",
+      "target": {
+        "va": "0x7ff61fc2c20f",
+        "rva": "0xa1c20f",
+        "name": "Exens_ModInspector_ReadPeHeaders_Impl",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff61fc2c20f",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61fa2882c",
+      "type": 1,
+      "code": false,
+      "owner": null
+    },
+    {
+      "from": "0x7ff620ee5e3c",
+      "type": 1,
+      "code": false,
+      "owner": null
+    },
+    {
+      "from": "0x7ff620ee5e48",
+      "type": 1,
+      "code": false,
+      "owner": null
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 1,
+  "blocks": [
+    {
+      "start": "0x7ff61f3bb110",
+      "end": "0x7ff61f3bb115",
+      "successors": [
+        "0x7ff61fc2c20f"
+      ]
+    },
+    {
+      "start": "0x7ff61fc2c20f",
+      "end": "0x7ff61fc2c20f",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 0
+}

@@ -1,0 +1,62 @@
+{
+  "va": "0x7ff61f367080",
+  "rva": "0x157080",
+  "name": "Exens_Window_GetOwnerPid",
+  "segment": ".text",
+  "type": "__int64 __fastcall(__int64)",
+  "end_va": "0x7ff61f367089",
+  "chunks": [
+    [
+      "0x7ff61f367080",
+      "0x7ff61f367089"
+    ]
+  ],
+  "chunk_bytes_sha256": "1ea91c97362c0b70c24d6355a162130617c7f0eec235670577a971bca7a5c444",
+  "byte_count": 9,
+  "instructions": [
+    {
+      "va": "0x7ff61f367080",
+      "text": "add     rcx, 8",
+      "bytes": "4883c108"
+    },
+    {
+      "va": "0x7ff61f367084",
+      "text": "jmp     j_Exens_Win32u_NtUserQueryWindow_0",
+      "bytes": "e9879f0d00"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f367084",
+      "kind": "jmp",
+      "target": {
+        "va": "0x7ff61f441010",
+        "rva": "0x231010",
+        "name": "j_Exens_Win32u_NtUserQueryWindow_0",
+        "segment": ".text"
+      },
+      "function_start": "0x7ff61f441010",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [],
+  "indirect_transfers": [],
+  "instruction_count": 2,
+  "blocks": [
+    {
+      "start": "0x7ff61f367080",
+      "end": "0x7ff61f367089",
+      "successors": [
+        "0x7ff61f441010"
+      ]
+    },
+    {
+      "start": "0x7ff61f441010",
+      "end": "0x7ff61f441010",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 0
+}

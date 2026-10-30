@@ -1,0 +1,101 @@
+{
+  "va": "0x7ff61f42c37c",
+  "rva": "0x21c37c",
+  "name": "sub_7FF61F42C37C",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f42c388",
+  "chunks": [
+    [
+      "0x7ff61f42c37c",
+      "0x7ff61f42c388"
+    ]
+  ],
+  "chunk_bytes_sha256": "49601c6e2c0cb160010cd501f01914bbbf92de50e1fb23a866e7470ab1cd2ccb",
+  "byte_count": 12,
+  "instructions": [
+    {
+      "va": "0x7ff61f42c37c",
+      "text": "pop     rbx",
+      "bytes": "5b"
+    },
+    {
+      "va": "0x7ff61f42c37d",
+      "text": "call    loc_7FF620278045",
+      "bytes": "e8c3bce400"
+    },
+    {
+      "va": "0x7ff61f42c382",
+      "text": "push    rsi",
+      "bytes": "56"
+    },
+    {
+      "va": "0x7ff61f42c383",
+      "text": "call    sub_7FF62034CC3D",
+      "bytes": "e8b508f200"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f42c37d",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff620278045",
+        "rva": "0x1068045",
+        "name": "loc_7FF620278045",
+        "segment": ".nIq"
+      },
+      "function_start": null,
+      "entry_matches": false,
+      "external_to_function": true
+    },
+    {
+      "site": "0x7ff61f42c383",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff62034cc3d",
+        "rva": "0x113cc3d",
+        "name": "sub_7FF62034CC3D",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff62034cc3d",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f42c377",
+      "type": 21,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f42c317",
+        "rva": "0x21c317",
+        "name": "sub_7FF61F42C317",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f467b9c",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f4674a0",
+        "rva": "0x2574a0",
+        "name": "Exens_File_NtQueryDirectoryFile",
+        "segment": ".text"
+      }
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 4,
+  "blocks": [
+    {
+      "start": "0x7ff61f42c37c",
+      "end": "0x7ff61f42c388",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

@@ -1,0 +1,202 @@
+{
+  "va": "0x7ff61f29f2a0",
+  "rva": "0x8f2a0",
+  "name": "sub_7FF61F29F2A0",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f29f2ca",
+  "chunks": [
+    [
+      "0x7ff61f29f2a0",
+      "0x7ff61f29f2ca"
+    ]
+  ],
+  "chunk_bytes_sha256": "eaebd13465f3d75b054cf04632877680f0462e4939ee2e48bec0bc8e92922756",
+  "byte_count": 42,
+  "instructions": [
+    {
+      "va": "0x7ff61f29f2a0",
+      "text": "mov     rcx, [rcx]",
+      "bytes": "488b09"
+    },
+    {
+      "va": "0x7ff61f29f2a3",
+      "text": "test    rcx, rcx",
+      "bytes": "4885c9"
+    },
+    {
+      "va": "0x7ff61f29f2a6",
+      "text": "jz      short locret_7FF61F29F2C9",
+      "bytes": "7421"
+    },
+    {
+      "va": "0x7ff61f29f2a8",
+      "text": "mov     eax, 0FFFFFFFEh",
+      "bytes": "b8feffffff"
+    },
+    {
+      "va": "0x7ff61f29f2ad",
+      "text": "lock xadd [rcx+4], eax",
+      "bytes": "f00fc14104"
+    },
+    {
+      "va": "0x7ff61f29f2b2",
+      "text": "and     eax, 0FFFFFFFEh",
+      "bytes": "83e0fe"
+    },
+    {
+      "va": "0x7ff61f29f2b5",
+      "text": "cmp     eax, 2",
+      "bytes": "83f802"
+    },
+    {
+      "va": "0x7ff61f29f2b8",
+      "text": "jnz     short locret_7FF61F29F2C9",
+      "bytes": "750f"
+    },
+    {
+      "va": "0x7ff61f29f2ba",
+      "text": "lock dec dword ptr [rcx]",
+      "bytes": "f0ff09"
+    },
+    {
+      "va": "0x7ff61f29f2bd",
+      "text": "jnz     short locret_7FF61F29F2C9",
+      "bytes": "750a"
+    },
+    {
+      "va": "0x7ff61f29f2bf",
+      "text": "mov     edx, 20h ; ' '",
+      "bytes": "ba20000000"
+    },
+    {
+      "va": "0x7ff61f29f2c4",
+      "text": "jmp     sub_7FF61F55F4AC",
+      "bytes": "e9e3012c00"
+    },
+    {
+      "va": "0x7ff61f29f2c9",
+      "text": "retn",
+      "bytes": "c3"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f29f2c4",
+      "kind": "jmp",
+      "target": {
+        "va": "0x7ff61f55f4ac",
+        "rva": "0x34f4ac",
+        "name": "sub_7FF61F55F4AC",
+        "segment": ".text"
+      },
+      "function_start": "0x7ff61f55f4ac",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f29c638",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f29a270",
+        "rva": "0x8a270",
+        "name": "Exens_ServiceMain_And_CLI",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f2aaa97",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f2aa960",
+        "rva": "0x9a960",
+        "name": "sub_7FF61F2AA960",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f2aab27",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f2aa960",
+        "rva": "0x9a960",
+        "name": "sub_7FF61F2AA960",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f2af125",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f2aadad",
+        "rva": "0x9adad",
+        "name": "sub_7FF61F2AADAD",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f2af205",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f2aadad",
+        "rva": "0x9adad",
+        "name": "sub_7FF61F2AADAD",
+        "segment": ".text"
+      }
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 13,
+  "blocks": [
+    {
+      "start": "0x7ff61f29f2a0",
+      "end": "0x7ff61f29f2a8",
+      "successors": [
+        "0x7ff61f29f2a8",
+        "0x7ff61f29f2c9"
+      ]
+    },
+    {
+      "start": "0x7ff61f29f2a8",
+      "end": "0x7ff61f29f2ba",
+      "successors": [
+        "0x7ff61f29f2ba",
+        "0x7ff61f29f2c9"
+      ]
+    },
+    {
+      "start": "0x7ff61f29f2ba",
+      "end": "0x7ff61f29f2bf",
+      "successors": [
+        "0x7ff61f29f2bf",
+        "0x7ff61f29f2c9"
+      ]
+    },
+    {
+      "start": "0x7ff61f29f2bf",
+      "end": "0x7ff61f29f2c9",
+      "successors": [
+        "0x7ff61f55f4ac"
+      ]
+    },
+    {
+      "start": "0x7ff61f29f2c9",
+      "end": "0x7ff61f29f2ca",
+      "successors": []
+    },
+    {
+      "start": "0x7ff61f55f4ac",
+      "end": "0x7ff61f55f4ac",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

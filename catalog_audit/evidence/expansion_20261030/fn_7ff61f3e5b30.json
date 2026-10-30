@@ -1,0 +1,76 @@
+{
+  "va": "0x7ff61f3e5b30",
+  "rva": "0x1d5b30",
+  "name": "sub_7FF61F3E5B30",
+  "chunks": [
+    [
+      "0x7ff61f3e5b30",
+      "0x7ff61f3e5b41"
+    ]
+  ],
+  "chunk_bytes_sha256": "cd5843ab7f42317364ec05b20bab00daa549da262dfdd2f7164580d6187c6a2f",
+  "instructions": [
+    {
+      "va": "0x7ff61f3e5b30",
+      "text": "sub     rsp, 28h",
+      "bytes": "4883ec28"
+    },
+    {
+      "va": "0x7ff61f3e5b34",
+      "text": "lea     rcx, aVectorTooLong; \"vector too long\"",
+      "bytes": "488d0d4d4d5a00"
+    },
+    {
+      "va": "0x7ff61f3e5b3b",
+      "text": "call    sub_7FF61F561A88",
+      "bytes": "e848bf1700"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff61f378ca6",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61f3788b0"
+    },
+    {
+      "site": "0x7ff61f378cab",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61f3788b0"
+    },
+    {
+      "site": "0x7ff620ee7078",
+      "code": false,
+      "type": 1,
+      "owner": null
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f3e5b3b",
+      "target": "0x7ff61f561a88",
+      "name": "sub_7FF61F561A88",
+      "kind": "call"
+    }
+  ],
+  "data_refs": [
+    {
+      "site": "0x7ff61f3e5b34",
+      "target": "0x7ff61f98a888",
+      "name": "aVectorTooLong",
+      "string_hex": "766563746f7220746f6f206c6f6e67",
+      "string": "vector too long"
+    }
+  ],
+  "pseudocode": {
+    "file": "fn_7ff61f3e5b30.c",
+    "sha256": "82500c8f474e61cd705c81912805a244f2a485e69050a38edfd17e027600e017",
+    "warnings": [
+      {
+        "ea": "0x7ff61f561a88",
+        "text": "using guessed type void __fastcall __noreturn sub_7FF61F561A88(_QWORD);"
+      }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "va": "0x7ff61f29fc30",
+  "rva": "0x8fc30",
+  "name": "j_Exens_PebWalk_FindRemoteModuleByName",
+  "segment": ".text",
+  "type": "__int64 __fastcall(unsigned __int64, __int64, __int64)",
+  "end_va": "0x7ff61f29fc35",
+  "chunks": [
+    [
+      "0x7ff61f29fc30",
+      "0x7ff61f29fc35"
+    ]
+  ],
+  "chunk_bytes_sha256": "9713ba781868eed332e0d1ff392dbc72133f5d345aab9491e6fec15d64b2359d",
+  "byte_count": 5,
+  "instructions": [
+    {
+      "va": "0x7ff61f29fc30",
+      "text": "jmp     Exens_PebWalk_FindRemoteModuleByName",
+      "bytes": "e9e5638f00"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f29fc30",
+      "kind": "jmp",
+      "target": {
+        "va": "0x7ff61fb9601a",
+        "rva": "0x98601a",
+        "name": "Exens_PebWalk_FindRemoteModuleByName",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff61fb9601a",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f372c4b",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f372c10",
+        "rva": "0x162c10",
+        "name": "Exens_ProcInspector_FindModuleByName",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f9f9a70",
+      "type": 1,
+      "code": false,
+      "owner": null
+    },
+    {
+      "from": "0x7ff620ed9158",
+      "type": 1,
+      "code": false,
+      "owner": null
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 1,
+  "blocks": [
+    {
+      "start": "0x7ff61f29fc30",
+      "end": "0x7ff61f29fc35",
+      "successors": [
+        "0x7ff61fb9601a"
+      ]
+    },
+    {
+      "start": "0x7ff61fb9601a",
+      "end": "0x7ff61fb9601a",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

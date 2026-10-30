@@ -1,0 +1,70 @@
+{
+  "va": "0x7ff61f25af42",
+  "rva": "0x4af42",
+  "name": "sub_7FF61F25AF42",
+  "chunks": [
+    [
+      "0x7ff61f25af42",
+      "0x7ff61f25af5a"
+    ]
+  ],
+  "chunk_bytes_sha256": "2c7ae100628c04a925f3a85c6a5cd8f75d6a634d4b3bdabb0eab0f6c72488af9",
+  "instructions": [
+    {
+      "va": "0x7ff61f25af42",
+      "text": "add     qword ptr [rsp+0], 0FFFFFFFFFFF1A06Eh",
+      "bytes": "48814424006ea0f1ff"
+    },
+    {
+      "va": "0x7ff61f25af4b",
+      "text": "mov     rsi, 0FF13E73B52278182h",
+      "bytes": "48be828127523be713ff"
+    },
+    {
+      "va": "0x7ff61f25af55",
+      "text": "call    sub_7FF620241304",
+      "bytes": "e8aa63fe00"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff61f25af3d",
+      "code": true,
+      "type": 21,
+      "owner": "0x7ff61f25af35"
+    },
+    {
+      "site": "0x7ff620326dfc",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff620326d9a"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f25af55",
+      "target": "0x7ff620241304",
+      "name": "sub_7FF620241304",
+      "kind": "call"
+    }
+  ],
+  "data_refs": [],
+  "pseudocode": {
+    "file": "fn_7ff61f25af42.c",
+    "sha256": "6aec4d78540855e39a013b337e33eae242dcbbaf7b608c6904e14144bc7ad523",
+    "warnings": [
+      {
+        "ea": "0x7ff61f25af55",
+        "text": "control flows out of bounds to 7FF61F25AF5A"
+      },
+      {
+        "ea": "0x7ff61f25af42",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      },
+      {
+        "ea": "0x7ff620241304",
+        "text": "using guessed type __int64 sub_7FF620241304(void);"
+      }
+    ]
+  }
+}

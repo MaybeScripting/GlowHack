@@ -1,0 +1,109 @@
+{
+  "va": "0x7ff61f3245a0",
+  "rva": "0x1145a0",
+  "name": "sub_7FF61F3245A0",
+  "chunks": [
+    [
+      "0x7ff61f3245a0",
+      "0x7ff61f3245bb"
+    ]
+  ],
+  "chunk_bytes_sha256": "3020de977ab16b444d38e90803bf04c5f3906df46b529ac0bd0a7e94a241b20e",
+  "instructions": [
+    {
+      "va": "0x7ff61f3245a0",
+      "text": "push    rsi",
+      "bytes": "56"
+    },
+    {
+      "va": "0x7ff61f3245a1",
+      "text": "push    rdi",
+      "bytes": "57"
+    },
+    {
+      "va": "0x7ff61f3245a2",
+      "text": "push    rbp",
+      "bytes": "55"
+    },
+    {
+      "va": "0x7ff61f3245a3",
+      "text": "push    rbx",
+      "bytes": "53"
+    },
+    {
+      "va": "0x7ff61f3245a4",
+      "text": "sub     rsp, 38h",
+      "bytes": "4883ec38"
+    },
+    {
+      "va": "0x7ff61f3245a8",
+      "text": "mov     rsi, rcx",
+      "bytes": "4889ce"
+    },
+    {
+      "va": "0x7ff61f3245ab",
+      "text": "lea     rcx, aNtoskrnlExe; \"ntoskrnl.exe\"",
+      "bytes": "488d0db6b96600"
+    },
+    {
+      "va": "0x7ff61f3245b2",
+      "text": "xor     edi, edi",
+      "bytes": "31ff"
+    },
+    {
+      "va": "0x7ff61f3245b4",
+      "text": "xor     edx, edx",
+      "bytes": "31d2"
+    },
+    {
+      "va": "0x7ff61f3245b6",
+      "text": "call    sub_7FF61F875100",
+      "bytes": "e8450b5500"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff61f3248ec",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61f324800"
+    },
+    {
+      "site": "0x7ff620edee7c",
+      "code": false,
+      "type": 1,
+      "owner": null
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f3245b6",
+      "target": "0x7ff61f875100",
+      "name": "sub_7FF61F875100",
+      "kind": "call"
+    }
+  ],
+  "data_refs": [
+    {
+      "site": "0x7ff61f3245ab",
+      "target": "0x7ff61f98ff68",
+      "name": "aNtoskrnlExe",
+      "string_hex": "6e746f736b726e6c2e657865",
+      "string": "ntoskrnl.exe"
+    }
+  ],
+  "pseudocode": {
+    "file": "fn_7ff61f3245a0.c",
+    "sha256": "87c2f6a2e243b4530f8e62059cd451f008a68c090adc6d6fd37cfa0ebada4d6d",
+    "warnings": [
+      {
+        "ea": "0x7ff61f875100",
+        "text": "using guessed type void __fastcall __noreturn sub_7FF61F875100(_QWORD, _QWORD);"
+      },
+      {
+        "ea": "0x7ff61f98ff68",
+        "text": "using guessed type wchar_t aNtoskrnlExe[13];"
+      }
+    ]
+  }
+}

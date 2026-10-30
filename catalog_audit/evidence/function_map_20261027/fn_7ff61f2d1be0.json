@@ -1,0 +1,84 @@
+{
+  "va": "0x7ff61f2d1be0",
+  "rva": "0xc1be0",
+  "name": "TlsCallback_1_SetThreadFlag",
+  "segment": ".text",
+  "type": "void __fastcall(__int64, int)",
+  "end_va": "0x7ff61f2d1bed",
+  "chunks": [
+    [
+      "0x7ff61f2d1be0",
+      "0x7ff61f2d1bed"
+    ]
+  ],
+  "chunk_bytes_sha256": "58217d2767185e163bd9f3101946e13743bf9eb025c02e295a29bfddd94d70f3",
+  "byte_count": 13,
+  "instructions": [
+    {
+      "va": "0x7ff61f2d1be0",
+      "text": "cmp     edx, 1",
+      "bytes": "83fa01"
+    },
+    {
+      "va": "0x7ff61f2d1be3",
+      "text": "jnz     short locret_7FF61F2D1BEC",
+      "bytes": "7507"
+    },
+    {
+      "va": "0x7ff61f2d1be5",
+      "text": "mov     cs:byte_7FF61FA5BCE8, 1",
+      "bytes": "c605fca0780001"
+    },
+    {
+      "va": "0x7ff61f2d1bec",
+      "text": "retn",
+      "bytes": "c3"
+    }
+  ],
+  "transfers": [],
+  "data_refs": [
+    {
+      "site": "0x7ff61f2d1be5",
+      "target": {
+        "va": "0x7ff61fa5bce8",
+        "rva": "0x84bce8",
+        "name": "byte_7FF61FA5BCE8",
+        "segment": ".data"
+      },
+      "string": null
+    }
+  ],
+  "callers": [
+    {
+      "from": "0x7ff6203db0c8",
+      "type": 1,
+      "code": false,
+      "owner": null
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 4,
+  "blocks": [
+    {
+      "start": "0x7ff61f2d1be0",
+      "end": "0x7ff61f2d1be5",
+      "successors": [
+        "0x7ff61f2d1be5",
+        "0x7ff61f2d1bec"
+      ]
+    },
+    {
+      "start": "0x7ff61f2d1be5",
+      "end": "0x7ff61f2d1bec",
+      "successors": [
+        "0x7ff61f2d1bec"
+      ]
+    },
+    {
+      "start": "0x7ff61f2d1bec",
+      "end": "0x7ff61f2d1bed",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 0
+}

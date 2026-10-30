@@ -1,0 +1,187 @@
+{
+  "va": "0x7ff61f344bdd",
+  "rva": "0x134bdd",
+  "name": "sub_7FF61F344BDD",
+  "chunks": [
+    [
+      "0x7ff61f344bdd",
+      "0x7ff61f344c1b"
+    ],
+    [
+      "0x7ff6201a8436",
+      "0x7ff6201a8444"
+    ]
+  ],
+  "chunk_bytes_sha256": "0cfac607d6be3228d5d3e99d098c8cd76f61b3782bc440aa07d29f18b19bb205",
+  "instructions": [
+    {
+      "va": "0x7ff61f344bdd",
+      "text": "pop     rdi",
+      "bytes": "5f"
+    },
+    {
+      "va": "0x7ff61f344bde",
+      "text": "push    rcx",
+      "bytes": "51"
+    },
+    {
+      "va": "0x7ff61f344bdf",
+      "text": "mov     rcx, 523C198631104B3Fh",
+      "bytes": "48b93f4b103186193c52"
+    },
+    {
+      "va": "0x7ff61f344be9",
+      "text": "pushfq",
+      "bytes": "9c"
+    },
+    {
+      "va": "0x7ff61f344bea",
+      "text": "add     ecx, 0E588071Bh",
+      "bytes": "81c11b0788e5"
+    },
+    {
+      "va": "0x7ff61f344bf0",
+      "text": "jl      loc_7FF6201A8436",
+      "bytes": "0f8c4038e600"
+    },
+    {
+      "va": "0x7ff61f344bf6",
+      "text": "neg     ecx",
+      "bytes": "f7d9"
+    },
+    {
+      "va": "0x7ff61f344bf8",
+      "text": "movsx   cx, cl",
+      "bytes": "660fbec9"
+    },
+    {
+      "va": "0x7ff61f344bfc",
+      "text": "and     ecx, ecx",
+      "bytes": "23c9"
+    },
+    {
+      "va": "0x7ff61f344bfe",
+      "text": "xchg    rdi, [rsp+8+arg_0]",
+      "bytes": "48877c2410"
+    },
+    {
+      "va": "0x7ff61f344c03",
+      "text": "call    sub_7FF61FAC21AD",
+      "bytes": "e8a5d57700"
+    },
+    {
+      "va": "0x7ff61f344c08",
+      "text": "pop     rdx",
+      "bytes": "5a"
+    },
+    {
+      "va": "0x7ff61f344c09",
+      "text": "push    r15",
+      "bytes": "4157"
+    },
+    {
+      "va": "0x7ff61f344c0b",
+      "text": "pushfq",
+      "bytes": "9c"
+    },
+    {
+      "va": "0x7ff61f344c0c",
+      "text": "mov     r15, 7016DBA3A5B26527h",
+      "bytes": "49bf2765b2a5a3db1670"
+    },
+    {
+      "va": "0x7ff61f344c16",
+      "text": "call    sub_7FF6202B726F",
+      "bytes": "e85426f700"
+    },
+    {
+      "va": "0x7ff6201a8436",
+      "text": "add     [rsp+8+arg_10], 0FFFFFFFFBF00C58Eh",
+      "bytes": "48814424208ec500bf"
+    },
+    {
+      "va": "0x7ff6201a843f",
+      "text": "call    sub_7FF62015FF0B",
+      "bytes": "e8c77afbff"
+    }
+  ],
+  "callers": [
+    {
+      "site": "0x7ff61f24fa1b",
+      "code": true,
+      "type": 17,
+      "owner": "0x7ff61f24e4f0"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f344c03",
+      "target": "0x7ff61fac21ad",
+      "name": "sub_7FF61FAC21AD",
+      "kind": "call"
+    },
+    {
+      "site": "0x7ff61f344c16",
+      "target": "0x7ff6202b726f",
+      "name": "sub_7FF6202B726F",
+      "kind": "call"
+    },
+    {
+      "site": "0x7ff6201a843f",
+      "target": "0x7ff62015ff0b",
+      "name": "sub_7FF62015FF0B",
+      "kind": "call"
+    }
+  ],
+  "data_refs": [],
+  "pseudocode": {
+    "file": "fn_7ff61f344bdd.c",
+    "sha256": "9875b7089e441f30a416cc4f6d232683a43f85f6ab71af4fde7ba2ea4e33b14f",
+    "warnings": [
+      {
+        "ea": "0x7ff61f344bde",
+        "text": "positive sp value 8 has been found"
+      },
+      {
+        "ea": "0x7ff6201a843f",
+        "text": "control flows out of bounds to 7FF6201A8444"
+      },
+      {
+        "ea": "0x7ff61f344c0b",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      },
+      {
+        "ea": "0x7ff61f344c09",
+        "text": "ignored the value written to the shadow area of the succeeding call"
+      },
+      {
+        "ea": "0x7ff61f344bfe",
+        "text": "variable 'v2' is possibly undefined"
+      },
+      {
+        "ea": "0x7ff61f344c16",
+        "text": "variable 'v0' is possibly undefined"
+      },
+      {
+        "ea": "0x7ff61f344c16",
+        "text": "variable 'v1' is possibly undefined"
+      },
+      {
+        "ea": "0x7ff61f344c1b",
+        "text": "using guessed type void __fastcall __noreturn sub_7FF61F344C1B();"
+      },
+      {
+        "ea": "0x7ff61fac21ad",
+        "text": "using guessed type __int64 __fastcall sub_7FF61FAC21AD();"
+      },
+      {
+        "ea": "0x7ff62015ff0b",
+        "text": "using guessed type __int64 __fastcall sub_7FF62015FF0B();"
+      },
+      {
+        "ea": "0x7ff6202b726f",
+        "text": "using guessed type __int64 __fastcall sub_7FF6202B726F();"
+      }
+    ]
+  }
+}

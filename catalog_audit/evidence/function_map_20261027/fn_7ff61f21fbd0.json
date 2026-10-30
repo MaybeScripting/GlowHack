@@ -1,0 +1,81 @@
+{
+  "va": "0x7ff61f21fbd0",
+  "rva": "0xfbd0",
+  "name": "sub_7FF61F21FBD0",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f21fbd5",
+  "chunks": [
+    [
+      "0x7ff61f21fbd0",
+      "0x7ff61f21fbd5"
+    ]
+  ],
+  "chunk_bytes_sha256": "fb48d1721808032a213e145cf5a4106b197f8f1863e24335c0c0998af449e6f9",
+  "byte_count": 5,
+  "instructions": [
+    {
+      "va": "0x7ff61f21fbd0",
+      "text": "jmp     sub_7FF61FC4DE91",
+      "bytes": "e9bce2a200"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f21fbd0",
+      "kind": "jmp",
+      "target": {
+        "va": "0x7ff61fc4de91",
+        "rva": "0xa3de91",
+        "name": "sub_7FF61FC4DE91",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff61fc4de91",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61f28dad2",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61f28d810",
+        "rva": "0x7d810",
+        "name": "Exens_Updater_WaitPidAndSpawnInstaller",
+        "segment": ".text"
+      }
+    },
+    {
+      "from": "0x7ff61f9e3910",
+      "type": 1,
+      "code": false,
+      "owner": null
+    },
+    {
+      "from": "0x7ff620ed3b54",
+      "type": 1,
+      "code": false,
+      "owner": null
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 1,
+  "blocks": [
+    {
+      "start": "0x7ff61f21fbd0",
+      "end": "0x7ff61f21fbd5",
+      "successors": [
+        "0x7ff61fc4de91"
+      ]
+    },
+    {
+      "start": "0x7ff61fc4de91",
+      "end": "0x7ff61fc4de91",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}

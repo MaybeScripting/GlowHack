@@ -1,0 +1,89 @@
+{
+  "va": "0x7ff61f30bd52",
+  "rva": "0xfbd52",
+  "name": "sub_7FF61F30BD52",
+  "segment": ".text",
+  "type": null,
+  "end_va": "0x7ff61f30bd5c",
+  "chunks": [
+    [
+      "0x7ff61f30bd52",
+      "0x7ff61f30bd5c"
+    ]
+  ],
+  "chunk_bytes_sha256": "cc66dd9541b8e766a20d4b803cccfef72f3aa735a892ff64e8f6e9600f811148",
+  "byte_count": 10,
+  "instructions": [
+    {
+      "va": "0x7ff61f30bd52",
+      "text": "push    rbp",
+      "bytes": "55"
+    },
+    {
+      "va": "0x7ff61f30bd53",
+      "text": "call    sub_7FF6202A88F6",
+      "bytes": "e89ecbf900"
+    },
+    {
+      "va": "0x7ff61f30bd58",
+      "text": "repne cld",
+      "bytes": "f2fc"
+    },
+    {
+      "va": "0x7ff61f30bd5a",
+      "text": "stosb",
+      "bytes": "aa"
+    },
+    {
+      "va": "0x7ff61f30bd5b",
+      "text": "int     3; Trap to Debugger",
+      "bytes": "cc"
+    }
+  ],
+  "transfers": [
+    {
+      "site": "0x7ff61f30bd53",
+      "kind": "call",
+      "target": {
+        "va": "0x7ff6202a88f6",
+        "rva": "0x10988f6",
+        "name": "sub_7FF6202A88F6",
+        "segment": ".nIq"
+      },
+      "function_start": "0x7ff6202a88f6",
+      "entry_matches": true,
+      "external_to_function": true
+    }
+  ],
+  "data_refs": [],
+  "callers": [
+    {
+      "from": "0x7ff61fc0b501",
+      "type": 17,
+      "code": true,
+      "owner": {
+        "va": "0x7ff61fc093fe",
+        "rva": "0x9f93fe",
+        "name": "Exens_WindowScan_NtUserGetWindowDisplayAffinity",
+        "segment": ".nIq"
+      }
+    }
+  ],
+  "indirect_transfers": [],
+  "instruction_count": 5,
+  "blocks": [
+    {
+      "start": "0x7ff61f30bd52",
+      "end": "0x7ff61f30bd5c",
+      "successors": [
+        "0x7ff61f30bd5c"
+      ]
+    },
+    {
+      "start": "0x7ff61f30bd5c",
+      "end": "0x7ff61f30bd5c",
+      "successors": []
+    }
+  ],
+  "discovery_depth": 1
+}
