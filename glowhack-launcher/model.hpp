@@ -115,7 +115,10 @@ public:
         }
         if (worker.joinable()) worker.join();
         std::lock_guard lock(mutex);
-        terminate_child(child);
+        if (child.process) {
+            CloseHandle(child.process);
+            child = {};
+        }
         clear_session_locked();
     }
 

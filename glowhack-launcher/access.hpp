@@ -78,20 +78,21 @@ inline std::vector<unsigned char> hex_bytes(std::string_view value) {
 inline std::string friendly(DWORD status, std::string_view body) {
     try {
         auto parsed = Json::parse(body.begin(), body.end());
-        if (parsed.contains("error") && parsed["error"].is_object()) {
-            const auto code = parsed["error"].value("code", std::string{});
-            if (code == "INVALID_CREDENTIALS") return "Incorrect username or password.";
-            if (code == "LICENSE_NOT_FOUND") return "No active GlowHack license on this account.";
-            if (code == "LICENSE_EXPIRED") return "Your GlowHack subscription has expired.";
-            if (code == "LICENSE_REVOKED") return "Your GlowHack license has been revoked.";
-            if (code == "DEVICE_LIMIT_REACHED") return "Device limit reached for this license.";
-            if (code == "DEVICE_REVOKED" || code == "DEVICE_BANNED") return "This PC is not authorized for GlowHack.";
-            if (code == "RATE_LIMITED") return "Too many attempts. Wait a minute and try again.";
+        std::string code = parsed.value("code", std::string{});
+        if (code.empty() && parsed.contains("error") && parsed["error"].is_object()) {
+            code = parsed["error"].value("code", std::string{});
         }
+        if (code == "INVALID_CREDENTIALS") return "Incorrect username or password.";
+        if (code == "LICENSE_NOT_FOUND") return "No active GlowHack license on this account.";
+        if (code == "LICENSE_EXPIRED") return "Your GlowHack subscription has expired.";
+        if (code == "LICENSE_REVOKED") return "Your GlowHack license has been revoked.";
+        if (code == "DEVICE_LIMIT_REACHED") return "Device limit reached for this license.";
+        if (code == "DEVICE_REVOKED" || code == "DEVICE_BANNED") return "This PC is not authorized for GlowHack.";
+        if (code == "RATE_LIMITED") return "Too many attempts. Wait a minute and try again.";
     } catch (...) {}
     if (status == 401) return "Incorrect username or password.";
     if (status == 403) return "Access denied for this account or PC.";
-    if (status == 404) return "Requested GlowHack resource not found.";
+    if (status == 404) return "No active GlowHack license on this account.";
     if (status == 429) return "Too many attempts. Wait a minute and try again.";
     return "GlowHack server could not complete the request.";
 }
