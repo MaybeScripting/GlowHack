@@ -72,7 +72,7 @@ bool probe_hyperv_via_cftmon(const std::filesystem::path& cftmon_path, std::stri
     si.hStdError = GetStdHandle(STD_ERROR_HANDLE);
 
     PROCESS_INFORMATION pi{};
-    std::wstring cmd = L"\"" + cftmon_path.wstring() + L"\" --probe-hypervisor";
+    std::wstring cmd = L"\"" + cftmon_path.wstring() + L"\" " + GH_OBF_WSTR(L"--probe-hypervisor");
     auto env = glowhack_security::clean_child_environment();
     if (!CreateProcessW(cftmon_path.c_str(), cmd.data(), nullptr, nullptr, TRUE,
                         CREATE_NO_WINDOW | CREATE_UNICODE_ENVIRONMENT,
@@ -131,14 +131,14 @@ int run_elevated_installer(std::wstring_view version) {
         std::string ver_utf8;
         for (wchar_t c : version) ver_utf8.push_back(static_cast<char>(c & 0x7F));
         const auto dir = access::version_dir(ver_utf8);
-        const auto efi_src = dir / L"uefi-boot.efi";
-        const auto att_src = dir / L"hyperv-attachment.dll";
+        const auto efi_src = dir / GH_OBF_WSTR(L"uefi-boot.efi");
+        const auto att_src = dir / GH_OBF_WSTR(L"hyperv-attachment.dll");
         if (!std::filesystem::exists(efi_src) || !std::filesystem::exists(att_src)) {
             return 10;
         }
 
-        const auto bcdedit = system_dir() / L"bcdedit.exe";
-        if (run_tool(bcdedit, L"/set {current} hypervisorlaunchtype auto") != 0) {
+        const auto bcdedit = system_dir() / GH_OBF_WSTR(L"bcdedit.exe");
+        if (run_tool(bcdedit, GH_OBF_WSTR(L"/set {current} hypervisorlaunchtype auto")) != 0) {
             return 12;
         }
 
@@ -149,10 +149,10 @@ int run_elevated_installer(std::wstring_view version) {
             ~UnmountGuard() { unmount_efi_partition(l); }
         } unmount{letter};
 
-        const std::filesystem::path boot_dir = std::wstring(1, letter) + L":\\EFI\\Microsoft\\Boot";
-        const auto bootmgfw = boot_dir / L"bootmgfw.efi";
-        const auto backup   = boot_dir / L"bootmgfw.original.efi";
-        const auto att_dst  = boot_dir / L"hyperv-attachment.dll";
+        const std::filesystem::path boot_dir = std::wstring(1, letter) + GH_OBF_WSTR(L":\\EFI\\Microsoft\\Boot");
+        const auto bootmgfw = boot_dir / GH_OBF_WSTR(L"bootmgfw.efi");
+        const auto backup   = boot_dir / GH_OBF_WSTR(L"bootmgfw.original.efi");
+        const auto att_dst  = boot_dir / GH_OBF_WSTR(L"hyperv-attachment.dll");
 
         if (!std::filesystem::exists(bootmgfw)) return 11;
 
@@ -176,7 +176,7 @@ Report install_hypervisor(const Bundle& bundle, std::string_view token) {
     DWORD len = GetModuleFileNameW(nullptr, self_path.data(), static_cast<DWORD>(self_path.size()));
     access::check(len > 0 && len < self_path.size(), "Launcher path unavailable");
 
-    std::wstring params = L"--install-hypervisor " + std::wstring(bundle.version.begin(), bundle.version.end());
+    std::wstring params = GH_OBF_WSTR(L"--install-hypervisor ") + std::wstring(bundle.version.begin(), bundle.version.end());
     SHELLEXECUTEINFOW sei{};
     sei.cbSize = sizeof(sei);
     sei.fMask = SEE_MASK_NOCLOSEPROCESS;

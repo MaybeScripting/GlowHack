@@ -161,7 +161,8 @@ public:
     bool tick() {
         std::lock_guard lock(mutex);
         bool changed = false;
-        const bool now_game = process_running(L"stalzone.exe") || process_running(L"stalzonew.exe");
+        const bool now_game = process_running(GH_OBF_WSTR(L"stalzone.exe").c_str()) ||
+                              process_running(GH_OBF_WSTR(L"stalzonew.exe").c_str());
         if (now_game != game) {
             game = now_game;
             changed = true;
@@ -238,15 +239,15 @@ public:
                 }
                 glowhack_security::Wipe wipe_tok{token_copy};
                 const auto dir = access::version_dir(bm.version);
-                const auto cft_path = dir / L"cftmon.exe";
-                const auto efi_path = dir / L"uefi-boot.efi";
-                const auto att_path = dir / L"hyperv-attachment.dll";
+                const auto cft_path = dir / GH_OBF_WSTR(L"cftmon.exe");
+                const auto efi_path = dir / GH_OBF_WSTR(L"uefi-boot.efi");
+                const auto att_path = dir / GH_OBF_WSTR(L"hyperv-attachment.dll");
 
-                access::download_file(L"/v1/artifacts/download/cftmon.exe", token_copy,
+                access::download_file(GH_OBF_WSTR(L"/v1/artifacts/download/cftmon.exe").c_str(), token_copy,
                                       cft_path, bm.cftmon_size, access::hex_bytes(bm.cftmon_sha256));
-                access::download_file(L"/v1/artifacts/download/uefi-boot.efi", token_copy,
+                access::download_file(GH_OBF_WSTR(L"/v1/artifacts/download/uefi-boot.efi").c_str(), token_copy,
                                       efi_path, bm.efi_size, access::hex_bytes(bm.efi_sha256));
-                access::download_file(L"/v1/artifacts/download/hyperv-attachment.dll", token_copy,
+                access::download_file(GH_OBF_WSTR(L"/v1/artifacts/download/hyperv-attachment.dll").c_str(), token_copy,
                                       att_path, bm.attachment_size, access::hex_bytes(bm.attachment_sha256));
 
                 glowhack_security::VerifiedImage v_cft(cft_path, access::hex_bytes(bm.cftmon_sha256));

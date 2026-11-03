@@ -1,5 +1,6 @@
 #pragma once
 #include "device.hpp"
+#include "obf.hpp"
 #include "process_security.hpp"
 #include "third_party/json.hpp"
 #include <Windows.h>
@@ -254,7 +255,7 @@ inline LoginResult login_and_fetch_manifest(std::string_view username, std::stri
         {"device_fingerprint", dev_id}
     };
     glowhack_security::WipeJson wipe_login_req{login_req};
-    auto login_resp = http_json(L"POST", L"/v1/auth/login", &login_req);
+    auto login_resp = http_json(L"POST", GH_OBF_WSTR(L"/v1/auth/login").c_str(), &login_req);
     glowhack_security::WipeJson wipe_login_resp{login_resp};
 
     const auto session_id = login_resp.at("session_id").get<std::string>();
@@ -279,14 +280,14 @@ inline LoginResult login_and_fetch_manifest(std::string_view username, std::stri
         }}
     };
     glowhack_security::WipeJson wipe_verify_req{verify_req};
-    auto verify_resp = http_json(L"POST", L"/v1/device/verify", &verify_req);
+    auto verify_resp = http_json(L"POST", GH_OBF_WSTR(L"/v1/device/verify").c_str(), &verify_req);
     glowhack_security::WipeJson wipe_verify_resp{verify_resp};
 
     LoginResult out;
     out.token = verify_resp.at("token").get<std::string>();
 
     // Step 3: Fetch signed artifact manifest from GET /v1/artifacts/manifest
-    auto manifest_resp = http_json(L"GET", L"/v1/artifacts/manifest", nullptr, out.token);
+    auto manifest_resp = http_json(L"GET", GH_OBF_WSTR(L"/v1/artifacts/manifest").c_str(), nullptr, out.token);
     for (const auto& item : manifest_resp.at("builds")) {
         BuildManifest bm;
         bm.region            = item.at("region").get<std::string>();
@@ -300,7 +301,7 @@ inline LoginResult login_and_fetch_manifest(std::string_view username, std::stri
         bm.attachment_size   = item.at("attachment_size").get<std::uint64_t>();
         const auto sig       = item.at("signature").get<std::string>();
 
-        const std::string signed_msg = "GLOWHACK-MANIFEST-V1|" + bm.version + "|" +
+        const std::string signed_msg = GH_OBF_STR("GLOWHACK-MANIFEST-V1|") + bm.version + "|" +
             bm.cftmon_sha256 + "|" + std::to_string(bm.cftmon_size) + "|" +
             bm.efi_sha256 + "|" + std::to_string(bm.efi_size) + "|" +
             bm.attachment_sha256 + "|" + std::to_string(bm.attachment_size);
@@ -318,13 +319,13 @@ inline std::string fetch_signed_lease_line(std::string_view token, std::string_v
         {"device_id", dev_id},
         {"mode", std::string(mode)}
     };
-    auto resp = http_json(L"POST", L"/v1/artifacts/lease", &req, token);
+    auto resp = http_json(L"POST", GH_OBF_WSTR(L"/v1/artifacts/lease").c_str(), &req, token);
     const auto session_id = resp.at("session_id").get<std::string>();
     const auto unlock_key = resp.at("unlock_key").get<std::string>();
     const auto expires    = resp.at("expires").get<long long>();
     const auto sig        = resp.at("signature").get<std::string>();
 
-    const std::string signed_msg = "GLOWHACK-LEASE-V1|" + session_id + "|" + dev_id + "|" +
+    const std::string signed_msg = GH_OBF_STR("GLOWHACK-LEASE-V1|") + session_id + "|" + dev_id + "|" +
         unlock_key + "|" + std::to_string(expires);
     check(glowhack_device::verify_server_p256(signed_msg, sig),
           "Server lease signature verification failed");

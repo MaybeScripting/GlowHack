@@ -156,7 +156,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show_cmd) {
             ~FreeArgs() { LocalFree(a); }
         } free_args{argv};
 
-        if (argc >= 3 && wcscmp(argv[1], L"--install-hypervisor") == 0) {
+        if (argc >= 3 && wcscmp(argv[1], GH_OBF_WSTR(L"--install-hypervisor").c_str()) == 0) {
             return hypervisor::run_elevated_installer(argv[2]);
         }
         if (argc >= 4 && wcscmp(argv[1], L"--e2e-verify") == 0) {
