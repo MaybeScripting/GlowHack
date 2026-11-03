@@ -14,6 +14,9 @@ namespace glowhack_security {
 template <class Buffer>
 struct Wipe {
     Buffer& value;
+    explicit Wipe(Buffer& v) noexcept : value(v) {}
+    Wipe(const Wipe&) = delete;
+    Wipe& operator=(const Wipe&) = delete;
     ~Wipe() noexcept {
         if (!value.empty()) {
             SecureZeroMemory(value.data(), value.size() * sizeof(typename Buffer::value_type));

@@ -22,7 +22,10 @@ struct Request {
     std::uint64_t id{};
     int stage{};
     std::string command, username, password, region;
-    glowhack_security::Wipe<std::string> wipe_username{username}, wipe_password{password};
+    ~Request() noexcept {
+        if (!username.empty()) SecureZeroMemory(username.data(), username.size());
+        if (!password.empty()) SecureZeroMemory(password.data(), password.size());
+    }
 };
 inline bool trusted(std::wstring_view uri) noexcept { return uri == document; }
 inline bool allowed_asset(std::wstring_view uri) noexcept {
