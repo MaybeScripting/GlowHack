@@ -205,6 +205,7 @@ class Host : public std::enable_shared_from_this<Host> {
                     self->ready = true;
                     self->controller->put_IsVisible(TRUE);
                     self->resize();
+                    self->focus();
                     if (!self->last_state.empty()) self->send(self->last_state);
                 }
             }
@@ -213,17 +214,21 @@ class Host : public std::enable_shared_from_this<Host> {
         require(view->add_WebMessageReceived(Callback<ICoreWebView2WebMessageReceivedEventHandler>([weak](auto*, auto* args) -> HRESULT {
             try {
                 auto self = weak.lock();
-                if (!self || !self->ready) return S_OK;
+                if (!self || self->stopped) return S_OK;
                 ComText source, json;
                 if (FAILED(args->get_Source(&source.value)) || FAILED(args->get_WebMessageAsJson(&json.value)) ||
-                    !source.value || !json.value) return S_OK;
+                    !source.value || !json.value || !bridge::trusted(source.value)) return S_OK;
                 auto message = utf8(json.value);
                 glowhack_security::Wipe wipe_message{message};
+                self->ready = true;
+                self->controller->put_IsVisible(TRUE);
+                self->resize();
                 self->on_message(source.value, message);
             } catch (...) {}
             return S_OK;
         }).Get(), &token));
         resize();
+        require(controller->put_IsVisible(TRUE));
         require(view->Navigate(bridge::document));
     }
     void start_attempt(bool recover) {
@@ -305,6 +310,9 @@ public:
         RECT rc{};
         GetClientRect(window, &rc);
         controller->put_Bounds(rc);
+    }
+    void focus() {
+        if (controller) controller->MoveFocus(COREWEBVIEW2_MOVE_FOCUS_REASON_PROGRAMMATIC);
     }
     void shutdown() noexcept {
         stopped = true;

@@ -2,7 +2,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const bridge = window.chrome?.webview;
-  let state = {stage:0,busy:true,closing:false,game:false};
+  let state = {stage:0,busy:false,closing:false,game:false};
   let connected=false,requestId=0,pending=0,timeout;
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   let transitions=[];
@@ -48,7 +48,8 @@
     $('flow-label').textContent=stage===0?'Sign in':'Session';
     document.querySelector('.glass').dataset.busy=String(connected&&(!!pending||state.busy));
     $('login-form').hidden=stage!==0;$('session-panel').hidden=stage===0;
-    for(const id of ['username','password','show-password'])$(id).disabled=blocked;
+    const inputsBlocked=state.closing||(stage===0&&state.busy);
+    for(const id of ['username','password','show-password'])$(id).disabled=inputsBlocked;
     $('login-button').disabled=blocked||!$('username').value.trim()||!$('password').value;
     $('login-button').querySelector('span').textContent=connected&&(pending||state.busy)?'Signing in…':'Sign in';
     $('session-hint').textContent=stage===4&&!state.failed&&state.message?.startsWith('Ready.')?'Press Insert in game.':'';

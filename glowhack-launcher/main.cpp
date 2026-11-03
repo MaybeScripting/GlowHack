@@ -69,6 +69,9 @@ LRESULT CALLBACK wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
     case WM_SIZE:
         if (ctrl && ctrl->web) ctrl->web->resize();
         return 0;
+    case WM_SETFOCUS:
+        if (ctrl && ctrl->web) ctrl->web->focus();
+        return 0;
     case WM_TIMER:
         if (ctrl) {
             if (ctrl->web) ctrl->web->tick();
