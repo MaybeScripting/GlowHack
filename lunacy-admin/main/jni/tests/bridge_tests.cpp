@@ -502,6 +502,9 @@ int main(int argc, char** argv) {
         expect(!native_regions.empty() && std::all_of(native_regions.begin(), native_regions.end(),
             [](const Region& r) { return r.readable && r.size != 0; }), "Win32 memory region enumeration failed");
         rejects([&] { native->read(0, native_mz); }, "Invalid Win32 address accepted");
+        set_runtime_unlock_key(0);
+        expect(!hyperv_available(), "Locked hyper-reV transport must not respond without runtime unlock key");
+        set_runtime_unlock_key(0x8F4E2B91C73A6D55ull);
         if (!hyperv_available()) {
             rejects([&] { open_hyperv_process(4, L"jvm.dll"); }, "Inactive hyper-reV accepted");
         } else {

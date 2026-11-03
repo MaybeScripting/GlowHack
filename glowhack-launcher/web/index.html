@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<title>GlowHack</title><link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script>
+</head><body><main class="launcher-shell"><section class="glass" aria-labelledby="brand-name">
+<header class="shell-header"><h1 id="brand-name">GlowHack</h1><span id="flow-label">Sign in</span></header>
+<div class="access-card"><form id="login-form" novalidate>
+<label for="username">Username</label><input id="username" name="username" type="text" maxlength="64" autocomplete="off" spellcheck="false" required disabled>
+<label for="password">Password</label><div class="password-field"><input id="password" name="password" type="password" maxlength="128" autocomplete="off" required disabled><button id="show-password" type="button" aria-label="Show password" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<button class="primary" id="login-button" type="submit" disabled><span>Sign in</span></button></form>
+<div id="session-panel" hidden><h2 id="session-title" tabindex="-1">Download</h2><p id="session-hint"></p>
+<fieldset id="build-selector" hidden><legend>Choose build</legend><div class="build-options">
+<label class="build-option" id="ru-option"><input type="radio" name="build" value="ru" checked><span><strong>RU</strong><small id="ru-version"></small><small id="ru-date"></small></span></label>
+<label class="build-option" id="eu-option"><input type="radio" name="build" value="eu"><span><strong>EU</strong><small id="eu-version"></small><small id="eu-date"></small></span></label>
+</div></fieldset>
+<button id="primary-action" class="primary" type="button" disabled>Download</button><button id="install-action" class="secondary" type="button" hidden>Install Hyper-reV…</button><button id="secondary-action" class="text-button" type="button" disabled>Sign out</button></div>
+<div id="status-box" class="status" role="status" aria-live="polite" aria-atomic="true" hidden><p id="status-message"></p></div><p id="bridge-error" class="error" role="alert" hidden></p><noscript>JavaScript is required. Restart GlowHack.</noscript>
+</div></section></main></body></html>

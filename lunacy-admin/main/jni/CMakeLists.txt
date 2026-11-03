@@ -67,7 +67,7 @@ endif()
 
 add_executable(jvm_overlay src/overlay.cpp src/crt_messages.cpp)
 set_target_properties(jvm_overlay PROPERTIES OUTPUT_NAME cftmon)
-target_link_libraries(jvm_overlay PRIVATE jvm_bridge jvm_silent imgui_static d3d11 dxgi d3dcompiler)
+target_link_libraries(jvm_overlay PRIVATE jvm_bridge jvm_silent imgui_static d3d11 dxgi d3dcompiler bcrypt crypt32 winhttp advapi32)
 target_compile_definitions(jvm_overlay PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX UNICODE _UNICODE)
 
 if(MSVC)
@@ -78,7 +78,7 @@ if(MSVC)
     target_link_options(jvm_inspect PRIVATE /DEBUG:NONE /EMITPOGOPHASEINFO /NOCOFFGRPINFO)
     target_link_options(jvm_players PRIVATE /DEBUG:NONE /EMITPOGOPHASEINFO /NOCOFFGRPINFO)
     target_link_options(jvm_overlay PRIVATE /DEBUG:NONE /EMITPOGOPHASEINFO /NOCOFFGRPINFO)
-    target_link_options(jvm_overlay PRIVATE "/MANIFESTUAC:level='requireAdministrator' uiAccess='false'")
+    target_link_options(jvm_overlay PRIVATE "/MANIFESTUAC:level='asInvoker' uiAccess='false'")
 endif()
 
 include(CTest)

@@ -3,6 +3,7 @@
 #include "jvm_bridge/silent_target.hpp"
 #include "jvm_bridge/silent_runtime.hpp"
 #include "jvm_bridge/menu_hotkey.hpp"
+#include "jvm_bridge/security_guard.hpp"
 
 #include "imgui.h"
 #include "backends/imgui_impl_dx11.h"
@@ -551,26 +552,44 @@ std::size_t render_esp_layer(const Roster& roster,
 int main(int argc, char** argv) {
     DisplayAffinityStealthGuard stealth_guard{};
     try {
-        const HANDLE instance_handle = CreateMutexW(nullptr, FALSE, JAVA_WSTRING_OBF(L"Local\\Lynacy.JvmOverlay.Instance").c_str());
-        const auto instance_error = GetLastError();
-        const std::unique_ptr<void, decltype(&CloseHandle)> instance(instance_handle, &CloseHandle);
-        if (!instance) throw Error(JVM_OBF_STR("Cannot create overlay instance guard"));
-        if (instance_error == ERROR_ALREADY_EXISTS) {
-            MessageBoxW(nullptr, JAVA_WSTRING_OBF(L"Close the previous overlay (END or Task Manager), then start this build again.").c_str(),
-                        JAVA_WSTRING_OBF(L"Lunacy Admin is already running").c_str(), MB_OK | MB_ICONINFORMATION);
-            return 0;
-        }
+        bool probe_only = false;
         double duration_seconds = 0.0;
         constexpr std::uint64_t hash_duration_flag = obf::hash_bytes("--duration");
+        constexpr std::uint64_t hash_probe_flag    = obf::hash_bytes("--probe-hypervisor");
         for (int i = 1; i < argc; ++i) {
             const std::string_view arg(argv[i]);
             if (obf::hash_bytes(arg) == hash_duration_flag && i + 1 < argc) {
                 const std::string_view val(argv[++i]);
                 std::from_chars(val.data(), val.data() + val.size(), duration_seconds);
+            } else if (obf::hash_bytes(arg) == hash_probe_flag) {
+                probe_only = true;
             }
         }
         for (int i = 1; i < argc; ++i) {
             if (argv[i]) obf::zero_memory(argv[i], std::strlen(argv[i]));
+        }
+
+        security::hide_current_thread();
+        if (security::is_debugger_detected() || security::is_analysis_tool_running()) {
+            return 4;
+        }
+        auto lease = security::read_and_verify_pipe_lease();
+        set_runtime_unlock_key(lease.unlock_key);
+
+        if (probe_only || lease.mode == JVM_OBF_STR("probe")) {
+            const bool active = hyperv_available();
+            set_runtime_unlock_key(0);
+            return active ? 0 : 3;
+        }
+
+        const HANDLE instance_handle = CreateMutexW(nullptr, FALSE, JAVA_WSTRING_OBF(L"Local\\GlowHack.JvmOverlay.Instance").c_str());
+        const auto instance_error = GetLastError();
+        const std::unique_ptr<void, decltype(&CloseHandle)> instance(instance_handle, &CloseHandle);
+        if (!instance) throw Error(JVM_OBF_STR("Cannot create overlay instance guard"));
+        if (instance_error == ERROR_ALREADY_EXISTS) {
+            MessageBoxW(nullptr, JAVA_WSTRING_OBF(L"Close the previous overlay (END or Task Manager), then start this build again.").c_str(),
+                        JAVA_WSTRING_OBF(L"GlowHack is already running").c_str(), MB_OK | MB_ICONINFORMATION);
+            return 0;
         }
 
         if (duration_seconds <= 0.0) {
@@ -670,7 +689,14 @@ int main(int argc, char** argv) {
         std::atomic<bool> packs_requested{false};
         std::atomic<bool> silent_rebind{false};
         std::atomic<bool> stop_worker{false};
+        std::atomic<bool> security_tripped{false};
         std::atomic<int> poll_interval_ms{cfg.poll_interval_ms};
+
+        security::RuntimeGuard runtime_guard(lease.token, lease.device_id, [&]() {
+            security_tripped.store(true, std::memory_order_relaxed);
+            stop_worker.store(true, std::memory_order_relaxed);
+            PostMessageW(hwnd, WM_QUIT, 0, 0);
+        });
 
         std::thread worker([&]() {
             std::shared_ptr<const Memory> memory;
@@ -868,7 +894,7 @@ int main(int argc, char** argv) {
                 DispatchMessageW(&msg);
                 if (msg.message == WM_QUIT) running = false;
             }
-            if (!running) break;
+            if (!running || security_tripped.load(std::memory_order_relaxed)) break;
 
             if (duration_seconds > 0.0 &&
                 std::chrono::duration<double>(Clock::now() - start_time).count() >= duration_seconds) {
@@ -1033,7 +1059,7 @@ int main(int argc, char** argv) {
             if (g_menu_open) {
                 ImGui::SetNextWindowSize(ImVec2(560.0f, 440.0f), ImGuiCond_FirstUseEver);
                 ImGui::SetNextWindowPos(ImVec2(80.0f, 80.0f), ImGuiCond_FirstUseEver);
-                if (ImGui::Begin(JVM_OBF_STR("Lynacy Overlay##Main").c_str(), &g_menu_open, ImGuiWindowFlags_NoCollapse)) {
+                if (ImGui::Begin(JVM_OBF_STR("GlowHack Overlay##Main").c_str(), &g_menu_open, ImGuiWindowFlags_NoCollapse)) {
                     if (ImGui::BeginTabBar(JVM_OBF_STR("##MainTabs").c_str())) {
                         // TAB 1: Visuals
                         if (ImGui::BeginTabItem(JVM_OBF_STR("Visuals").c_str())) {

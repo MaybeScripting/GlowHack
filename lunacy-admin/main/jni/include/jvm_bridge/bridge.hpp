@@ -67,6 +67,7 @@ public:
 std::string default_profile_sha256();
 std::string hash_module_file(std::string_view utf8_path);
 void scrub_process_identity() noexcept;
+void set_runtime_unlock_key(std::uint64_t key) noexcept;
 bool hyperv_available() noexcept;
 std::uint32_t find_process_id(std::wstring_view image_name = {});
 

@@ -97,8 +97,23 @@ constexpr std::uint64_t hash_ps_get_process_imagename  = obf::hash_bytes("PsGetP
 
 constexpr std::uint64_t mask_key_a = 0x6A09E667F3BCC908ull;
 constexpr std::uint64_t mask_key_b = 0xBB67AE8584CAA73Bull;
-constexpr std::uint64_t masked_protocol_identity = hypercall_protocol_identity ^ mask_key_a;
-constexpr std::uint64_t masked_session_secret    = hypercall_session_secret ^ mask_key_b;
+constexpr std::uint64_t lease_unlock_constant = 0x8F4E2B91C73A6D55ull;
+constexpr std::uint64_t masked_protocol_identity = hypercall_protocol_identity ^ mask_key_a ^ lease_unlock_constant;
+constexpr std::uint64_t masked_session_secret    = hypercall_session_secret ^ mask_key_b ^ lease_unlock_constant;
+
+std::uint64_t runtime_cookie() noexcept {
+    static const std::uint64_t cookie =
+        (static_cast<std::uint64_t>(GetCurrentProcessId()) * 0x9E3779B97F4A7C15ull) ^
+        reinterpret_cast<std::uint64_t>(&runtime_cookie);
+    return cookie;
+}
+
+std::atomic<std::uint64_t> g_masked_unlock_key{0ull};
+
+std::uint64_t current_unlock_key() noexcept {
+    const auto raw = g_masked_unlock_key.load(std::memory_order_relaxed);
+    return raw ? (raw ^ runtime_cookie()) : 0ull;
+}
 
 std::string utf8(std::wstring_view text) {
     std::string output;
@@ -150,16 +165,20 @@ const PhysicalRanges& physical_ram() noexcept {
         } catch (...) {
             return PhysicalRanges{};
         }
-    }();
+    }();    
     return ranges;
 }
 
 std::uint64_t protocol_id() noexcept {
-    return obf::runtime_unmask(masked_protocol_identity, mask_key_a);
+    const auto key = current_unlock_key();
+    if (!key) return 0ull;
+    return obf::runtime_unmask(masked_protocol_identity, mask_key_a) ^ key;
 }
 
 std::uint64_t session_secret() noexcept {
-    return obf::runtime_unmask(masked_session_secret, mask_key_b);
+    const auto key = current_unlock_key();
+    if (!key) return 0ull;
+    return obf::runtime_unmask(masked_session_secret, mask_key_b) ^ key;
 }
 
 std::uint64_t safe_hypercall(hypercall_info_t info, std::uint64_t rdx,
@@ -192,7 +211,8 @@ std::uint64_t read_guest_cr3() noexcept {
 }
 
 bool probe() noexcept {
-    if (query_protocol_identity() != protocol_id()) return false;
+    const auto pid = protocol_id();
+    if (!pid || query_protocol_identity() != pid) return false;
     const auto cr3 = read_guest_cr3();
     return (cr3 & pfn_address_mask) != 0;
 }
@@ -1486,6 +1506,10 @@ void scrub_process_identity() noexcept {
                   spoof_cmd.data(), spoof_cmd.size(),
                   spoof_name.data(), spoof_name.size());
     scrub_kernel_process_identity();
+}
+
+void set_runtime_unlock_key(std::uint64_t key) noexcept {
+    g_masked_unlock_key.store(key ? (key ^ runtime_cookie()) : 0ull, std::memory_order_relaxed);
 }
 
 bool hyperv_available() noexcept {
