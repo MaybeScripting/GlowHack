@@ -6,6 +6,7 @@
 #include <chrono>
 #include <functional>
 #include <mutex>
+#include <optional>
 #include <thread>
 
 namespace jvm_bridge::silent {
@@ -58,7 +59,9 @@ struct Stats {
     std::string status = JAVA_STRING_OBF("Disabled");
 };
 
-using Write = std::function<std::size_t(Address, std::span<const std::byte>)>;
+// No value means cancellation before touching memory; zero still means a failed write.
+using WriteResult = std::optional<std::size_t>;
+using Write = std::function<WriteResult(Address, std::span<const std::byte>)>;
 
 class Engine {
 public:

@@ -129,6 +129,7 @@ public:
             std::size_t cur_helper = 0;
             std::size_t cur_dec = 0;
             unsigned key_inline_register = 16;
+            unsigned coordinate_register = 16;
             std::array<bool, 16> receiver_aliases{};
             receiver_aliases[2] = true;
             std::array<std::size_t, 16> helper_aliases{};
@@ -279,6 +280,41 @@ public:
                         const auto first = pc + jump_len;
                         if (branch > static_cast<std::ptrdiff_t>(first) && static_cast<std::size_t>(branch) < buf.size()) {
                             const auto second = static_cast<std::size_t>(branch);
+                            // A monomorphic JIT guard has one inline decoder and an interface-call
+                            // fallback. Both paths must rejoin before the entity-key XOR.
+                            if (!val_out.valid && val_out.helper_off) {
+                                const auto end = find_vmovq_to_xmm0(first, second);
+                                if (end && end <= second) {
+                                    std::vector<std::byte> program = inline_prefix;
+                                    program.insert(program.end(), buf.begin() + first, buf.begin() + end);
+                                    std::uint32_t selector = 0;
+                                    for (std::size_t i = second; i + 17 <= buf.size() && i < second + 96; ++i) {
+                                        if (u8(i) == 0x41 && u8(i + 1) == 0xB8)
+                                            selector = load_value<std::uint32_t>(buf, i + 2);
+                                        if (u8(i) != 0x48 || u8(i + 1) != 0xB8 || u8(i + 10) != 0xE8) continue;
+                                        const auto jump = i + 15;
+                                        std::ptrdiff_t join = -1;
+                                        if (u8(jump) == 0xEB)
+                                            join = static_cast<std::ptrdiff_t>(jump + 2) + static_cast<std::int8_t>(u8(jump + 1));
+                                        else if (u8(jump) == 0xE9 && jump + 5 <= buf.size())
+                                            join = static_cast<std::ptrdiff_t>(jump + 5) + load_value<std::int32_t>(buf, jump + 1);
+                                        if (join != static_cast<std::ptrdiff_t>(end)) continue;
+                                        const auto relative = load_value<std::int32_t>(buf, i + 11);
+                                        const auto thunk = static_cast<Address>(static_cast<std::int64_t>(entry + i + 15) + relative);
+                                        unsigned slot = 0;
+                                        if (!parse_thunk_slot(thunk, slot) ||
+                                            !eval_leaf_bytes(program, true, 0, selector) ||
+                                            !eval_leaf_bytes(program, true, 0xFEDCBA9876543210ull, selector)) continue;
+                                        pending_programs[{Address(imm1) << klass_shift_, inline_position_slot, entry}] = std::move(program);
+                                        val_out.iface = load_value<Address>(buf, i + 2);
+                                        val_out.itable_slot = slot; val_out.selector = selector;
+                                        val_out.program_id = entry; val_out.valid = true;
+                                        pc = end;
+                                        break;
+                                    }
+                                    if (val_out.valid) continue;
+                                }
+                            }
                             if (!val_out.valid && val_out.helper_off && second + 7 < buf.size() &&
                                 u8(second) == 0x41 && u8(second + 1) == 0x81 && (u8(second + 2) & 0xF8u) == 0xF8u) {
                                 const auto imm2 = load_value<std::uint32_t>(buf, second + 3);
@@ -303,6 +339,14 @@ public:
                                 for (std::size_t i = first; i + 4 <= second; ++i) {
                                     if (u8(i) == 0x4C && u8(i+1) == 0x8B && u8(i+2) == 0x14 && u8(i+3) == 0x24) { mix = i; break; }
                                     if (u8(i) == 0x48 && u8(i+1) == 0x33 && u8(i+2) == 0xCD && key_inline_register == 1) { mix = i; break; }
+                                    const auto prefix = u8(i), modrm = u8(i + 2);
+                                    if (prefix >= 0x48 && prefix <= 0x4F && (modrm & 0xC0u) == 0xC0u &&
+                                        (u8(i + 1) == 0x33 || u8(i + 1) == 0x31)) {
+                                        const unsigned reg = ((modrm >> 3) & 7u) + ((prefix & 4u) ? 8u : 0u);
+                                        const unsigned other = (modrm & 7u) + ((prefix & 1u) ? 8u : 0u);
+                                        if ((reg == key_inline_register && other == coordinate_register) ||
+                                            (other == key_inline_register && reg == coordinate_register)) { mix = i; break; }
+                                    }
                                 }
                                 Address iface = 0; unsigned slot = 0; std::uint32_t selector = 0; bool found_call = false;
                                 for (std::size_t i = second; i + 15 <= buf.size() && i < second + 160; ++i) {
@@ -551,11 +595,15 @@ public:
                 }
                 if (b0 == 0xC4 && pc + 5 <= buf.size() && (u8(pc + 1) == 0xC1 || u8(pc + 1) == 0xE1) &&
                     u8(pc + 2) == 0xF9 && (u8(pc + 3) == 0x7E || u8(pc + 3) == 0x6E)) {
+                    if (val_out.valid && u8(pc + 3) == 0x7E && (u8(pc + 4) & 0xF8u) == 0xC0u)
+                        coordinate_register = (u8(pc + 4) & 7u) + (u8(pc + 1) == 0xC1 ? 8u : 0u);
                     pc += 5;
                     continue;
                 }
                 if (b0 == 0x66 && pc + 5 <= buf.size() && (u8(pc + 1) == 0x48 || u8(pc + 1) == 0x49) &&
                     u8(pc + 2) == 0x0F && (u8(pc + 3) == 0x7E || u8(pc + 3) == 0x6E)) {
+                    if (val_out.valid && u8(pc + 3) == 0x7E && (u8(pc + 4) & 0xF8u) == 0xC0u)
+                        coordinate_register = (u8(pc + 4) & 7u) + ((u8(pc + 1) & 1u) ? 8u : 0u);
                     pc += 5;
                     continue;
                 }

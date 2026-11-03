@@ -73,6 +73,46 @@ private:
 
 namespace jvm_bridge::esp {
 struct ProbeTestAccess {
+    static void configure_packs(Probe& probe) {
+        probe.resolved_[probe.cfg_.pack_class] = metadata + 0x9000;
+        probe.pack_owner_layout_.owner_offset = 16;
+        probe.pack_owner_layout_.name_offset = 20;
+        probe.pack_owner_layout_.owner_type = metadata + 0xA000;
+        for (unsigned i = 0; i < 3; ++i) {
+            ClassInfo info{}; info.address = metadata + 0x9000 + i * 0x1000; info.instance_size = i == 0 ? 96 : 40;
+            probe.types_[info.address] = info;
+        }
+        probe.coord_layout_.ready = true;
+        probe.coord_layout_.order_verified = true;
+        probe.coord_layout_.key = {true, 0, 72};
+        for (std::size_t i = 0; i < 3; ++i) probe.coord_layout_.axes[i] = {true, 0, 48 + i * 8};
+    }
+    static std::uint64_t camera_searches(const Probe& probe) { return probe.camera_searches_; }
+    static void name_metadata_recovery(Probe& current, Probe& next) {
+        current.resolved_[current.cfg_.player_class] = remote_k;
+        next.resolved_[next.cfg_.player_class] = remote_k;
+        current.nickname_offset_.reset();
+        current.profile_offset_ = 20;
+        next.nickname_offset_ = 16;
+        next.profile_offset_.reset();
+        current.merge_name_layout(next);
+        next.merge_name_layout(current);
+        expect(current.nickname_offset_ == 16 && next.profile_offset_ == 20,
+               "Complementary name metadata was not preserved during rediscovery");
+        next.resolved_[next.cfg_.player_class] = local_k;
+        next.profile_offset_.reset();
+        next.merge_name_layout(current);
+        expect(!next.profile_offset_, "Name layout crossed an unrelated class");
+        const std::vector<ResolvedField> fields{
+            {remote_k, "static", "LProfile;", 20, false},
+            {local_k, "static", "LUnrelated;", 24, false},
+            {remote_k, "static", "LProfile;", 20, false}};
+        expect(Probe::profile_field(remote_k, fields) == 20,
+               "A shadowed superclass field hid the player's profile");
+        auto conflicting = fields;
+        conflicting.push_back({remote_k, "static", "LProfile;", 28, false});
+        expect(!Probe::profile_field(remote_k, conflicting), "Conflicting profile offsets were accepted");
+    }
     static std::vector<ResolvedField> owned_fields(Address owner, const std::vector<ResolvedField>& resolved,
                                                     const std::vector<ResolvedField>& declared) {
         return Probe::merge_owned_fields(owner, resolved, declared);
@@ -243,6 +283,74 @@ struct Fixture {
     }
 };
 
+void pack_lifetime() {
+    Fixture f;
+    auto& m = *f.memory;
+    ProbeTestAccess::configure_packs(f.probe);
+    const Address pack_a = heap + 0x4000, pack_b = heap + 0x6000;
+    const auto string = [&](Address at, const std::u16string& value) {
+        m.ref(at + 8, string_k); m.ref(at + 12, at + 0x80); m.set<std::uint8_t>(at + 20, 1);
+        m.ref(at + 0x88, bytes_k); m.set<std::uint32_t>(at + 0x8C, static_cast<std::uint32_t>(value.size() * 2));
+        for (std::size_t i = 0; i < value.size(); ++i) m.set<char16_t>(at + 0x90 + i * 2, value[i]);
+    };
+    const auto make_pack = [&](Address object, const std::u16string& name) {
+        m.ref(object + 8, metadata + 0x9000); m.ref(object + 16, object + 0x200);
+        m.ref(object + 0x208, metadata + 0xA000); m.ref(object + 0x214, object + 0x400);
+        string(object + 0x400, name);
+        m.set<std::uint64_t>(object + 48, (std::bit_cast<std::uint64_t>(100.0) - 0x21F50B148AC467ACull) ^ 0xCE9C1ED891FCFE9Dull);
+        m.set<std::uint64_t>(object + 56, std::bit_cast<std::uint64_t>(200.0) - 0xBD061B8C017F1CD3ull);
+        m.set<std::uint64_t>(object + 64, ((std::bit_cast<std::uint64_t>(300.0) - 0x2B6710C720C62F9Bull) ^ 0x6C7D43767227DC66ull) - 0x01A88254E22F4869ull);
+    };
+    make_pack(pack_a, u"Rindle"); make_pack(pack_b, u"NextWorld");
+    m.ref(world_a + 0x21C, pack_a); m.ref(world_a + 0x220, pack_a);
+    m.ref(world_b + 0x21C, pack_b);
+    expect(f.probe.capture(false).packs.empty(), "Disabled pack capture collected objects");
+    auto frame = f.probe.capture(false, true);
+    expect(frame.packs.size() == 1 && frame.players.size() == 2 && frame.packs[0].nick == "Remains Rindle" &&
+           frame.packs[0].x == 100 && frame.packs[0].y == 200 && frame.packs[0].z == 300,
+           "Pack without a rendered label was lost or entered the player roster");
+    string(pack_a + 0x400, u"SomeoneElse");
+    expect(f.probe.capture(false, true).packs[0].nick == "Remains SomeoneElse", "Owner name was cached across a change");
+    m.ref(pack_a + 16, 0);
+    frame = f.probe.capture(false, true);
+    expect(frame.packs.size() == 1 && frame.packs[0].nick == "Remains", "Missing owner hid a live pack");
+    m.ref(pack_a + 16, pack_a + 0x200);
+    expect(f.probe.capture(false, true).packs[0].nick == "Remains SomeoneElse", "Owner did not recover on the next capture");
+    m.on_exact = [&](Address at, std::size_t) {
+        if (at == pack_a + 0x214) throw ReadFailure("Pack owner temporarily unreadable");
+    };
+    frame = f.probe.capture(false, true);
+    expect(frame.packs.size() == 1 && frame.packs[0].nick == "Remains" && frame.players.size() == 2,
+           "Owner read failure discarded pack coordinates or players");
+    m.on_exact = {};
+    // Neither world has a localized render component. Names must come from each live owner.
+    for (unsigned transition = 0; transition < 24; ++transition) {
+        const bool next = transition % 2 == 0;
+        const auto world = next ? world_b : world_a;
+        const auto pack = next ? pack_b : pack_a;
+        m.ref(root + 16, 0);
+        expect(f.probe.capture(false, true).packs.empty(), "Loading retained previous-world packs");
+        m.ref(root + 16, world);
+        (void)f.probe.capture(false);
+        // The synthetic fixture has no JIT methods; restore only its numeric decoder.
+        (void)ProbeTestAccess::coordinates_with_camera(f.probe, pack, {});
+        frame = f.probe.capture(false, true);
+        expect(frame.world == world && frame.packs.size() == 1 && frame.packs[0].object == pack &&
+               frame.packs[0].nick == (next ? "Remains NextWorld" : "Remains SomeoneElse") && frame.packs[0].x == 100,
+               "Pack did not recover in the new world without a rendered label");
+    }
+    bool removed = false;
+    m.on_exact = [&](Address at, std::size_t) {
+        if (at == pack_a + 16 && !removed) {
+            removed = true; m.ref(world_a + 0x21C, 0); m.ref(world_a + 0x220, 0);
+        }
+    };
+    expect(f.probe.capture(false, true).packs.empty() && removed, "Removed pack survived final table validation");
+    m.on_exact = {};
+    m.ref(world_a + 0x21C, pack_a); m.ref(pack_a + 8, remote_k);
+    expect(f.probe.capture(false, true).packs.empty(), "Reused address retained pack classification");
+}
+
 void loading_and_reentry() {
     Fixture f;
     f.expect_world(world_a);
@@ -287,10 +395,9 @@ void transition_during_capture() {
         if (address == world_a + 0x210 && size == 64 && ++table_reads == 2)
             f.memory->ref(root + 16, world_b);
     };
-    bool rejected = false;
-    try { (void)f.probe.capture(false); } catch (const Error&) { rejected = true; }
-    expect(rejected, "Published a snapshot after its world was detached during capture");
-    expect(ProbeTestAccess::session_empty(f.probe), "Mid-capture transition did not clear caches");
+    const auto changed = f.probe.capture(false);
+    expect(changed.world == world_b && changed.players.front().object == world_b + 0x400,
+           "A retry published the detached world instead of the new world");
     f.memory->on_read = {};
     f.expect_world(world_b);
 }
@@ -422,6 +529,11 @@ void attribute_map_lifetime() {
 }
 
 void attribute_current_value_selection() {
+    const std::vector<ResolvedField> known_key{{42, "transient", "S", 12, false}, {42, "short", "Ljava/lang/String;", 16, false}};
+    const auto key = ProbeTestAccess::owned_fields(42, known_key,
+        {{42, "transient", "S", 12, false}, {42, "decoy", "S", 16, false}});
+    expect(key.size() == 2 && key[1].descriptor == "Ljava/lang/String;",
+           "A false declaration poisoned a confirmed attribute-key layout");
     const auto owned = ProbeTestAccess::owned_fields(42,
         {{43, "byte", "Ljava/lang/Object;", 16, false}},
         {{42, "byte", "Ljava/lang/Object;", 24, false}, {42, "ignored", "", 28, false}});
@@ -496,6 +608,42 @@ void main_camera_binding() {
     auto camera = f.probe.sample_camera();
     expect(camera.valid && camera.camera_object == main && camera.matrix_object == matrix,
            "Stopped auxiliary camera or arbitrary matrix was selected");
+    const auto searches = ProbeTestAccess::camera_searches(f.probe);
+    for (unsigned frame = 0; frame < 256; ++frame) {
+        m.set<float>(matrix + 12, 1.0f + float(frame) / 256.0f);
+        const auto live = f.probe.sample_camera();
+        expect(live.valid && live.camera_object == main && live.view_projection[0] == 1.0f + float(frame) / 256.0f,
+               "A bound camera failed to publish its current matrix");
+    }
+    expect(ProbeTestAccess::camera_searches(f.probe) == searches, "A healthy camera was periodically rediscovered");
+    unsigned read_faults = 0;
+    m.on_exact = [&](Address address, std::size_t) {
+        if (address == matrix && read_faults++ == 0) throw ReadFailure("One-shot camera read failure");
+    };
+    expect(f.probe.sample_camera().valid && ProbeTestAccess::camera_searches(f.probe) == searches,
+           "One failed camera read discarded the binding or blanked the frame");
+    m.on_exact = {};
+    unsigned matrix_reads = 0;
+    m.on_exact = [&](Address address, std::size_t) {
+        if (address == matrix && ++matrix_reads == 2) m.set<float>(matrix + 12, 3.0f);
+    };
+    const auto coherent = f.probe.sample_camera();
+    expect(coherent.valid && coherent.view_projection[0] == 3.0f && ProbeTestAccess::camera_searches(f.probe) == searches,
+           "A changing matrix was published torn or caused camera rediscovery");
+    m.on_exact = {};
+    unsigned table_faults = 0;
+    m.on_exact = [&](Address address, std::size_t) {
+        if (address == world_a + 0x210 && table_faults++ == 0) throw ReadFailure("One-shot roster read failure");
+    };
+    expect(f.probe.sample_camera().valid && ProbeTestAccess::camera_searches(f.probe) == searches,
+           "A transient roster read cleared the independently valid camera route");
+    m.on_exact = {};
+    const Address new_table = heap + 0x5000;
+    m.ref(new_table + 8, array_k); m.set<std::uint32_t>(new_table + 12, 16);
+    m.ref(new_table + 16, world_a + 0x400); m.ref(new_table + 24, world_a + 0x500);
+    m.ref(world_a + 0x110, new_table);
+    expect(f.probe.sample_camera().valid && ProbeTestAccess::camera_searches(f.probe) == searches,
+           "Replacing an entity table in the same world discarded the camera route");
     m.set<float>(matrix + 12, 2.0f);
     camera = f.probe.sample_camera();
     expect(camera.valid && camera.view_projection[0] == 2.0f, "Camera matrix stopped refreshing");
@@ -508,8 +656,19 @@ void main_camera_binding() {
         if (address == matrix) throw ReadFailure("Simulated partial camera read");
     };
     expect(!f.probe.sample_camera().valid, "Partial camera read was accepted");
+    expect(ProbeTestAccess::camera_searches(f.probe) == searches,
+           "Persistent frame-read failure triggered repeated camera discovery");
     m.on_exact = {};
     expect(f.probe.sample_camera().valid, "Camera did not recover after partial read");
+    unsigned changing_matrix = 0;
+    m.on_exact = [&](Address address, std::size_t) {
+        if (address == matrix) m.set<float>(matrix + 12, 1.0f + float(++changing_matrix) / 16.0f);
+    };
+    const auto torn = f.probe.sample_camera();
+    expect(!torn.valid && torn.status == CameraStatus::ChangedFrame && changing_matrix == 6 &&
+           ProbeTestAccess::camera_searches(f.probe) == searches,
+           "A continuously changing matrix was published stale or exceeded its bounded read budget");
+    m.on_exact = {};
     for (unsigned i = 0; i < 16; ++i) m.set<float>(matrix + 12 + i * 4, 0.0f);
     auto invalid = f.probe.sample_camera();
     expect(!invalid.valid && invalid.status == CameraStatus::InvalidMatrix, "Zero-filled VP matrix was accepted");
@@ -607,6 +766,11 @@ void camera_lag_preserves_coordinate_layout() {
 
 int main() {
     try {
+        {
+            Fixture current, next;
+            ProbeTestAccess::name_metadata_recovery(current.probe, next.probe);
+        }
+        pack_lifetime();
         loading_and_reentry();
         table_replacement_and_reused_address();
         transition_during_capture();

@@ -54,6 +54,8 @@ struct Config {
     std::string key_dec_231776 = JVM_OBF_STR("231776");
     std::string key_dec_18140 = JVM_OBF_STR("18140");
     std::string name_component = JVM_OBF_STR("371373899");
+    std::string profile_name_class = JVM_OBF_STR("253566");
+    std::string profile_name_field = JVM_OBF_STR("do");
     std::string attr_registry = JVM_OBF_STR("1253772716");
     std::string attr_key = JVM_OBF_STR("1235938554");
     std::string attr_storage = JVM_OBF_STR("1853718816");
@@ -193,12 +195,55 @@ struct Roster {
     std::vector<std::pair<Address, std::size_t>> storage_path;
 };
 
+inline unsigned roster_quality(const Roster& roster) {
+    if (roster.players.empty()) return 0;
+    const auto enough = [&](auto predicate) {
+        return static_cast<std::size_t>(std::count_if(roster.players.begin(), roster.players.end(), predicate)) >=
+            (roster.players.size() + 1) / 2;
+    };
+    unsigned flags = roster.camera.valid ? 1u : 0u;
+    if (enough([](const Player& p) { return p.x && p.y && p.z; })) flags |= 2u;
+    if (enough([](const Player& p) { return !p.nick.empty(); })) flags |= 4u;
+    if (enough([](const Player& p) { return p.hp && p.max_hp; })) flags |= 8u;
+    if (enough([](const Player& p) { return !p.faction.empty(); })) flags |= 16u;
+    return flags;
+}
+
+inline bool accept_rediscovery(const Roster& sample, unsigned last_quality,
+                               Address last_world, bool recovering_world) {
+    const auto quality = roster_quality(sample);
+    return (quality & 3u) == 3u && (quality & last_quality) == last_quality &&
+        (!last_world || sample.world == last_world || recovering_world);
+}
+
 struct ScreenBox {
     float left{};
     float top{};
     float right{};
     float bottom{};
 };
+
+struct ScreenPoint { float x{}, y{}; };
+
+inline std::optional<ScreenPoint> project_snapline_target(const CameraData& camera,
+                                                           double x, double y, double z,
+                                                           unsigned width, unsigned height) noexcept {
+    if (!camera.valid || !width || !height) return {};
+    const std::array<double, 4> v{x - camera.origin_x, y - camera.origin_y, z - camera.origin_z, 1.0};
+    std::array<double, 4> clip{};
+    for (unsigned row = 0; row < 4; ++row)
+        for (unsigned col = 0; col < 4; ++col)
+            clip[row] += static_cast<double>(camera.view_projection[col * 4 + row]) * v[col];
+    for (const auto value : clip) if (!std::isfinite(value)) return {};
+    const double hw = width * 0.5, hh = height * 0.5;
+    const double depth = std::max(std::abs(clip[3]), 1e-5);
+    double dx = clip[0] / depth * hw, dy = -clip[1] / depth * hh;
+    if (clip[3] <= 1e-5 && std::abs(dx) < 1e-6 && std::abs(dy) < 1e-6) dy = hh;
+    const double edge_x = std::max(1.0, hw - 8.0), edge_y = std::max(1.0, hh - 8.0);
+    const double scale = std::max(std::abs(dx) / edge_x, std::abs(dy) / edge_y);
+    if (scale > 1.0 || (clip[3] <= 1e-5 && scale > 0.0)) { dx /= scale; dy /= scale; }
+    return ScreenPoint{static_cast<float>(hw + dx), static_cast<float>(hh + dy)};
+}
 
 inline std::optional<ScreenBox> project_box(const CameraData& camera,
                                             double feet_x,
@@ -331,7 +376,7 @@ public:
                 }
             }
         }
-        for (const auto& name : {cfg_.world, cfg_.entity_storage, cfg_.remote, cfg_.local, cfg_.player_class, cfg_.name_component,
+        for (const auto& name : {cfg_.world, cfg_.entity_storage, cfg_.remote, cfg_.local, cfg_.player_class, cfg_.name_component, cfg_.profile_name_class,
                                  cfg_.key_decoder_interface, cfg_.coordinate_decoder_interface,
                                  cfg_.coordinate_decoder_complex, cfg_.coordinate_decoder_simple,
                                  cfg_.key_dec_54323, cfg_.key_dec_23667, cfg_.key_dec_231776, cfg_.key_dec_18140,
@@ -403,8 +448,24 @@ public:
         }
         if (const auto player = resolved_.at(cfg_.player_class)) {
             nickname_offset_ = bridge_.resolve_field_offset(player, JVM_OBF_STR("enum"), JVM_OBF_STR("Ljava/lang/String;"));
-            profile_offset_ = bridge_.resolve_field_offset(player, JVM_OBF_STR("static"), JVM_OBF_STR("L183415;")).value_or(312);
+            std::set<std::size_t> profile_offsets;
+            const auto hierarchy = bridge_.hierarchy(player);
+            std::unordered_set<Address> owners;
+            for (const auto& type : hierarchy) owners.insert(type.address);
+            for (const auto& type : hierarchy) {
+                try {
+                    for (const auto& field : bridge_.resolved_fields(type.address)) {
+                        if (owners.contains(field.owner) && !field.is_static &&
+                            field.name == JVM_OBF_STR("static") && field.descriptor.starts_with('L'))
+                            profile_offsets.insert(field.offset);
+                    }
+                } catch (const Error&) {
+                }
+            }
+            if (profile_offsets.size() == 1) profile_offset_ = *profile_offsets.begin();
         }
+        if (const auto name_type = resolved_.at(cfg_.profile_name_class))
+            profile_name_offset_ = bridge_.resolve_field_offset(name_type, cfg_.profile_name_field, JVM_OBF_STR("Ljava/lang/String;"));
         resolve_vitals_ids();
         resolve_camera_layout();
         resolve_coord_layout();
@@ -441,6 +502,7 @@ private:
     void reset_world_state() const noexcept {
         cached_world_ = 0;
         cached_storage_ = 0;
+        cached_storage_type_ = 0;
         cached_table_ = 0;
         cached_table_offset_ = 0;
         cached_path_.clear();
@@ -453,6 +515,9 @@ private:
         decoder_klass_cache_.clear();
         attribute_paths_.clear();
         leaf_code_cache_.clear();
+        leaf_code_guards_.clear();
+        coord_code_guards_ = {};
+        coord_last_attempt_.reset();
         coord_layout_ = {};
     }
 
@@ -733,12 +798,26 @@ private:
         if (profile_offset_) {
             const auto prof = decode(scalar<std::uint32_t>(entity + *profile_offset_));
             if (prof) {
+                const auto profile_type = resolved_.find(cfg_.profile_name_class);
+                if (profile_name_offset_ && profile_type != resolved_.end() && profile_type->second && klass(prof) == profile_type->second) {
+                    const auto ref = scalar<std::uint32_t>(prof + *profile_name_offset_);
+                    const auto target = decode(ref);
+                    auto name = decode_java_string(target);
+                    if (!name.empty() && scalar<std::uint32_t>(prof + *profile_name_offset_) == ref &&
+                        scalar<std::uint32_t>(entity + *profile_offset_) == (prof >> cfg_.shift)) return name;
+                }
+                std::string name;
+                bool ambiguous = false;
                 for (const auto& [off, target] : refs(prof)) {
                     if (klass(target) == resolved_.at(cfg_.java_string)) {
                         auto str = decode_java_string(target);
-                        if (!str.empty()) return str;
+                        if (str.empty()) continue;
+                        if (!name.empty() && name != str) { ambiguous = true; break; }
+                        name = std::move(str);
                     }
                 }
+                if (!ambiguous && !name.empty() &&
+                    scalar<std::uint32_t>(entity + *profile_offset_) == (prof >> cfg_.shift)) return name;
             }
         }
         for (const auto comp : find_name_components(entity)) {
@@ -785,6 +864,18 @@ private:
         return offset;
     }
 
+    static std::optional<std::size_t> attribute_value_field(const std::vector<ResolvedField>& fields) {
+        std::set<std::size_t> candidates, current;
+        for (const auto& field : fields) {
+            if (field.is_static || field.descriptor != JVM_OBF_STR("Ljava/lang/Object;")) continue;
+            candidates.insert(field.offset);
+            if (field.name == JVM_OBF_STR("byte")) current.insert(field.offset);
+        }
+        if (current.size() == 1) return *current.begin();
+        if (current.empty() && candidates.size() == 1) return *candidates.begin();
+        return {};
+    }
+
     bool instance_of(Address type, Address expected) const {
         for (unsigned depth = 0; type && depth < 16; ++depth) {
             if (type == expected) return true;
@@ -815,16 +906,12 @@ private:
             VitalsLayout layout{};
             const auto key_id = unique_instance_field(key_klass, JVM_OBF_STR("S"));
             const auto attribute_id = unique_instance_field(resolved_.at(cfg_.attr_instance), JVM_OBF_STR("S"));
-            const auto attribute_value = unique_instance_field(resolved_.at(cfg_.attr_instance), JVM_OBF_STR("Ljava/lang/Object;"));
+            const auto attribute_value = attribute_value_field(bridge_.resolved_fields(resolved_.at(cfg_.attr_instance)));
             const auto float_value = unique_instance_field(resolved_.at(cfg_.java_float), JVM_OBF_STR("F"));
             const auto keys = unique_instance_field(resolved_.at(cfg_.attr_map), JVM_OBF_STR("[S"));
             const auto values = unique_instance_field(resolved_.at(cfg_.attr_map), JVM_OBF_STR("[Ljava/lang/Object;"));
-            if (!key_id || !attribute_id || !float_value || !keys || !values) return;
-            layout = {true, *key_id, *attribute_id, attribute_value.value_or(0), *float_value, *keys, *values};
-            std::vector<std::size_t> value_offsets;
-            for (const auto& field : bridge_.resolved_fields(resolved_.at(cfg_.attr_instance)))
-                if (!field.is_static && field.descriptor == JVM_OBF_STR("Ljava/lang/Object;")) value_offsets.push_back(field.offset);
-            if (value_offsets.empty()) return;
+            if (!key_id || !attribute_id || !attribute_value || !float_value || !keys || !values) return;
+            layout = {true, *key_id, *attribute_id, *attribute_value, *float_value, *keys, *values};
             VitalsIds ids{};
             for (const auto& [off, target] : refs(reg_instance)) {
                 if (klass(target) != key_klass) continue;
@@ -851,7 +938,6 @@ private:
                 ids.health_id != ids.max_health_id && ids.health_id != ids.faction_id && ids.max_health_id != ids.faction_id) {
                 vitals_ids_ = ids;
                 vitals_layout_ = layout;
-                attribute_value_offsets_ = std::move(value_offsets);
             }
         } catch (const Error&) {
         }
@@ -1102,16 +1188,7 @@ private:
         if (!object || !type || !instance_of(type, expected) ||
             scalar<std::int16_t>(object + vitals_layout_.attribute_id) != id)
             throw ChangedData(JVM_OBF_STR("Attribute identity changed"));
-        std::size_t value_offset = vitals_layout_.attribute_value;
-        if (!value_offset) {
-            const auto expected_value_type = id == vitals_ids_.faction_id ? resolved_.at(cfg_.java_string) : resolved_.at(cfg_.java_float);
-            for (const auto offset : attribute_value_offsets_) {
-                const auto candidate = decode(scalar<std::uint32_t>(object + offset));
-                if (candidate && klass(candidate) == expected_value_type) {
-                    value_offset = std::max(value_offset, offset);
-                }
-            }
-        }
+        const std::size_t value_offset = vitals_layout_.attribute_value;
         if (!value_offset) return;
         const auto reference = scalar<std::uint32_t>(object + value_offset);
         const auto value = decode(reference);
@@ -1283,8 +1360,22 @@ private:
         return NumericCodeReader(*memory_, cfg_.shift, leaf_code_cache_).parse_getter_method(entry, value, key);
     }
 
+    bool parse_stable_getter(Address method, Address entry, NumericSourceSpec& value,
+                             NumericSourceSpec& key, std::vector<std::byte>& guard) const {
+        if (!method || !entry || any_scalar<Address>(method + 56) != entry) return false;
+        std::vector<std::byte> before(1024), after(1024);
+        memory_->read(entry, before);
+        if (!parse_getter_method(entry, value, key)) return false;
+        memory_->read(entry, after);
+        if (before != after || any_scalar<Address>(method + 56) != entry) return false;
+        guard = std::move(before);
+        return true;
+    }
+
     void resolve_coord_layout() const noexcept {
         if (coord_layout_.ready) return;
+        if (coord_last_attempt_ && *coord_last_attempt_ == capture_tick_) return;
+        coord_last_attempt_ = capture_tick_;
         try {
             const auto it = resolved_.find(cfg_.entity_class);
             if (it != resolved_.end() && it->second) {
@@ -1299,6 +1390,7 @@ private:
                 const std::string desc_d = JVM_OBF_STR("()D");
 
                 CoordLayout candidate{};
+                std::array<std::vector<std::byte>, 3> candidate_guards;
                 bool all_named_resolved = true;
                 for (std::size_t axis = 0; axis < 3; ++axis) {
                     const auto slot = bridge_.resolve_method_slot(entity_k, getter_names[axis], desc_d);
@@ -1310,7 +1402,7 @@ private:
                     const Address entry = m_ptr ? any_scalar<Address>(m_ptr + 56) : 0;
                     NumericSourceSpec v_spec{};
                     NumericSourceSpec k_spec{};
-                    if (!entry || !parse_getter_method(entry, v_spec, k_spec)) {
+                    if (!parse_stable_getter(m_ptr, entry, v_spec, k_spec, candidate_guards[axis])) {
                         all_named_resolved = false;
                         break;
                     }
@@ -1318,18 +1410,25 @@ private:
                     candidate.methods[axis] = m_ptr;
                     candidate.entries[axis] = entry;
                     if (!candidate.key.valid) candidate.key = k_spec;
-                    else if (!(candidate.key == k_spec)) { all_named_resolved = false; break; }
+                    else {
+                        auto existing = candidate.key, current = k_spec;
+                        existing.program_id = 0; current.program_id = 0;
+                        if (!(existing == current)) { all_named_resolved = false; break; }
+                    }
                 }
                 if (all_named_resolved && candidate.key.valid) {
                     candidate.ready = true;
                     candidate.order_verified = true;
+                    coord_code_guards_ = std::move(candidate_guards);
                     coord_layout_ = candidate;
                     return;
                 }
 
                 std::vector<NumericSourceSpec> found_axes;
                 std::vector<std::pair<Address, Address>> found_methods;
+                std::vector<std::vector<std::byte>> found_guards;
                 NumericSourceSpec found_key{};
+                bool compatible_keys = true;
                 for (std::uint32_t slot = 0; slot < vt_cnt; ++slot) {
                     const Address m_ptr = any_scalar<Address>(entity_k + 0x1D8 + std::size_t(slot) * 8);
                     if (!m_ptr) continue;
@@ -1338,8 +1437,14 @@ private:
 
                     NumericSourceSpec v_spec{};
                     NumericSourceSpec k_spec{};
-                    if (parse_getter_method(entry, v_spec, k_spec)) {
+                    std::vector<std::byte> guard;
+                    if (parse_stable_getter(m_ptr, entry, v_spec, k_spec, guard)) {
                         if (k_spec.valid && !found_key.valid) found_key = k_spec;
+                        else if (k_spec.valid) {
+                            auto existing = found_key, current = k_spec;
+                            existing.program_id = 0; current.program_id = 0;
+                            if (!(existing == current)) compatible_keys = false;
+                        }
                         bool dup = false;
                         for (const auto& ex : found_axes) {
                             if (ex.helper_off == v_spec.helper_off && ex.val_off == v_spec.val_off &&
@@ -1348,17 +1453,18 @@ private:
                                 break;
                             }
                         }
-                        if (!dup) { found_axes.push_back(v_spec); found_methods.emplace_back(m_ptr, entry); }
+                        if (!dup) { found_axes.push_back(v_spec); found_methods.emplace_back(m_ptr, entry); found_guards.push_back(std::move(guard)); }
                     }
                 }
 
-                if (found_axes.size() == 3 && found_key.valid) {
+                if (found_axes.size() == 3 && found_key.valid && compatible_keys) {
                     CoordLayout scanned{};
                     scanned.axes = {found_axes[0], found_axes[1], found_axes[2]};
                     scanned.key = found_key;
                     for (std::size_t i = 0; i < 3; ++i) {
                         scanned.methods[i] = found_methods[i].first;
                         scanned.entries[i] = found_methods[i].second;
+                        coord_code_guards_[i] = std::move(found_guards[i]);
                     }
                     scanned.ready = true;
                     scanned.order_verified = false;
@@ -1385,7 +1491,13 @@ private:
                                            Address program_id = 0) const noexcept {
         if (!dec_k) return std::nullopt;
         try {
-            const auto key = std::tuple{dec_k, slot, slot == 0xFFFFu ? program_id : iface};
+            if (program_id && slot != 0xFFFFu) {
+                const auto inlined = leaf_code_cache_.find(std::tuple{dec_k, is_double ? inline_position_slot : inline_key_cache_slot, program_id});
+                if (inlined != leaf_code_cache_.end())
+                    return eval_leaf_bytes(inlined->second, is_double, val64, sel32);
+            }
+            const auto cache_slot = slot == inline_position_slot && !is_double ? inline_key_cache_slot : slot;
+            const auto key = std::tuple{dec_k, cache_slot, slot == inline_position_slot ? program_id : iface};
             auto it = leaf_code_cache_.find(key);
             if (it == leaf_code_cache_.end() && slot == 0xFFFFu) {
                 coord_layout_.ready = false;
@@ -1420,6 +1532,10 @@ private:
             memory_->read(entry, code);
             auto res = eval_leaf_bytes(code, is_double, val64, sel32);
             if (res) {
+                std::vector<std::byte> check(code.size());
+                memory_->read(entry, check);
+                if (check != code || any_scalar<Address>(m_ptr + 56) != entry) return std::nullopt;
+                leaf_code_guards_[key] = {m_ptr, entry};
                 leaf_code_cache_.emplace(key, std::move(code));
             }
             return res;
@@ -1585,12 +1701,12 @@ private:
                     live_path.emplace_back(cur, off);
                     cur = decode(scalar<std::uint32_t>(cur + off));
                 }
-                if (cur && klass(cur) == storage_k) {
+                if (cur && klass(cur) == cached_storage_type_) {
                     const Address live_table = decode(scalar<std::uint32_t>(cur + cached_table_offset_));
                     if (live_table) {
                         auto data = table_data(live_table);
                         const auto slots = data.size() / 4;
-                        if (slots >= 16 && slots <= 65536) {
+                        if (slots > 0 && slots <= 65536) {
                             candidates.push_back({cur, live_table, cached_table_offset_, std::move(data), std::move(live_path)});
                         }
                     }
@@ -1613,7 +1729,7 @@ private:
             std::vector<Candidate> fallback_candidates;
             const Address player_k = resolved_.at(cfg_.player_class);
 
-            for (unsigned depth = 0; depth < 4 && !frontier.empty(); ++depth) {
+            for (unsigned depth = 0; depth < 6 && !frontier.empty() && seen.size() <= 4096; ++depth) {
                 std::vector<Node> next;
                 for (const auto& node : frontier) {
                     for (const auto& [off, target] : refs(node.obj)) {
@@ -1624,14 +1740,14 @@ private:
                             try {
                                 auto data = table_data(target);
                                 const auto slots = data.size() / 4;
-                                if (slots < 16 || slots > 65536) continue;
+                                if (!slots || slots > 65536) continue;
                                 const bool storage = storage_k && (klass(node.obj) == storage_k);
                                 std::size_t local = 0;
                                 for (std::size_t i = 0; i < slots; ++i) {
                                     const auto elem = decode(load_value<std::uint32_t>(data, i * 4));
                                     if (!elem) continue;
                                     const auto ek = klass(elem);
-                                    if (local_k && ek == local_k) {
+                                    if (local_k && instance_of(ek, local_k)) {
                                         ++local;
                                     } else if (!local_k && player_k && ek && ek != remote_k &&
                                                (any_scalar<Address>(ek + 0x78) == player_k ||
@@ -1642,7 +1758,7 @@ private:
                                 if (local == 1) {
                                     if (storage) {
                                         candidates.push_back({node.obj, target, off, std::move(data), node.path});
-                                    } else if (slots >= 17 && ((slots - 1) & (slots - 2)) == 0) {
+                                    } else {
                                         fallback_candidates.push_back({node.obj, target, off, std::move(data), node.path});
                                     }
                                 }
@@ -1671,6 +1787,7 @@ private:
         }
         cached_world_ = world;
         cached_storage_ = candidates.front().storage;
+        cached_storage_type_ = klass(candidates.front().storage);
         cached_table_ = candidates.front().table;
         cached_table_offset_ = candidates.front().table_off;
         cached_path_ = candidates.front().path;
@@ -1687,22 +1804,42 @@ private:
         ++capture_tick_;
         if (!vitals_layout_.ready && (capture_tick_ == 1 || (capture_tick_ & 63u) == 0u)) resolve_vitals_ids();
         if ((capture_tick_ & 63u) == 0u) {
-            if ((capture_tick_ & 2047u) == 0u)
-                std::erase_if(leaf_code_cache_, [](const auto& item) { return std::get<1>(item.first) != 0xFFFFu; });
             if (coord_layout_.ready) {
                 try {
                     for (std::size_t i = 0; i < coord_layout_.methods.size(); ++i) {
                         if (coord_layout_.methods[i] &&
-                            any_scalar<Address>(coord_layout_.methods[i] + 56) != coord_layout_.entries[i]) {
+                            (any_scalar<Address>(coord_layout_.methods[i] + 56) != coord_layout_.entries[i] ||
+                             (!coord_code_guards_[i].empty() && [&] {
+                                 std::vector<std::byte> current(coord_code_guards_[i].size());
+                                 memory_->read(coord_layout_.entries[i], current);
+                                 return current != coord_code_guards_[i];
+                             }()))) {
                             coord_layout_ = {};
                             leaf_code_cache_.clear();
+                            leaf_code_guards_.clear();
+                            coord_code_guards_ = {};
                             break;
                         }
                     }
                 } catch (const Error&) {
                     coord_layout_ = {};
                     leaf_code_cache_.clear();
+                    leaf_code_guards_.clear();
+                    coord_code_guards_ = {};
                 }
+            }
+            for (auto it = leaf_code_guards_.begin(); it != leaf_code_guards_.end();) {
+                bool changed = true;
+                try {
+                    const auto code = leaf_code_cache_.find(it->first);
+                    if (code != leaf_code_cache_.end() && any_scalar<Address>(it->second.first + 56) == it->second.second) {
+                        std::vector<std::byte> current(code->second.size());
+                        memory_->read(it->second.second, current);
+                        changed = current != code->second;
+                    }
+                } catch (const Error&) {}
+                if (changed) { leaf_code_cache_.erase(it->first); it = leaf_code_guards_.erase(it); }
+                else ++it;
             }
         }
         decoder_klass_cache_.clear();
@@ -1733,10 +1870,10 @@ private:
             Address k = 0;
             {
                 k = klass(entity);
+                if (k && local_k && k != local_k && instance_of(k, local_k)) k = local_k;
                 if (k && k != local_k && k != remote_k && player_k) {
                     try {
-                        if (any_scalar<Address>(k + 0x78) == player_k ||
-                            any_scalar<Address>(k + 0x70) == player_k) {
+                        if (instance_of(k, player_k)) {
                             k = local_k ? (remote_k ? remote_k : player_k) : local_k;
                         }
                     } catch (const Error&) {
@@ -1751,8 +1888,9 @@ private:
                 auto& ce = entity_cache_[entity];
                 const bool refresh_meta = ce.last_vitals_tick == 0 ||
                     ((capture_tick_ + index * 7) % 16 == 0 && capture_tick_ > ce.last_vitals_tick);
-                if (ce.klass_addr != k || ce.nick.empty() || refresh_meta) {
-                    ce.nick = nickname(entity);
+                if (ce.klass_addr != k || refresh_meta) {
+                    try { ce.nick = nickname(entity); }
+                    catch (const Error&) { ce.nick.clear(); }
                     ce.klass_addr = k;
                 }
                 Player player{index, entity, k == local_k, ce.nick};
@@ -1847,9 +1985,9 @@ private:
     Config cfg_;
     std::optional<std::size_t> nickname_offset_;
     std::optional<std::size_t> profile_offset_;
+    std::optional<std::size_t> profile_name_offset_;
     mutable VitalsIds vitals_ids_{};
     mutable VitalsLayout vitals_layout_{};
-    mutable std::vector<std::size_t> attribute_value_offsets_;
     mutable std::map<Address, std::vector<std::pair<std::size_t, Address>>> attribute_paths_;
     mutable CameraLayout cam_layout_{};
     mutable std::size_t client_root_offset_{};
@@ -1859,6 +1997,9 @@ private:
     mutable std::size_t cached_cam_off_{};
     mutable CoordLayout coord_layout_{};
     mutable NumericCodeReader::CodeCache leaf_code_cache_;
+    mutable std::map<std::tuple<Address, unsigned, Address>, std::pair<Address, Address>> leaf_code_guards_;
+    mutable std::array<std::vector<std::byte>, 3> coord_code_guards_;
+    mutable std::optional<std::uint64_t> coord_last_attempt_;
     mutable std::unordered_map<Address, Address> decoder_klass_cache_;
     mutable std::unordered_map<Address, CachedEntityInfo> entity_cache_;
     mutable std::vector<std::pair<Address, Address>> slot_klass_cache_;
@@ -1870,6 +2011,7 @@ private:
     std::map<std::string, Address> resolved_;
     mutable Address cached_world_{};
     mutable Address cached_storage_{};
+    mutable Address cached_storage_type_{};
     mutable Address cached_table_{};
     mutable std::size_t cached_table_offset_{};
     mutable std::vector<std::pair<Address, std::size_t>> cached_path_;

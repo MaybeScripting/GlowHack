@@ -75,6 +75,19 @@ struct ProbeTestAccess {
         probe.vitals_layout_ = {true, 12, 12, 16, 16, 12, 16};
         probe.vitals_ids_ = {11, 22, 33};
     }
+    static std::optional<std::size_t> attribute_value_field(const std::vector<ResolvedField>& fields) {
+        return Probe::attribute_value_field(fields);
+    }
+    static void configure_profile(Probe& probe) {
+        probe.nickname_offset_.reset();
+        probe.profile_offset_ = 20;
+        probe.resolved_[probe.cfg_.name_component] = 0;
+    }
+    static void configure_verified_profile_name(Probe& probe, Address type, std::size_t offset) {
+        probe.resolved_[probe.cfg_.profile_name_class] = type;
+        probe.profile_name_offset_ = offset;
+    }
+    static std::string read_nickname(const Probe& probe, Address object) { return probe.nickname(object); }
     static Player read_vitals(const Probe& probe, Address object, Address& cached_map) {
         Player player{};
         player.object = object;
@@ -114,6 +127,22 @@ struct ProbeTestAccess {
         probe.coord_layout_.methods[0] = method;
         probe.coord_layout_.entries[0] = old_entry;
         probe.capture_tick_ = 63;
+    }
+    static void seed_code_guard(Probe& probe, Address method, Address entry, bool leaf) {
+        probe.capture_tick_ = 63;
+        if (leaf) {
+            const auto key = std::tuple{local_k, 2u, Address{17}};
+            probe.leaf_code_cache_[key] = {std::byte{0xC3}};
+            probe.leaf_code_guards_[key] = {method, entry};
+        } else {
+            probe.coord_layout_.ready = true;
+            probe.coord_layout_.methods[0] = method;
+            probe.coord_layout_.entries[0] = entry;
+            probe.coord_code_guards_[0] = {std::byte{0xC3}};
+        }
+    }
+    static bool guarded_leaf_exists(const Probe& probe) {
+        return probe.leaf_code_cache_.contains({local_k, 2u, Address{17}});
     }
     static bool numeric_cache_empty(const Probe& probe) {
         return !probe.coord_layout_.ready && probe.leaf_code_cache_.empty() && probe.decoder_klass_cache_.empty();
@@ -229,6 +258,62 @@ void transition_during_capture() {
     f.expect_world(world_b);
 }
 
+void missing_nickname_does_not_hide_players() {
+    Fixture f;
+    f.memory->ref(world_a + 0x410, 0);
+    f.memory->ref(world_a + 0x510, 0);
+    const auto roster = f.probe.capture(false);
+    expect(roster.players.size() == 2 && roster.players.front().local,
+        "Missing nicknames hid otherwise valid players");
+    expect(roster.players.front().nick.empty() && roster.players.back().nick.empty(),
+        "Missing nicknames were replaced with guessed values");
+    f.memory->ref(world_a + 0x410, world_a + 0x800);
+    f.memory->ref(world_a + 0x510, world_a + 0x800);
+    auto recovered = f.probe.capture(false);
+    for (unsigned i = 0; i < 32 && (recovered.players.front().nick.empty() || recovered.players.back().nick.empty()); ++i)
+        recovered = f.probe.capture(false);
+    expect(recovered.players.size() == 2 && !recovered.players.front().nick.empty() && !recovered.players.back().nick.empty(),
+        "Nickname was not retried after becoming available");
+}
+
+void profile_name_rejects_ambiguous_strings() {
+    Fixture f;
+    ProbeTestAccess::configure_profile(f.probe);
+    const auto player = world_a + 0x500;
+    const auto profile = world_a + 0xA00;
+    f.memory->ref(player + 20, profile);
+    f.memory->ref(profile + 8, storage_k);
+    f.memory->ref(profile + 12, world_a + 0x800);
+    expect(ProbeTestAccess::read_nickname(f.probe, player) == "Player", "Profile nickname was not found");
+    const auto other = world_a + 0xB00;
+    const auto bytes = world_a + 0xC00;
+    f.memory->ref(other + 8, string_k);
+    f.memory->ref(other + 12, bytes);
+    f.memory->ref(bytes + 8, bytes_k);
+    f.memory->set<std::uint32_t>(bytes + 12, 5);
+    const std::string name = "Other";
+    for (std::size_t i = 0; i < name.size(); ++i) f.memory->set<char>(bytes + 16 + i, name[i]);
+    f.memory->ref(profile + 16, other);
+    bool rejected = false;
+    try { (void)ProbeTestAccess::read_nickname(f.probe, player); } catch (const Error&) { rejected = true; }
+    expect(rejected, "Ambiguous profile strings were accepted as nickname");
+    ProbeTestAccess::configure_verified_profile_name(f.probe, storage_k, 12);
+    expect(ProbeTestAccess::read_nickname(f.probe, player) == "Player", "Verified name field did not resolve an ambiguous profile");
+}
+
+void small_table_and_alternative_owner_remain_cached() {
+    Fixture f;
+    const Address alternative_type = metadata + 0xC000;
+    f.memory->set<std::int32_t>(alternative_type + 8, 32);
+    f.memory->ref(world_a + 0x108, alternative_type);
+    f.memory->set<std::uint32_t>(world_a + 0x20C, 3);
+    f.expect_world(world_a);
+    ProbeTestAccess::seed_old_decoders(f.probe);
+    f.expect_world(world_a);
+    expect(!ProbeTestAccess::numeric_cache_empty(f.probe),
+        "Valid small table with an alternative owner reset the session on every read");
+}
+
 void remote_slot_change_does_not_discard_other_players() {
     Fixture f;
     unsigned table_reads = 0;
@@ -295,6 +380,19 @@ void attribute_map_lifetime() {
     expect(result.hp == 45, "Attributes did not recover after object replacement");
 }
 
+void attribute_current_value_selection() {
+    const std::vector<ResolvedField> fields{
+        {0, "boolean", "Ljava/lang/Object;", 28, false},
+        {0, "byte", "Ljava/lang/Object;", 24, false},
+    };
+    expect(ProbeTestAccess::attribute_value_field(fields) == 24, "Default attribute was selected instead of current value");
+    auto ambiguous = fields;
+    ambiguous[1].name = "changed";
+    expect(!ProbeTestAccess::attribute_value_field(ambiguous), "Ambiguous attribute fields were guessed");
+    ambiguous.pop_back();
+    expect(ProbeTestAccess::attribute_value_field(ambiguous) == 28, "Single attribute value was not resolved");
+}
+
 void changed_getter_invalidates_cached_code() {
     Fixture f;
     f.expect_world(world_a);
@@ -305,6 +403,25 @@ void changed_getter_invalidates_cached_code() {
     f.expect_world(world_a);
     expect(ProbeTestAccess::numeric_cache_empty(f.probe), "Changed JIT entry retained an old decoder program");
 }
+
+void changed_machine_code_invalidates_cache() {
+    Fixture f;
+    f.expect_world(world_a);
+    const Address method = metadata + 0xE000, entry = metadata + 0xE100;
+    f.memory->set<Address>(method + 56, entry);
+    f.memory->set<std::uint8_t>(entry, 0x90);
+    ProbeTestAccess::seed_code_guard(f.probe, method, entry, false);
+    f.expect_world(world_a);
+    expect(ProbeTestAccess::numeric_cache_empty(f.probe), "Changed getter bytes retained decoder state");
+    ProbeTestAccess::seed_code_guard(f.probe, method, entry, true);
+    f.expect_world(world_a);
+    expect(!ProbeTestAccess::guarded_leaf_exists(f.probe), "Changed leaf bytes retained stale arithmetic");
+    f.memory->set<std::uint8_t>(entry, 0xC3);
+    ProbeTestAccess::seed_code_guard(f.probe, method, entry, true);
+    f.memory->set<Address>(method + 56, entry + 16);
+    f.expect_world(world_a);
+    expect(!ProbeTestAccess::guarded_leaf_exists(f.probe), "Recompiled leaf retained stale arithmetic");
+}
 }
 
 int main() {
@@ -312,9 +429,14 @@ int main() {
         loading_and_reentry();
         table_replacement_and_reused_address();
         transition_during_capture();
+        missing_nickname_does_not_hide_players();
+        profile_name_rejects_ambiguous_strings();
+        small_table_and_alternative_owner_remain_cached();
         remote_slot_change_does_not_discard_other_players();
         attribute_map_lifetime();
+        attribute_current_value_selection();
         changed_getter_invalidates_cached_code();
+        changed_machine_code_invalidates_cache();
         std::cout << "World loading, reentry, table replacement, address reuse and concurrent transition passed\n";
         return 0;
     } catch (const std::exception& error) {

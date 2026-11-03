@@ -136,6 +136,9 @@ void dyn_switch_to_thread() noexcept {
 }
 
 struct VisualConfig {
+    bool draw_packs = false;
+    float pack_distance = 250.0f;
+    std::array<float, 4> pack_color{1.00f, 0.75f, 0.25f, 1.00f};
     bool enabled = true;
     bool boxes = true;
     int box_style = 1; // 0 = Full, 1 = Corner
@@ -177,12 +180,67 @@ struct VisualConfig {
     int poll_interval_ms = 1;
     bool silent_preview = false;
     bool silent_enabled = false;
-    bool silent_hold_rmb = true;
+    bool silent_hold_key = true;
+    int silent_activation_key = VK_RBUTTON;
     bool silent_show_fov = true;
     float silent_fov = 120.0f;
     float silent_distance = 150.0f;
     float silent_aim_height = 1.5f;
 };
+
+std::string activation_key_name(int key) {
+    switch (key) {
+    case VK_LBUTTON: return JVM_OBF_STR("Mouse 1 (Left)");
+    case VK_RBUTTON: return JVM_OBF_STR("Mouse 2 (Right)");
+    case VK_MBUTTON: return JVM_OBF_STR("Mouse 3 (Middle)");
+    case VK_XBUTTON1: return JVM_OBF_STR("Mouse 4 (Back)");
+    case VK_XBUTTON2: return JVM_OBF_STR("Mouse 5 (Forward)");
+    case VK_SHIFT: return JVM_OBF_STR("Shift");
+    case VK_CONTROL: return JVM_OBF_STR("Ctrl");
+    case VK_MENU: return JVM_OBF_STR("Alt");
+    case VK_SPACE: return JVM_OBF_STR("Space");
+    case VK_TAB: return JVM_OBF_STR("Tab");
+    case VK_CAPITAL: return JVM_OBF_STR("Caps Lock");
+    case VK_RETURN: return JVM_OBF_STR("Enter");
+    case VK_BACK: return JVM_OBF_STR("Backspace");
+    case VK_DELETE: return JVM_OBF_STR("Delete");
+    case VK_HOME: return JVM_OBF_STR("Home");
+    case VK_PRIOR: return JVM_OBF_STR("Page Up");
+    case VK_NEXT: return JVM_OBF_STR("Page Down");
+    case VK_LEFT: return JVM_OBF_STR("Left");
+    case VK_RIGHT: return JVM_OBF_STR("Right");
+    case VK_UP: return JVM_OBF_STR("Up");
+    case VK_DOWN: return JVM_OBF_STR("Down");
+    default: break;
+    }
+    if ((key >= 'A' && key <= 'Z') || (key >= '0' && key <= '9')) return std::string(1, static_cast<char>(key));
+    if (key >= VK_F1 && key <= VK_F24) return JVM_OBF_STR("F") + std::to_string(key - VK_F1 + 1);
+    if (key >= VK_NUMPAD0 && key <= VK_NUMPAD9) return JVM_OBF_STR("Numpad ") + std::to_string(key - VK_NUMPAD0);
+    return JVM_OBF_STR("Key ") + std::to_string(key);
+}
+
+void draw_activation_key_picker(int& selected) {
+    static const auto keys = [] {
+        std::vector<int> values{VK_LBUTTON, VK_RBUTTON, VK_MBUTTON, VK_XBUTTON1, VK_XBUTTON2,
+            VK_SHIFT, VK_CONTROL, VK_MENU, VK_SPACE, VK_TAB, VK_CAPITAL, VK_RETURN, VK_BACK,
+            VK_DELETE, VK_HOME, VK_PRIOR, VK_NEXT, VK_LEFT, VK_RIGHT, VK_UP, VK_DOWN};
+        for (int key = 'A'; key <= 'Z'; ++key) values.push_back(key);
+        for (int key = '0'; key <= '9'; ++key) values.push_back(key);
+        for (int key = VK_F1; key <= VK_F24; ++key)
+            if (key != VK_F8) values.push_back(key);
+        for (int key = VK_NUMPAD0; key <= VK_NUMPAD9; ++key) values.push_back(key);
+        return values;
+    }();
+    if (!ImGui::BeginCombo(JVM_OBF_STR("Activation Key").c_str(), activation_key_name(selected).c_str())) return;
+    for (const int key : keys) {
+        ImGui::PushID(key);
+        const bool active = selected == key;
+        if (ImGui::Selectable(activation_key_name(key).c_str(), active)) selected = key;
+        if (active) ImGui::SetItemDefaultFocus();
+        ImGui::PopID();
+    }
+    ImGui::EndCombo();
+}
 
 struct SharedState {
     std::mutex mutex;
@@ -350,6 +408,28 @@ void apply_dark_theme() {
     colors[ImGuiCol_TabHovered]           = ImVec4(0.24f, 0.52f, 0.78f, 0.90f);
     colors[ImGuiCol_TabSelected]          = ImVec4(0.20f, 0.44f, 0.68f, 1.00f);
     colors[ImGuiCol_TabSelectedOverline]  = ImVec4(0.35f, 0.78f, 1.00f, 1.00f);
+}
+
+void render_packs(const Roster& roster, const VisualConfig& cfg, unsigned width, unsigned height) {
+    if (!cfg.draw_packs || !roster.camera.valid || !width || !height) return;
+    auto* draw = ImGui::GetBackgroundDrawList();
+    const auto color = to_col32(cfg.pack_color, cfg.global_opacity);
+    for (const auto& pack : roster.packs) {
+        if (!pack.x || !pack.y || !pack.z || pack.nick.empty()) continue;
+        const auto distance = std::hypot(*pack.x - roster.camera.origin_x,
+                                         *pack.y - roster.camera.origin_y, *pack.z - roster.camera.origin_z);
+        if (!std::isfinite(distance) || distance > cfg.pack_distance) continue;
+        const auto box = project_box(roster.camera, *pack.x, *pack.y, *pack.z, .28, .35, width, height);
+        if (!box) continue;
+        draw->AddRect(ImVec2(box->left, box->top), ImVec2(box->right, box->bottom), color, 2.0f);
+        char suffix[32];
+        std::snprintf(suffix, sizeof(suffix), JVM_OBF_STR(" [%.0f m]").c_str(), distance);
+        const auto text = pack.nick + suffix;
+        const auto size = ImGui::CalcTextSize(text.c_str());
+        const float x = std::clamp((box->left + box->right - size.x) * .5f,
+                                   0.0f, std::max(0.0f, static_cast<float>(width) - size.x));
+        draw_outlined_text(draw, ImVec2(x, std::max(0.0f, box->top - size.y - 3.0f)), color, text.c_str());
+    }
 }
 
 std::size_t render_esp_layer(const Roster& roster,
@@ -587,6 +667,7 @@ int main(int argc, char** argv) {
         SharedState shared{};
         silent::Runtime silent_runtime;
         std::atomic<bool> silent_requested{false};
+        std::atomic<bool> packs_requested{false};
         std::atomic<bool> silent_rebind{false};
         std::atomic<bool> stop_worker{false};
         std::atomic<int> poll_interval_ms{cfg.poll_interval_ms};
@@ -609,7 +690,7 @@ int main(int argc, char** argv) {
                 const auto tick_start = Clock::now();
                 try {
                     if (!memory || !bridge || !probe || !memory->alive()) {
-                        silent_runtime.invalidate(JAVA_STRING_OBF("Waiting for game session"));
+                        silent_runtime.invalidate(JVM_OBF_STR("Waiting for game session"));
                         silent_binding_ready = false;
                         probe.reset();
                         bridge.reset();
@@ -638,6 +719,8 @@ int main(int argc, char** argv) {
                             auto next = rediscovery.get();
                             const auto& current_id = memory->identity();
                             const auto& next_id = next.memory->identity();
+                            probe->merge_name_layout(*next.probe);
+                            next.probe->merge_name_layout(*probe);
                             if (next_id.pid == current_id.pid && next_id.creation_time == current_id.creation_time && next.probe->ready())
                                 next.sample = next.probe->capture(false);
                             if (next_id.pid == current_id.pid && next_id.creation_time == current_id.creation_time &&
@@ -680,9 +763,9 @@ int main(int argc, char** argv) {
                     }
 
                     const auto sampled_at = Clock::now();
-                    auto snap = probe->capture(false);
+                    auto snap = probe->capture(false, packs_requested.load(std::memory_order_relaxed));
                     if (last_world && last_world != snap.world) {
-                        silent_runtime.invalidate(JAVA_STRING_OBF("World changed; rebuilding shot binding"));
+                        silent_runtime.invalidate(JVM_OBF_STR("World changed; rebuilding shot binding"));
                         silent_binding_ready = false;
                     }
                     if (snap.players.empty()) {
@@ -718,7 +801,7 @@ int main(int argc, char** argv) {
                     if (silent_requested.load() && !silent_binding_ready && snap.world &&
                         tick_start - silent_discovery_at >= std::chrono::seconds(3)) {
                         silent_discovery_at = tick_start;
-                        silent_runtime.invalidate(JAVA_STRING_OBF("Resolving shot queue and encoder"));
+                        silent_runtime.invalidate(JVM_OBF_STR("Resolving shot queue and encoder"));
                         try {
                             auto shot_memory = open_hyperv_process(memory->identity().pid);
                             auto binding = silent::discover(shot_memory, *bridge);
@@ -919,6 +1002,7 @@ int main(int argc, char** argv) {
             ImGui::NewFrame();
 
             render_esp_layer(snap, cfg, g_dx.width, g_dx.height);
+            render_packs(snap, cfg, g_dx.width, g_dx.height);
             std::optional<SilentTarget> silent_target;
             if ((cfg.silent_preview || cfg.silent_enabled) && connected && g_dx.width && g_dx.height) {
                 silent_target = select_silent_target(snap, g_dx.width, g_dx.height,
@@ -936,7 +1020,7 @@ int main(int argc, char** argv) {
             silent::Input silent_input{};
             silent_input.enabled = cfg.silent_enabled;
             silent_input.active = connected && !g_menu_open && foreground_pid == id.pid &&
-                (!cfg.silent_hold_rmb || (dyn_get_async_key_state(VK_RBUTTON) & 0x8000));
+                (!cfg.silent_hold_key || (dyn_get_async_key_state(cfg.silent_activation_key) & 0x8000));
             silent_input.world = snap.world;
             silent_input.sampled = sampled_at;
             if (silent_target) {
@@ -1018,7 +1102,18 @@ int main(int argc, char** argv) {
                             ImGui::EndTabItem();
                         }
 
-                        // TAB 2: Debug
+                        // Misc
+                        if (ImGui::BeginTabItem(JVM_OBF_STR("Misc").c_str())) {
+                            ImGui::TextUnformatted(JVM_OBF_STR("Packs & Labels").c_str());
+                            if (ImGui::Checkbox(JVM_OBF_STR("Show Packs").c_str(), &cfg.draw_packs))
+                                packs_requested.store(cfg.draw_packs, std::memory_order_relaxed);
+                            ImGui::Separator();
+                            ImGui::SliderFloat(JVM_OBF_STR("Pack Distance (m)").c_str(), &cfg.pack_distance, 10.0f, 1000.0f,
+                                               JVM_OBF_STR("%.0f m").c_str());
+                            ImGui::ColorEdit4(JVM_OBF_STR("Pack Color").c_str(), cfg.pack_color.data(), ImGuiColorEditFlags_NoInputs);
+                            ImGui::Text(JVM_OBF_STR("Located packs: %zu").c_str(), snap.packs.size());
+                            ImGui::EndTabItem();
+                        }
                         if (ImGui::BeginTabItem(JVM_OBF_STR("Debug").c_str())) {
                             DWORD live_aff = 0xFFFFFFFF;
                             dyn_get_window_display_affinity(hwnd, &live_aff);
@@ -1028,7 +1123,7 @@ int main(int argc, char** argv) {
                                         static_cast<unsigned long long>(snapshots),
                                         static_cast<unsigned long long>(retries));
                             ImGui::Text(JVM_OBF_STR("DKOM PropStealth: %s | tagWND: 0x%llx | QueryAffinity: 0x%lx (DWM: 0x%lx)").c_str(),
-                                        stealth_guard.active ? JVM_OBF_STR("ACTIVE").c_str() : JVM_OBF_STR("INACTIVE").c_str(),
+                                        stealth_guard.active ? JVM_OBF_STR("Active").c_str() : JVM_OBF_STR("Inactive").c_str(),
                                         static_cast<unsigned long long>(stealth_guard.tag_wnd),
                                         static_cast<unsigned long>(live_aff),
                                         static_cast<unsigned long>(pre_hook_affinity));
@@ -1085,7 +1180,7 @@ int main(int argc, char** argv) {
                                     ImGui::TableSetColumnIndex(4);
                                     if (p.x && p.y && p.z) ImGui::Text(JVM_OBF_STR("%.1f, %.1f, %.1f").c_str(), *p.x, *p.y, *p.z);
                                     else ImGui::TextUnformatted(JVM_OBF_STR("-").c_str());
-                                    ImGui::TableSetColumnIndex(5); ImGui::TextUnformatted(p.local ? JVM_OBF_STR("YES").c_str() : JVM_OBF_STR("NO").c_str());
+                                    ImGui::TableSetColumnIndex(5); ImGui::TextUnformatted(p.local ? JVM_OBF_STR("Yes").c_str() : JVM_OBF_STR("No").c_str());
                                 }
                                 ImGui::EndTable();
                             }
@@ -1094,35 +1189,36 @@ int main(int argc, char** argv) {
                         }
 
                         if (ImGui::BeginTabItem(JVM_OBF_STR("Silent").c_str())) {
-                            ImGui::TextUnformatted(JAVA_STRING_OBF("External shot redirection (experimental)").c_str());
-                            if (ImGui::Checkbox(JAVA_STRING_OBF("Enable Silent").c_str(), &cfg.silent_enabled)) {
+                            ImGui::TextUnformatted(JVM_OBF_STR("External shot redirection (experimental)").c_str());
+                            if (ImGui::Checkbox(JVM_OBF_STR("Enable Silent").c_str(), &cfg.silent_enabled)) {
                                 silent_requested.store(cfg.silent_enabled);
                                 silent_rebind.store(true);
                                 silent_input.enabled = cfg.silent_enabled;
                                 silent_input.active = false;
                                 silent_runtime.publish(silent_input);
-                                if (!cfg.silent_enabled) silent_runtime.invalidate(JAVA_STRING_OBF("Disabled"));
+                                if (!cfg.silent_enabled) silent_runtime.invalidate(JVM_OBF_STR("Disabled"));
                             }
-                            ImGui::Checkbox(JAVA_STRING_OBF("Hold right mouse button").c_str(), &cfg.silent_hold_rmb);
-                            ImGui::Checkbox(JVM_OBF_STR("Enable preview").c_str(), &cfg.silent_preview);
-                            ImGui::Checkbox(JVM_OBF_STR("Show FOV circle").c_str(), &cfg.silent_show_fov);
-                            ImGui::SliderFloat(JVM_OBF_STR("FOV radius (px)").c_str(), &cfg.silent_fov, 10.0f, 600.0f, JVM_OBF_STR("%.0f px").c_str());
-                            ImGui::SliderFloat(JVM_OBF_STR("Max distance (m)").c_str(), &cfg.silent_distance, 1.0f, 500.0f, JVM_OBF_STR("%.0f m").c_str());
-                            ImGui::SliderFloat(JVM_OBF_STR("Target height (m)").c_str(), &cfg.silent_aim_height, 0.0f, 2.5f, JVM_OBF_STR("%.2f m").c_str());
+                            ImGui::Checkbox(JVM_OBF_STR("Hold Activation Key").c_str(), &cfg.silent_hold_key);
+                            draw_activation_key_picker(cfg.silent_activation_key);
+                            ImGui::Checkbox(JVM_OBF_STR("Enable Preview").c_str(), &cfg.silent_preview);
+                            ImGui::Checkbox(JVM_OBF_STR("Show FOV Circle").c_str(), &cfg.silent_show_fov);
+                            ImGui::SliderFloat(JVM_OBF_STR("FOV Radius (px)").c_str(), &cfg.silent_fov, 10.0f, 600.0f, JVM_OBF_STR("%.0f px").c_str());
+                            ImGui::SliderFloat(JVM_OBF_STR("Max Distance (m)").c_str(), &cfg.silent_distance, 1.0f, 500.0f, JVM_OBF_STR("%.0f m").c_str());
+                            ImGui::SliderFloat(JVM_OBF_STR("Target Height (m)").c_str(), &cfg.silent_aim_height, 0.0f, 2.5f, JVM_OBF_STR("%.2f m").c_str());
                             ImGui::Separator();
                             if (silent_target)
                                 ImGui::Text(JVM_OBF_STR("Target slot: %zu | distance: %.1f m").c_str(), silent_target->slot, silent_target->distance);
                             else
                                 ImGui::TextUnformatted(JVM_OBF_STR("No target in FOV").c_str());
-                            ImGui::TextWrapped(JAVA_STRING_OBF("Status: %s").c_str(), silent_stats.status.c_str());
-                            ImGui::Text(JAVA_STRING_OBF("Captured: %llu | writes: %llu | readback: %llu").c_str(), silent_stats.captured, silent_stats.written, silent_stats.readback);
-                            ImGui::Text(JAVA_STRING_OBF("Missed: %llu | rejected: %llu").c_str(), silent_stats.missed, silent_stats.rejected);
-                            ImGui::Text(JAVA_STRING_OBF("Active buffer matches: changed %llu / original %llu / mixed %llu").c_str(),
+                            ImGui::TextWrapped(JVM_OBF_STR("Status: %s").c_str(), silent_stats.status.c_str());
+                            ImGui::Text(JVM_OBF_STR("Captured: %llu | writes: %llu | readback: %llu").c_str(), silent_stats.captured, silent_stats.written, silent_stats.readback);
+                            ImGui::Text(JVM_OBF_STR("Missed: %llu | rejected: %llu").c_str(), silent_stats.missed, silent_stats.rejected);
+                            ImGui::Text(JVM_OBF_STR("Active buffer matches: changed %llu / original %llu / mixed %llu").c_str(),
                                 silent_stats.buffer_changed, silent_stats.buffer_original, silent_stats.buffer_mixed);
-                            ImGui::Text(JAVA_STRING_OBF("No buffer observation: %llu | ambiguous matches: %llu").c_str(), silent_stats.unobserved, silent_stats.ambiguous);
-                            ImGui::TextWrapped(JAVA_STRING_OBF("Writes pause while the menu is open. Buffer matches do not confirm server hits. Visibility and bullet drop are not checked.").c_str());
-                            if (ImGui::Button(JAVA_STRING_OBF("Reconnect / reset counters").c_str())) {
-                                silent_runtime.invalidate(JAVA_STRING_OBF("Reconnecting"));
+                            ImGui::Text(JVM_OBF_STR("No buffer observation: %llu | ambiguous matches: %llu").c_str(), silent_stats.unobserved, silent_stats.ambiguous);
+                            ImGui::TextWrapped(JVM_OBF_STR("Writes pause while the menu is open. Buffer matches do not confirm server hits. Visibility and bullet drop are not checked.").c_str());
+                            if (ImGui::Button(JVM_OBF_STR("Reconnect / Reset Counters").c_str())) {
+                                silent_runtime.invalidate(JVM_OBF_STR("Reconnecting"));
                                 silent_rebind.store(true);
                             }
                             ImGui::EndTabItem();
@@ -1130,7 +1226,7 @@ int main(int argc, char** argv) {
 
                         // TAB 3: Settings
                         if (ImGui::BeginTabItem(JVM_OBF_STR("Settings").c_str())) {
-                            ImGui::Checkbox(JVM_OBF_STR("Track Stalzone Window Bounds").c_str(), &cfg.track_game_window);
+                            ImGui::Checkbox(JVM_OBF_STR("Track Game Window").c_str(), &cfg.track_game_window);
                             ImGui::Checkbox(JVM_OBF_STR("VSync").c_str(), &cfg.vsync);
                             if (ImGui::SliderInt(JVM_OBF_STR("Poll Interval (ms)").c_str(), &cfg.poll_interval_ms, 0, 50)) {
                                 poll_interval_ms.store(cfg.poll_interval_ms, std::memory_order_relaxed);
@@ -1140,12 +1236,13 @@ int main(int argc, char** argv) {
                             ImGui::SliderFloat(JVM_OBF_STR("Bounding Height (m)").c_str(), &cfg.player_height, 1.20f, 2.50f, JVM_OBF_STR("%.2f").c_str());
 
                             ImGui::Separator();
-                            ImGui::TextUnformatted(JAVA_STRING_OBF("Menu: INSERT / Ctrl+INSERT | ESP: F8 | Exit: END").c_str());
+                            ImGui::TextUnformatted(JVM_OBF_STR("Menu: INSERT / Ctrl+INSERT | ESP: F8 | Exit: END").c_str());
                             if (ImGui::Button(JVM_OBF_STR("Reset Defaults").c_str())) {
                                 cfg = VisualConfig{};
+                                packs_requested.store(false, std::memory_order_relaxed);
                                 silent_requested.store(false);
                                 silent_runtime.publish({});
-                                silent_runtime.invalidate(JAVA_STRING_OBF("Disabled"));
+                                silent_runtime.invalidate(JVM_OBF_STR("Disabled"));
                                 poll_interval_ms.store(cfg.poll_interval_ms, std::memory_order_relaxed);
                             }
                             ImGui::SameLine();
@@ -1174,7 +1271,7 @@ int main(int argc, char** argv) {
         }
 
         silent_runtime.publish({});
-        silent_runtime.invalidate(JAVA_STRING_OBF("Stopped"));
+        silent_runtime.invalidate(JVM_OBF_STR("Stopped"));
         stop_worker.store(true, std::memory_order_relaxed);
         if (worker.joinable()) worker.join();
 

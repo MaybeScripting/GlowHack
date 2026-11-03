@@ -17,7 +17,8 @@ add('31a970 3e5a90','buffer_cleanup','При ненулевом буфере п�
 add('222f90 3afb80','conditional_stream_dispatch','При определённом результате проверки вызывает обработчик состояния потока, затем через указатель из объекта вызывает виртуальный слот +0x10. Имя потока и конечный объект не определены.',lambda t:'[rax+10h]' in t and 'call' in t)
 add('223060 3afc50','stream_error','Проверяет флаги и вызывает виртуальный слот +0x68, при результате -1 устанавливает бит состояния; при пересечении с маской строит ошибку ios_base с failbit/eofbit/badbit. Реализация слота не определена.',lambda t:'ios_base::failbit set' in t and '[rax+68h]' in t)
 add('3e5b30','vector_limit_error','Передаёт строку vector too long в обработчик ошибки; причины и вызывающий контейнер без анализа вызывающего кода не установлены.',lambda t:'vector too long' in t)
-assert len(known)==48,len(known)
+if not (len(known) == 48):
+    raise RuntimeError("Evidence validation failed: review_expansion_20261030.py:20")
 results=[]
 for s in selections:
  d=docs[s['va']]; ps=d['pseudocode']; status=known.get(d['va']); counts={'instructions':len(d['instructions']),'warnings':len(ps.get('warnings',[])),'decompiled':'file' in ps,'source_functions':s['source_functions']}

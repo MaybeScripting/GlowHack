@@ -9,6 +9,75 @@
 using namespace jvm_bridge;
 namespace jvm_bridge::esp {
 struct ProbeTestAccess {
+    static void packs(const Probe& p) {
+        for (unsigned frame = 0; frame < 10; ++frame) {
+            const auto begin = std::chrono::steady_clock::now();
+            const auto snapshot = p.capture(false, true);
+            std::cout << "frame=" << frame << " packs=" << snapshot.packs.size() << " players=" << snapshot.players.size()
+                      << " camera=" << snapshot.camera.valid << " ms="
+                      << std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - begin).count() << '\n';
+            for (const auto& pack : snapshot.packs)
+                std::cout << "pack=" << pack.nick << " xyz=" << *pack.x << ',' << *pack.y << ',' << *pack.z << '\n';
+            std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        }
+    }
+    static void objects(const Probe& p) {
+        const auto frame = p.capture(false);
+        const auto data = p.table_data(frame.table);
+        std::unordered_set<Address> seen;
+        for (std::size_t slot = 0; slot < data.size() / 4; ++slot) {
+            const auto object = p.decode(load_value<std::uint32_t>(data, slot * 4));
+            if (!object || !seen.insert(object).second) continue;
+            const auto type = p.klass(object);
+            if (p.instance_of(type, p.resolved_.at(p.cfg_.player_class))) continue;
+            std::cout << "entity slot=" << slot << " object=0x" << std::hex << object << std::dec;
+            for (const auto& cls : p.bridge_.hierarchy(type)) std::cout << " class=" << cls.name.value_or("?");
+            Player position{slot, object}; p.populate_coordinates(position, &frame.camera);
+            if (position.x && position.y && position.z) std::cout << " xyz=" << *position.x << ',' << *position.y << ',' << *position.z;
+            std::cout << '\n';
+            if (p.instance_of(type, p.resolved_.at(p.cfg_.pack_class))) {
+                for (const auto& cls : p.bridge_.hierarchy(type))
+                    for (const auto& field : p.bridge_.resolved_fields(cls.address))
+                        if (field.owner == cls.address && !field.is_static)
+                            std::cout << "pack_field owner=" << cls.name.value_or("?") << " name=" << field.name << " desc=" << field.descriptor << " off=" << field.offset << '\n';
+                for (const auto& [offset, child] : p.refs(object)) {
+                    const auto child_type = p.klass(child);
+                    if (!child_type || child_type == p.resolved_.at(p.cfg_.java_string) ||
+                        p.array_kind(child_type, p.cfg_.object_array_vptr_rva) || p.array_kind(child_type, p.cfg_.primitive_array_vptr_rva)) continue;
+                    try { for (const auto& [field_offset, value] : p.refs(child)) {
+                        if (p.klass(value) != p.resolved_.at(p.cfg_.java_string)) continue;
+                        const auto child_info = p.bridge_.get_class(child_type);
+                        std::cout << "pack_child path=" << offset << '/' << field_offset << " class=" << child_info.name.value_or("?") << " text=" << p.decode_java_string(value) << '\n';
+                        for (const auto& field : p.bridge_.resolved_fields(child_type))
+                            if (field.offset == field_offset) std::cout << "pack_child_field name=" << field.name << " desc=" << field.descriptor << " off=" << field.offset << '\n';
+                    } } catch (const Error&) {}
+                }
+            }
+            struct Node { Address object; std::string path; unsigned depth; };
+            std::vector<Node> queue{{object, "", 0}};
+            std::unordered_set<Address> visited{object};
+            for (std::size_t i = 0; i < queue.size() && i < 96; ++i) {
+                const auto node = queue[i];
+                if (node.depth >= 3) continue;
+                try { for (const auto& [offset, target] : p.refs(node.object)) {
+                    if (!visited.insert(target).second || visited.size() > 192) continue;
+                    const auto cls = p.klass(target);
+                    const auto path = node.path + "/" + std::to_string(offset);
+                    if (cls == p.resolved_.at(p.cfg_.java_string)) {
+                        const auto value = p.decode_java_string(target);
+                        if (!value.empty()) std::cout << "text path=" << path << " value=" << value << '\n';
+                    } else if (cls && !p.instance_of(cls, p.resolved_.at(p.cfg_.entity_class)) &&
+                               cls != p.resolved_.at(p.cfg_.world) && cls != p.resolved_.at(p.cfg_.entity_storage) &&
+                               !p.array_kind(cls, p.cfg_.object_array_vptr_rva) && !p.array_kind(cls, p.cfg_.primitive_array_vptr_rva)) {
+                        queue.push_back({target, path, node.depth + 1});
+                    }
+                } } catch (const Error&) {}
+            }
+        }
+    }
+    static void camera_counters(const Probe& p) {
+        std::cout << "camera_searches=" << p.camera_searches_ << " camera_sample_retries=" << p.camera_retries_ << '\n';
+    }
     static void camera_binding(const Probe& p) {
         std::cout << "camera_layout=" << p.cam_layout_.ready << " vp_offset=" << p.cam_layout_.camera_matrix_off
                   << " origin_offset=" << p.cam_layout_.camera_origin_off << " subject_offset=" << p.cam_layout_.camera_subject_off << '\n';
@@ -64,6 +133,26 @@ struct ProbeTestAccess {
         }
     }
     static void names(const Probe& p) {
+        for (const auto& name : {p.cfg_.remote, p.cfg_.local, p.cfg_.player_class, p.cfg_.profile_name_class}) {
+            const auto owner = p.resolved_.at(name);
+            std::cout << "name_type=" << name << " address=0x" << std::hex << owner << std::dec << '\n';
+            if (!owner) continue;
+            for (const auto& type : p.bridge_.hierarchy(owner)) {
+                std::cout << "owner=0x" << std::hex << type.address << std::dec << " size=" << type.instance_size
+                          << " class=" << type.name.value_or("?") << '\n';
+                for (const auto& f : p.bridge_.resolved_fields(type.address))
+                    if (f.owner == type.address && !f.is_static)
+                        std::cout << "resolved=" << f.name << " descriptor=" << f.descriptor << " offset=" << f.offset << '\n';
+                for (const auto target : {"enum", "static", "do"}) {
+                    try {
+                        const auto fields = p.bridge_.declared_fields(type.address, target);
+                        std::cout << "required=" << target << " declared=" << fields.size() << '\n';
+                        for (const auto& f : fields)
+                            std::cout << "declared_field=" << f.name << " descriptor=" << f.descriptor << " offset=" << f.offset << " static=" << f.is_static << '\n';
+                    } catch (const Error& e) { std::cout << "declared_error=" << e.what() << '\n'; }
+                }
+            }
+        }
         const auto roster = p.capture(false);
         unsigned printed = 0;
         for (const auto& player : roster.players) {
@@ -92,7 +181,7 @@ struct ProbeTestAccess {
                         const auto value = p.decode_java_string(child);
                         if (value.empty()) continue;
                         const auto info = p.bridge_.get_class(klass);
-                        std::cout << "candidate=" << offset << '/' << child_offset << " class=" << info.name.value_or("?") << " length=" << value.size() << '\n';
+                        std::cout << "candidate=" << offset << '/' << child_offset << " class=" << info.name.value_or("?") << " length=" << value.size() << " value=" << value << '\n';
                         if (offset == 312) for (const auto& super : p.bridge_.hierarchy(klass))
                             for (const auto& f : p.bridge_.resolved_fields(super.address))
                                 if (f.descriptor == "Ljava/lang/String;" && f.offset == child_offset)
@@ -114,7 +203,7 @@ struct ProbeTestAccess {
                         const auto value = p.decode_java_string(target);
                         const bool simple = value.size() >= 3 && value.size() <= 32 &&
                             std::all_of(value.begin(), value.end(), [](unsigned char c) { return std::isalnum(c) || c == '_'; });
-                        std::cout << "string_path=" << path << " bytes=" << value.size() << " nickname_shape=" << simple << " matches_direct=" << (direct_names.count(value) != 0) << '\n';
+                        std::cout << "string_path=" << path << " bytes=" << value.size() << " nickname_shape=" << simple << " matches_direct=" << (direct_names.count(value) != 0) << " value=" << value << '\n';
                     } else if (type && type != p.resolved_.at(p.cfg_.world) && type != p.resolved_.at(p.cfg_.entity_storage) &&
                                type != p.resolved_.at(p.cfg_.client_class) &&
                                !p.array_kind(type, p.cfg_.object_array_vptr_rva) && !p.array_kind(type, p.cfg_.primitive_array_vptr_rva)) {
@@ -285,8 +374,11 @@ int main(int argc, char** argv) {
             std::cout << '\n';
             for (const auto& [status, count] : statuses)
                 std::cout << "camera_status=" << esp::camera_status_text(status) << " count=" << count << '\n';
+            esp::ProbeTestAccess::camera_counters(probe);
             return valid ? 0 : 1;
         }
+        if (argc > 3 && std::string_view(argv[3]) == "packs") { esp::ProbeTestAccess::packs(probe); return 0; }
+        if (argc > 3 && std::string_view(argv[3]) == "objects") { esp::ProbeTestAccess::objects(probe); return 0; }
         if (argc > 3 && std::string_view(argv[3]) == "roster") { esp::ProbeTestAccess::roster(probe); return 0; }
         if (argc > 3 && std::string_view(argv[3]) == "names") { esp::ProbeTestAccess::names(probe); return 0; }
         if (argc > 3 && std::string_view(argv[3]) == "factions") { esp::ProbeTestAccess::factions(probe); return 0; }
@@ -297,10 +389,12 @@ int main(int argc, char** argv) {
             const auto until = Clock::now() + std::chrono::seconds(seconds);
             unsigned success = 0, retries = 0;
             unsigned invalid_camera = 0, missing_xyz = 0, empty = 0;
+            unsigned missing_names = 0, missing_vitals = 0;
             std::map<std::string, unsigned> errors;
             double longest = 0;
             unsigned slow_100 = 0, slow_1000 = 0;
-            std::size_t players = 0, xyz = 0, hp = 0, faction = 0;
+            std::size_t players = 0, xyz = 0, hp = 0, faction = 0, names = 0, complete = 0;
+            std::size_t packs = 0, pack_frames = 0;
             const auto started = Clock::now();
             const bool rescan = argc > 5 && std::string_view(argv[5]) == "rescan";
             std::future<double> background;
@@ -320,14 +414,22 @@ int main(int argc, char** argv) {
                     });
                 }
                 try {
-                    const auto roster = probe.capture(false);
+                    const auto roster = probe.capture(false, true);
+                    packs = roster.packs.size();
+                    if (packs) ++pack_frames;
                     ++success; players = roster.players.size();
                     if (!roster.camera.valid) ++invalid_camera;
                     if (roster.players.empty()) ++empty;
                     xyz = std::count_if(roster.players.begin(), roster.players.end(), [](const auto& p) { return p.x && p.y && p.z; });
-                    hp = std::count_if(roster.players.begin(), roster.players.end(), [](const auto& p) { return p.hp.has_value(); });
+                    hp = std::count_if(roster.players.begin(), roster.players.end(), [](const auto& p) { return p.hp && p.max_hp; });
                     faction = std::count_if(roster.players.begin(), roster.players.end(), [](const auto& p) { return !p.faction.empty(); });
+                    names = std::count_if(roster.players.begin(), roster.players.end(), [](const auto& p) { return !p.nick.empty(); });
+                    complete = std::count_if(roster.players.begin(), roster.players.end(), [](const auto& p) {
+                        return !p.nick.empty() && p.x && p.y && p.z && p.hp && p.max_hp && !p.faction.empty();
+                    });
                     if (xyz < players) ++missing_xyz;
+                    if (names < players) ++missing_names;
+                    if (hp < players || faction < players) ++missing_vitals;
                 } catch (const Error& e) { ++retries; ++errors[e.what()]; }
                 const auto elapsed = std::chrono::duration<double, std::milli>(Clock::now() - begin).count();
                 longest = std::max(longest, elapsed);
@@ -336,10 +438,13 @@ int main(int argc, char** argv) {
             }
             std::cout << "success=" << success << " retries=" << retries << " max_ms=" << longest
                       << " slow_100ms=" << slow_100 << " slow_1000ms=" << slow_1000
-                      << " players=" << players << " xyz=" << xyz << " hp=" << hp << " faction=" << faction << '\n';
-            std::cout << "invalid_camera=" << invalid_camera << " missing_xyz=" << missing_xyz << " empty=" << empty << '\n';
+                      << " players=" << players << " xyz=" << xyz << " hp=" << hp << " faction=" << faction
+                      << " names=" << names << " complete=" << complete << " packs=" << packs << " pack_frames=" << pack_frames << '\n';
+            std::cout << "invalid_camera=" << invalid_camera << " missing_xyz=" << missing_xyz << " empty=" << empty
+                      << " missing_names=" << missing_names << " missing_vitals=" << missing_vitals << '\n';
             for (const auto& [error, count] : errors) std::cout << count << " " << error << '\n';
             if (background.valid()) std::cout << "background_refresh_ms=" << background.get() << '\n';
+            esp::ProbeTestAccess::camera_counters(probe);
             return 0;
         }
         esp::ProbeTestAccess::vitals(probe);
@@ -349,7 +454,11 @@ int main(int argc, char** argv) {
                 const auto type = bridge.find_class(name, {}, NamePolicy::AllowPoolCandidates);
                 std::cout << "TYPE " << name << " size=" << type.instance_size << '\n';
                 for (const auto& field : bridge.resolved_fields(type.address))
-                    std::cout << field.name << ' ' << field.descriptor << " offset=" << field.offset << " static=" << field.is_static << '\n';
+                    std::cout << "resolved owned=" << (field.owner == type.address) << ' ' << field.name << ' ' << field.descriptor << " offset=" << field.offset << " static=" << field.is_static << '\n';
+                for (const auto& field : bridge.declared_fields(type.address))
+                    std::cout << "declared " << field.name << ' ' << field.descriptor << " offset=" << field.offset << " static=" << field.is_static << '\n';
+                for (const auto& field : bridge.declared_fields(type.address, {}, "S"))
+                    std::cout << "targeted " << field.name << ' ' << field.descriptor << " offset=" << field.offset << " static=" << field.is_static << '\n';
             }
             return 0;
         }

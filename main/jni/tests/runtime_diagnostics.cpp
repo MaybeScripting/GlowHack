@@ -3,10 +3,129 @@
 #include <fstream>
 #include <iostream>
 #include <chrono>
+#include <future>
 
 using namespace jvm_bridge;
 namespace jvm_bridge::esp {
 struct ProbeTestAccess {
+    static void coordinates(const Probe& p) {
+        const auto roster = p.capture(false);
+        const auto& layout = p.coord_layout_;
+        std::cout << "ready=" << layout.ready << " verified=" << layout.order_verified << " players=" << roster.players.size() << '\n';
+        for (const auto& player : roster.players) {
+            if (!player.local) continue;
+            const std::array<NumericSourceSpec, 4> specs{layout.key, layout.axes[0], layout.axes[1], layout.axes[2]};
+            for (std::size_t i = 0; i < specs.size(); ++i) {
+                const auto& s = specs[i];
+                const auto holder = s.helper_off ? p.decode(p.scalar<std::uint32_t>(player.object + s.helper_off)) : player.object;
+                const auto raw = p.scalar<std::uint64_t>(holder + s.val_off);
+                const auto object = s.helper_off ? p.decode(p.scalar<std::uint32_t>(holder + s.dec_off)) : 0;
+                const auto type = object ? p.klass(object) : 0;
+                const auto decoded = s.helper_off ? p.eval_leaf(type, s.iface, s.itable_slot, i != 0, raw, s.selector, s.program_id) : std::optional<std::uint64_t>(raw);
+                std::cout << "source=" << i << " valid=" << s.valid << " helper=" << s.helper_off << " value=" << s.val_off << " decoder=" << s.dec_off << " slot=" << s.itable_slot
+                          << " type=" << std::hex << type << " program=" << s.program_id << " raw=" << raw << " decoded=" << (decoded ? *decoded : 0) << std::dec << " ok=" << decoded.has_value() << '\n';
+            }
+            std::cout << "camera=" << roster.camera.origin_x << ',' << roster.camera.origin_y << ',' << roster.camera.origin_z << '\n';
+            std::cout << "matrix=";
+            for (const auto x : roster.camera.view_projection) std::cout << x << ',';
+            std::cout << '\n';
+            break;
+        }
+    }
+    static void names(const Probe& p) {
+        const auto roster = p.capture(false);
+        unsigned printed = 0;
+        for (const auto& player : roster.players) {
+            if (player.local || printed++ >= 2) continue;
+            std::unordered_set<std::string> direct_names;
+            for (const auto& [offset, target] : p.refs(player.object)) {
+                if (p.klass(target) != p.resolved_.at(p.cfg_.java_string)) continue;
+                const auto value = p.decode_java_string(target);
+                if (!value.empty()) direct_names.insert(value);
+                for (const auto& type : p.bridge_.hierarchy(p.klass(player.object))) {
+                    for (const auto& field : p.bridge_.resolved_fields(type.address))
+                        if (field.offset == offset) std::cout << "field=" << field.name << " descriptor=" << field.descriptor << " offset=" << offset << '\n';
+                }
+            }
+            for (const auto& type : p.bridge_.hierarchy(p.klass(player.object)))
+                for (const auto& field : p.bridge_.resolved_fields(type.address))
+                    if (field.offset == 308) std::cout << "owner_field=" << field.name << " descriptor=" << field.descriptor << " offset=" << field.offset << '\n';
+            std::cout << "direct_distinct=" << direct_names.size() << '\n';
+            for (const auto& [offset, target] : p.refs(player.object)) {
+                try {
+                    const auto klass = p.klass(target);
+                    if (!klass || klass == p.resolved_.at(p.cfg_.java_string) ||
+                        p.array_kind(klass, p.cfg_.object_array_vptr_rva) || p.array_kind(klass, p.cfg_.primitive_array_vptr_rva)) continue;
+                    for (const auto& [child_offset, child] : p.refs(target)) {
+                        if (p.klass(child) != p.resolved_.at(p.cfg_.java_string)) continue;
+                        const auto value = p.decode_java_string(child);
+                        if (value.empty()) continue;
+                        const auto info = p.bridge_.get_class(klass);
+                        std::cout << "candidate=" << offset << '/' << child_offset << " class=" << info.name.value_or("?") << " length=" << value.size() << '\n';
+                        if (offset == 312) for (const auto& super : p.bridge_.hierarchy(klass))
+                            for (const auto& f : p.bridge_.resolved_fields(super.address))
+                                if (f.descriptor == "Ljava/lang/String;" && f.offset == child_offset)
+                                    std::cout << "candidate_field=" << f.name << " offset=" << f.offset << '\n';
+                    }
+                } catch (const Error&) {}
+            }
+            struct Node { Address object; std::string path; unsigned depth; };
+            std::vector<Node> queue{{player.object, "", 0}};
+            std::unordered_set<Address> seen{player.object};
+            for (std::size_t index = 0; index < queue.size() && index < 128; ++index) {
+                const auto node = queue[index];
+                if (node.depth >= 3) continue;
+                for (const auto& [offset, target] : p.refs(node.object)) {
+                    if (!seen.insert(target).second || seen.size() > 128) continue;
+                    const auto type = p.klass(target);
+                    const auto path = node.path + "/" + std::to_string(offset);
+                    if (type == p.resolved_.at(p.cfg_.java_string)) {
+                        const auto value = p.decode_java_string(target);
+                        const bool simple = value.size() >= 3 && value.size() <= 32 &&
+                            std::all_of(value.begin(), value.end(), [](unsigned char c) { return std::isalnum(c) || c == '_'; });
+                        std::cout << "string_path=" << path << " bytes=" << value.size() << " nickname_shape=" << simple << " matches_direct=" << (direct_names.count(value) != 0) << '\n';
+                    } else if (type && type != p.resolved_.at(p.cfg_.world) && type != p.resolved_.at(p.cfg_.entity_storage) &&
+                               type != p.resolved_.at(p.cfg_.client_class) &&
+                               !p.array_kind(type, p.cfg_.object_array_vptr_rva) && !p.array_kind(type, p.cfg_.primitive_array_vptr_rva)) {
+                        if (path == "/92" || path == "/308") {
+                            const auto info = p.bridge_.get_class(type);
+                            std::cout << "object_path=" << path << " class=" << info.name.value_or("?") << '\n';
+                            for (const auto& item : p.bridge_.hierarchy(type))
+                                for (const auto& field : p.bridge_.resolved_fields(item.address))
+                                    if (field.descriptor == "Ljava/lang/String;")
+                                        std::cout << "string_field=" << field.name << " offset=" << field.offset << '\n';
+                        }
+                        queue.push_back({target, path, node.depth + 1});
+                    }
+                }
+            }
+        }
+    }
+    static void roster(const Probe& p) {
+        const auto frame = p.capture(false);
+        std::cout << "world=0x" << std::hex << frame.world << " table=0x" << frame.table << std::dec
+                  << " slots=" << frame.slots << " occupied=" << frame.occupied << " players=" << frame.players.size() << '\n';
+        std::cout << "nicknames=" << std::count_if(frame.players.begin(), frame.players.end(), [](const auto& player) { return !player.nick.empty(); }) << '\n';
+        if (!frame.table) return;
+        const auto data = p.table_data(frame.table);
+        const auto local = p.resolved_.at(p.cfg_.local);
+        const auto remote = p.resolved_.at(p.cfg_.remote);
+        const auto base = p.resolved_.at(p.cfg_.player_class);
+        std::cout << "nick_offset=" << (p.nickname_offset_ ? std::to_string(*p.nickname_offset_) : "missing")
+                  << " profile_offset=" << (p.profile_offset_ ? std::to_string(*p.profile_offset_) : "missing") << '\n';
+        unsigned shown = 0;
+        for (std::size_t i = 0; i < data.size() / 4 && shown < 12; ++i) {
+            const auto object = p.decode(load_value<std::uint32_t>(data, i * 4));
+            if (!object) continue;
+            const auto type = p.klass(object);
+            if (type != local && type != remote && type != base) continue;
+            std::cout << "slot=" << i << " local=" << (type == local) << " type=0x" << std::hex << type << std::dec;
+            try { const auto name = p.nickname(object); std::cout << " nickname_bytes=" << name.size(); }
+            catch (const Error& e) { std::cout << " nickname_error=" << e.what(); }
+            std::cout << '\n';
+            ++shown;
+        }
+    }
     static void vitals(const Probe& p) {
         std::cout << "vitals_ready=" << p.vitals_layout_.ready << " ids=" << p.vitals_ids_.health_id << ','
                   << p.vitals_ids_.max_health_id << ',' << p.vitals_ids_.faction_id << '\n';
@@ -15,6 +134,39 @@ struct ProbeTestAccess {
             {p.cfg_.java_float,"F"},{p.cfg_.attr_map,"[S"},{p.cfg_.attr_map,"[Ljava/lang/Object;"}}) {
             const auto off = p.unique_instance_field(p.resolved_.at(name),descriptor);
             std::cout << name << ':' << descriptor << '=' << (off ? std::to_string(*off) : "ambiguous") << '\n';
+        }
+    }
+    static void factions(const Probe& p) {
+        const auto roster = p.capture(false);
+        std::cout << "players=" << roster.players.size() << " value_offset=" << p.vitals_layout_.attribute_value << '\n';
+        for (const auto& field : p.bridge_.resolved_fields(p.resolved_.at(p.cfg_.attr_instance)))
+            if (field.descriptor == "Ljava/lang/Object;") std::cout << "value_field=" << field.name << " offset=" << field.offset << '\n';
+        for (const auto& [type, path] : p.attribute_paths_) {
+            std::cout << "path type=" << std::hex << type << std::dec;
+            for (const auto& [offset, next] : path) std::cout << ' ' << offset;
+            std::cout << '\n';
+        }
+        for (const auto& player : roster.players) {
+            const auto cache = p.entity_cache_.find(player.object);
+            if (cache == p.entity_cache_.end() || !cache->second.attr_map) continue;
+            const auto map = cache->second.attr_map;
+            const auto keys = p.decode(p.scalar<std::uint32_t>(map + p.vitals_layout_.keys));
+            const auto values = p.decode(p.scalar<std::uint32_t>(map + p.vitals_layout_.values));
+            const auto length = p.scalar<std::uint32_t>(keys + p.cfg_.array_length);
+            for (std::size_t i = 0; i < length; ++i) {
+                if (p.scalar<std::int16_t>(keys + p.cfg_.array_data + i * 2) != p.vitals_ids_.faction_id) continue;
+                const auto attr = p.decode(p.scalar<std::uint32_t>(values + p.cfg_.array_data + i * 4));
+                if (!attr) continue;
+                std::cout << "local=" << player.local << " map=" << std::hex << map << " attr=" << attr << std::dec << " selected=" << player.faction;
+                for (const auto& field : p.bridge_.resolved_fields(p.resolved_.at(p.cfg_.attr_instance))) {
+                    if (field.is_static || field.descriptor != "Ljava/lang/Object;") continue;
+                    const auto offset = field.offset;
+                    const auto value = p.decode(p.scalar<std::uint32_t>(attr + offset));
+                    if (value && p.klass(value) == p.resolved_.at(p.cfg_.java_string))
+                        std::cout << " offset" << offset << '=' << p.decode_java_string(value);
+                }
+                std::cout << '\n';
+            }
         }
     }
 };
@@ -43,16 +195,38 @@ int main(int argc, char** argv) {
         std::cout << "classes=" << stats.classes << " named=" << stats.named << " scanned=" << stats.bytes_scanned << '\n';
         esp::Probe probe(memory, bridge);
         std::cout << "coordinates_ready=" << probe.coordinate_layout().ready << '\n';
+        if (argc > 3 && std::string_view(argv[3]) == "roster") { esp::ProbeTestAccess::roster(probe); return 0; }
+        if (argc > 3 && std::string_view(argv[3]) == "names") { esp::ProbeTestAccess::names(probe); return 0; }
+        if (argc > 3 && std::string_view(argv[3]) == "factions") { esp::ProbeTestAccess::factions(probe); return 0; }
+        if (argc > 3 && std::string_view(argv[3]) == "coordinates") { esp::ProbeTestAccess::coordinates(probe); return 0; }
         if (argc > 3 && std::string_view(argv[3]) == "bench") {
             using Clock = std::chrono::steady_clock;
-            const auto until = Clock::now() + std::chrono::seconds(15);
+            const auto seconds = argc > 4 ? std::clamp(std::stoi(argv[4]), 1, 300) : 15;
+            const auto until = Clock::now() + std::chrono::seconds(seconds);
             unsigned success = 0, retries = 0;
             unsigned invalid_camera = 0, missing_xyz = 0, empty = 0;
             std::map<std::string, unsigned> errors;
             double longest = 0;
+            unsigned slow_100 = 0, slow_1000 = 0;
             std::size_t players = 0, xyz = 0, hp = 0, faction = 0;
+            const auto started = Clock::now();
+            const bool rescan = argc > 5 && std::string_view(argv[5]) == "rescan";
+            std::future<double> background;
+            bool launched = false;
             while (Clock::now() < until) {
                 const auto begin = Clock::now();
+                if (rescan && !launched && begin - started >= std::chrono::seconds(2)) {
+                    launched = true;
+                    background = std::async(std::launch::async, [pid, backend]() {
+                        const auto start = Clock::now();
+                        const auto next_memory = open_process(pid, {}, backend);
+                        Bridge next_bridge(next_memory);
+                        next_bridge.refresh();
+                        esp::Probe next_probe(next_memory, next_bridge);
+                        (void)next_probe.capture(false);
+                        return std::chrono::duration<double, std::milli>(Clock::now() - start).count();
+                    });
+                }
                 try {
                     const auto roster = probe.capture(false);
                     ++success; players = roster.players.size();
@@ -63,12 +237,17 @@ int main(int argc, char** argv) {
                     faction = std::count_if(roster.players.begin(), roster.players.end(), [](const auto& p) { return !p.faction.empty(); });
                     if (xyz < players) ++missing_xyz;
                 } catch (const Error& e) { ++retries; ++errors[e.what()]; }
-                longest = std::max(longest, std::chrono::duration<double, std::milli>(Clock::now() - begin).count());
+                const auto elapsed = std::chrono::duration<double, std::milli>(Clock::now() - begin).count();
+                longest = std::max(longest, elapsed);
+                if (elapsed >= 100) ++slow_100;
+                if (elapsed >= 1000) ++slow_1000;
             }
             std::cout << "success=" << success << " retries=" << retries << " max_ms=" << longest
+                      << " slow_100ms=" << slow_100 << " slow_1000ms=" << slow_1000
                       << " players=" << players << " xyz=" << xyz << " hp=" << hp << " faction=" << faction << '\n';
             std::cout << "invalid_camera=" << invalid_camera << " missing_xyz=" << missing_xyz << " empty=" << empty << '\n';
             for (const auto& [error, count] : errors) std::cout << count << " " << error << '\n';
+            if (background.valid()) std::cout << "background_refresh_ms=" << background.get() << '\n';
             return 0;
         }
         esp::ProbeTestAccess::vitals(probe);
@@ -93,8 +272,9 @@ int main(int argc, char** argv) {
             memory->read(methods[*slot].address + 56, std::as_writable_bytes(std::span(&entry, 1)));
             std::cout << name << " slot=" << *slot << " entry=0x" << std::hex << entry << std::dec;
             esp::NumericSourceSpec value{}, key{};
-            const bool parsed = esp::NumericCodeReader(*memory, 3, cache).parse_getter_method(entry, value, key);
-            std::cout << " parsed=" << parsed << " helper=" << value.helper_off << " value=" << value.val_off << '\n';
+            std::size_t stopped{};
+            const bool parsed = esp::NumericCodeReader(*memory, 3, cache).parse_getter_method(entry, value, key, &stopped);
+            std::cout << " parsed=" << parsed << " stopped=" << stopped << " helper=" << value.helper_off << " value=" << value.val_off << " key_helper=" << key.helper_off << " key_value=" << key.val_off << '\n';
             if (entry) {
                 std::vector<std::byte> code(1024);
                 memory->read(entry, code);

@@ -1,0 +1,79 @@
+{
+  "addr": "0x7ff61fb9592b",
+  "code": "__int64 __fastcall Exens_CreatePermissiveNamedPipe(__int64 _RCX, __int64 *a2)\n{\n  __int64 *v2; // rbx\n  __int64 v3; // r14\n  __int64 v4; // r15\n  __int64 v8; // rsi\n  __int64 v9; // r13\n  __int64 v10; // rcx\n  __int64 v11; // rax\n  char v12; // r12\n  int v13; // edi\n  __int64 v14; // rax\n  unsigned int v16; // ecx\n  int v17; // edi\n  __int64 v18; // rax\n  int LastError; // edi\n  __int64 v20; // rax\n  char v22; // sp\n  __int64 v24; // rcx\n  __int64 v25; // rax\n  __int64 *v26; // rcx\n  __int128 v27; // xmm0\n  __int64 v29; // [rsp+38h] [rbp-100h] BYREF\n  __int64 *v30; // [rsp+40h] [rbp-F8h]\n  __int128 v31; // [rsp+48h] [rbp-F0h]\n  char v32; // [rsp+58h] [rbp-E0h]\n  _DWORD v33[2]; // [rsp+60h] [rbp-D8h] BYREF\n  __int64 v34; // [rsp+68h] [rbp-D0h]\n  int v35; // [rsp+70h] [rbp-C8h]\n  int v36; // [rsp+74h] [rbp-C4h]\n  __int128 v37; // [rsp+80h] [rbp-B8h] BYREF\n  __int64 v38; // [rsp+90h] [rbp-A8h]\n  __int64 v39; // [rsp+A0h] [rbp-98h]\n  void (__fastcall ***v40)(void *, __int64); // [rsp+A8h] [rbp-90h] BYREF\n  __int128 v41; // [rsp+B0h] [rbp-88h]\n  __int128 v42; // [rsp+C0h] [rbp-78h]\n  void *v43; // [rsp+D0h] [rbp-68h] BYREF\n  char v44; // [rsp+D8h] [rbp-60h]\n  char v45; // [rsp+E0h] [rbp-58h]\n  void (__fastcall ***v46)(_QWORD, __int64); // [rsp+E8h] [rbp-50h]\n  __int64 v47; // [rsp+F0h] [rbp-48h]\n\n  _BP = (unsigned __int8)_RCX; /*0x7ff61fb95934*/\n  LOBYTE(_BP) = _RCX - 118; /*0x7ff61fb9593a*/\n  __asm { rcr bp, cl } /*0x7ff61fb95945*/\n  v47 = -2i64; /*0x7ff61fb9597f*/\n  v8 = _RCX; /*0x7ff61fb95992*/\n  v39 = sub_7FF61F55F470(48i64); /*0x7ff61fb959b3*/\n  sub_7FF61F299B70(v39, L\"\\\\\\\\.\\\\pipe\\\\\", a2); /*0x7ff61fb959cf*/\n  v9 = v39; /*0x7ff61fb959d4*/\n  *(_QWORD *)(v39 + 32) = -1i64; /*0x7ff61fb959db*/\n  *(_BYTE *)(v9 + 40) = 0; /*0x7ff61fb959e9*/\n  v33[1] = 0; /*0x7ff61fb95a03*/\n  v36 = 0; /*0x7ff61fb95a07*/\n  v37 = 0i64; /*0x7ff61fb95a13*/\n  v38 = 0i64; /*0x7ff61fb95a21*/\n  sub_7FF61F224EA0(&v37, 40i64, &v40); /*0x7ff61fb95a45*/\n  v34 = v37; /*0x7ff61fb95a4e*/\n  v35 = 1; /*0x7ff61fb95a52*/\n  v33[0] = 24; /*0x7ff61fb95a60*/\n  if ( (unsigned int)((__int64 (__fastcall *)(_QWORD, __int64))loc_7FF6202B8B91)(v37, 1i64) ) /*0x7ff61fb95a76*/\n  {\n    if ( (unsigned int)((__int64 (__fastcall *)(_QWORD, __int64, _QWORD, _QWORD))loc_7FF61F3451D1)( /*0x7ff61fb95aa0*/\n                         v37,\n                         1i64,\n                         0i64,\n                         0i64) )\n    {\n      v10 = v9; /*0x7ff61fb95ab2*/\n      if ( *(_QWORD *)(v9 + 24) >= 8ui64 ) /*0x7ff61fb95abb*/\n        v10 = *(_QWORD *)v9; /*0x7ff61fb95ac1*/\n      v11 = sub_7FF61F38B805(v10, 1073741827i64, 6i64, 255i64, 0x4000, 0x4000, 0, v33); /*0x7ff61fb95b27*/\n      if ( v11 != -1 ) /*0x7ff61fb95b30*/\n      {\n        *(_QWORD *)(v9 + 32) = v11; /*0x7ff61fb95b36*/\n        v12 = 1; /*0x7ff61fb95b3a*/\n        goto LABEL_13; /*0x7ff61fb95b43*/\n      }\n      LastError = imp_KERNEL32__GetLastError(); /*0x7ff61fb95c8a*/\n      v20 = sub_7FF61F55F470(32i64); /*0x7ff61fb95c99*/\n      *(_BYTE *)(v20 + 8) = 17; /*0x7ff61fb95c9e*/\n      *(_DWORD *)(v20 + 16) = 834252166; /*0x7ff61fb95ca5*/\n      *(_WORD *)(v20 + 20) = 61; /*0x7ff61fb95cb5*/\n      *(_QWORD *)v20 = &unk_7FF61F98AF28; /*0x7ff61fb95ccf*/\n      *(_DWORD *)(v20 + 24) = LastError; /*0x7ff61fb95cda*/\n      v44 = -95; /*0x7ff61fb95ce1*/\n      v43 = &unk_7FF61F98F230; /*0x7ff61fb95cf9*/\n      v45 = 1; /*0x7ff61fb95d06*/\n      v46 = (void (__fastcall ***)(_QWORD, __int64))v20; /*0x7ff61fb95d18*/\n      _AL = sub_7FF61F303740(&v40, &v43); /*0x7ff61fb95d36*/\n    }\n    else\n    {\n      v17 = imp_KERNEL32__GetLastError(); /*0x7ff61fb95be6*/\n      v18 = sub_7FF61F55F470(32i64); /*0x7ff61fb95bf4*/\n      *(_BYTE *)(v18 + 8) = 17; /*0x7ff61fb95bf9*/\n      *(_DWORD *)(v18 + 16) = 834252166; /*0x7ff61fb95c05*/\n      *(_WORD *)(v18 + 20) = 47; /*0x7ff61fb95c14*/\n      *(_QWORD *)v18 = &unk_7FF61F98AF28; /*0x7ff61fb95c28*/\n      *(_DWORD *)(v18 + 24) = v17; /*0x7ff61fb95c2e*/\n      v44 = -95; /*0x7ff61fb95c36*/\n      v43 = &unk_7FF61F98F230; /*0x7ff61fb95c4a*/\n      v45 = 8; /*0x7ff61fb95c55*/\n      v46 = (void (__fastcall ***)(_QWORD, __int64))v18; /*0x7ff61fb95c5c*/\n      _AL = sub_7FF61F303740(&v40, &v43); /*0x7ff61fb95c7a*/\n    }\n  }\n  else\n  {\n    v13 = imp_KERNEL32__GetLastError(); /*0x7ff61fb95b4e*/\n    v14 = sub_7FF61F55F470(32i64); /*0x7ff61fb95b5a*/\n    *(_BYTE *)(v14 + 8) = 17; /*0x7ff61fb95b5f*/\n    *(_DWORD *)(v14 + 16) = 834252166; /*0x7ff61fb95b63*/\n    *(_WORD *)(v14 + 20) = 41; /*0x7ff61fb95b70*/\n    *(_QWORD *)v14 = &unk_7FF61F98AF28; /*0x7ff61fb95b7d*/\n    *(_DWORD *)(v14 + 24) = v13; /*0x7ff61fb95b80*/\n    v44 = -95; /*0x7ff61fb95b85*/\n    v43 = &unk_7FF61F98F230; /*0x7ff61fb95b98*/\n    v45 = 7; /*0x7ff61fb95ba8*/\n    v46 = (void (__fastcall ***)(_QWORD, __int64))v14; /*0x7ff61fb95baf*/\n    _AL = sub_7FF61F303740(&v40, &v43); /*0x7ff61fb95bd6*/\n  }\n  v3 = *((_QWORD *)&v42 + 1); /*0x7ff61fb95d44*/\n  v2 = (__int64 *)v42; /*0x7ff61fb95d44*/\n  v42 = 0i64; /*0x7ff61fb95d4c*/\n  v4 = v41; /*0x7ff61fb95d50*/\n  LOWORD(v16) = _AL; /*0x7ff61fb95d57*/\n  __asm { rcl al, 93h } /*0x7ff61fb95d5b*/\n  a2 = (__int64 *)*((_QWORD *)&v41 + 1); /*0x7ff61fb95d5e*/\n  LOBYTE(v16) = v22 + __CFSHR__(_AL, v16) + v16; /*0x7ff61fb95d64*/\n  _CL = _byteswap_ulong(v16); /*0x7ff61fb95d67*/\n  v41 = 0i64; /*0x7ff61fb95d69*/\n  __asm { rcr cl, 0BFh } /*0x7ff61fb95d79*/\n  v40 = (void (__fastcall ***)(void *, __int64))&unk_7FF61F98AA68; /*0x7ff61fb95d7c*/\n  v43 = &unk_7FF61F98F230; /*0x7ff61fb95d92*/\n  if ( v46 ) /*0x7ff61fb95da5*/\n    (**v46)(v46, 1i64); /*0x7ff61fb95dc4*/\n  v12 = 0; /*0x7ff61fb95dc6*/\nLABEL_13:\n  v24 = v37; /*0x7ff61fb95dc9*/\n  if ( (_QWORD)v37 ) /*0x7ff61fb95dde*/\n  {\n    if ( (unsigned __int64)(v38 - v37) >= 0x1000 ) /*0x7ff61fb95e00*/\n    {\n      if ( (unsigned __int64)(v37 - 8 - *(_QWORD *)(v37 - 8)) >= 0x20 ) /*0x7ff61fb95e25*/\n        sub_7FF61F82D2D8(0i64, 0i64, 0i64, 0i64, 0i64); /*0x7ff61fb9600f*/\n      v24 = *(_QWORD *)(v37 - 8); /*0x7ff61fb95e34*/\n    }\n    sub_7FF61F55F4AC(v24); /*0x7ff61fb95e37*/\n  }\n  v32 = v12; /*0x7ff61fb95e3c*/\n  if ( v12 ) /*0x7ff61fb95e4d*/\n  {\n    *(_QWORD *)v8 = v9; /*0x7ff61fb95e53*/\n    *(_BYTE *)(v8 + 40) = 1; /*0x7ff61fb95e56*/\n  }\n  else\n  {\n    v29 = v4; /*0x7ff61fb95e64*/\n    v30 = a2; /*0x7ff61fb95e6f*/\n    *(_QWORD *)&v31 = v2; /*0x7ff61fb95e73*/\n    *((_QWORD *)&v31 + 1) = v3; /*0x7ff61fb95e85*/\n    v25 = sub_7FF61F55F470(24i64); /*0x7ff61fb95e93*/\n    *(_BYTE *)(v25 + 8) = 1; /*0x7ff61fb95e98*/\n    *(_DWORD *)(v25 + 16) = 834252166; /*0x7ff61fb95e9c*/\n    *(_WORD *)(v25 + 20) = 288; /*0x7ff61fb95ea9*/\n    *(_QWORD *)v25 = &unk_7FF61F98AA70; /*0x7ff61fb95ebd*/\n    v40 = (void (__fastcall ***)(void *, __int64))v25; /*0x7ff61fb95ec0*/\n    if ( a2 == v2 ) /*0x7ff61fb95ecc*/\n    {\n      sub_7FF61F225570(&v29, a2, &v40); /*0x7ff61fb95efc*/\n      if ( v40 ) /*0x7ff61fb95f13*/\n        (**v40)(v40, 1i64); /*0x7ff61fb95f2d*/\n    }\n    else\n    {\n      *a2 = v25; /*0x7ff61fb95ed2*/\n      v30 = a2 + 1; /*0x7ff61fb95eda*/\n    }\n    v26 = v30; /*0x7ff61fb95f39*/\n    v27 = v31; /*0x7ff61fb95f42*/\n    *(_QWORD *)(v8 + 8) = v29; /*0x7ff61fb95f46*/\n    *(_QWORD *)(v8 + 16) = v26; /*0x7ff61fb95f4a*/\n    *(_OWORD *)(v8 + 24) = v27; /*0x7ff61fb95f56*/\n    *(_QWORD *)v8 = &unk_7FF61F98F228; /*0x7ff61fb95f5a*/\n    *(_BYTE *)(v8 + 40) = 0; /*0x7ff61fb95f69*/\n    sub_7FF61FC5BBF1(v9); /*0x7ff61fb95f7d*/\n    sub_7FF61F55F4AC(v9); /*0x7ff61fb95f8c*/\n  }\n  return v8; /*0x7ff61fb95fcf*/\n}",
+  "refs": [
+    {
+      "addr": "0x7ff61f55f470",
+      "name": "sub_7FF61F55F470"
+    },
+    {
+      "addr": "0x7ff61f299b70",
+      "name": "sub_7FF61F299B70"
+    },
+    {
+      "addr": "0x7ff61f98f210",
+      "name": "aPipe",
+      "string": "屜尮楰数�"
+    },
+    {
+      "addr": "0x7ff61f224ea0",
+      "name": "sub_7FF61F224EA0"
+    },
+    {
+      "addr": "0x7ff61f38b805",
+      "name": "sub_7FF61F38B805"
+    },
+    {
+      "addr": "0x7ff61f998e70",
+      "name": "imp_KERNEL32__GetLastError"
+    },
+    {
+      "addr": "0x7ff61f98af28",
+      "name": "unk_7FF61F98AF28"
+    },
+    {
+      "addr": "0x7ff61f98f230",
+      "name": "unk_7FF61F98F230"
+    },
+    {
+      "addr": "0x7ff61f303740",
+      "name": "sub_7FF61F303740"
+    },
+    {
+      "addr": "0x7ff61f3451d1",
+      "name": "loc_7FF61F3451D1"
+    },
+    {
+      "addr": "0x7ff6202b8b91",
+      "name": "loc_7FF6202B8B91"
+    },
+    {
+      "addr": "0x7ff61f98aa68",
+      "name": "unk_7FF61F98AA68"
+    },
+    {
+      "addr": "0x7ff61f82d2d8",
+      "name": "sub_7FF61F82D2D8"
+    },
+    {
+      "addr": "0x7ff61f55f4ac",
+      "name": "sub_7FF61F55F4AC"
+    },
+    {
+      "addr": "0x7ff61f98aa70",
+      "name": "unk_7FF61F98AA70"
+    },
+    {
+      "addr": "0x7ff61f225570",
+      "name": "sub_7FF61F225570"
+    },
+    {
+      "addr": "0x7ff61f98f228",
+      "name": "unk_7FF61F98F228"
+    },
+    {
+      "addr": "0x7ff61fc5bbf1",
+      "name": "sub_7FF61FC5BBF1"
+    }
+  ]
+}

@@ -76,6 +76,7 @@ public:
     bool mixed_class_regions = false;
     Address fault{};
     mutable unsigned transient_reads{};
+    void map_region(Address address, std::size_t size) { storage.emplace(address, std::vector<std::byte>(size)); }
 private:
     std::pair<const std::vector<std::byte>*, std::size_t> locate(Address address, std::size_t size) const {
         for (const auto& [base, data] : storage)
@@ -173,6 +174,42 @@ int main(int argc, char** argv) {
                "Resolved field catalog lost owner, name or layout");
         expect(field_bridge.resolve_field_offset(child_class, "coordinate", "D") == 24,
                "Catalog and individual field resolution diverged");
+        {
+            auto& m = *field_fixture.memory;
+            m.set<std::int32_t>(child_class + field_fixture.profile.klass_size, 40);
+            m.set<std::uint32_t>(metadata + 0x1100, 13);
+            for (const auto [index, tag] : std::array<std::pair<unsigned, unsigned>, 6>{{{7,4},{8,7},{9,10},{10,10},{11,10},{12,10}}})
+                m.set<std::uint8_t>(metadata + 0x1104 + index, static_cast<std::uint8_t>(tag));
+            m.set<Address>(field_pool + 80 + 7 * 8, (8ull << 16) | 2);
+            m.set<Address>(field_pool + 80 + 8 * 8, (10ull << 16) | 9);
+            const std::array<std::string_view, 4> extra_symbols{"label", "Ljava/lang/String;", "decoy", "S"};
+            for (unsigned i = 0; i < extra_symbols.size(); ++i) {
+                const auto address = metadata + 0x3000 + i * 0x100;
+                m.symbol(address, extra_symbols[i]);
+                m.set<Address>(field_pool + 80 + (9 + i) * 8, address);
+            }
+            m.set<std::uint32_t>(field_cache, 2);
+            m.set<Address>(field_cache + 56, child_class);
+            m.set<Address>(field_cache + 64, (9ull << 16) | 7);
+            m.set<Address>(field_cache + 72, 16);
+            const auto record = [&](Address address, unsigned name, unsigned descriptor, unsigned offset) {
+                m.set<std::uint16_t>(address + 4, static_cast<std::uint16_t>((offset << 2) | 1));
+                m.set<std::uint16_t>(address + 6, static_cast<std::uint16_t>(name));
+                m.set<std::uint16_t>(address + 8, 2);
+                m.set<std::uint16_t>(address + 10, static_cast<std::uint16_t>(descriptor));
+            };
+            for (const auto table_address : {metadata + 0x800, metadata + 0xA00}) {
+                m.set<std::uint32_t>(table_address, 26);
+                record(table_address + 4, 5, 6, 24);
+            }
+            record(metadata + 0x800 + 30, 11, 12, 16);
+            record(metadata + 0xA00 + 30, 9, 10, 16);
+            field_bridge.refresh();
+            (void)field_bridge.resolved_field_catalog();
+            const auto fields = field_bridge.declared_fields(child_class);
+            expect(fields.size() == 2 && fields[1].name == "label" && fields[1].descriptor == "Ljava/lang/String;",
+                   "One matching field anchored a decoy table that contradicted another known slot");
+        }
         Fixture declared_fixture;
         const auto declared_pool = metadata + 0x400;
         const auto table = declared_pool + declared_fixture.profile.pool_entries + 6 * 8 + 0x120;
@@ -301,6 +338,32 @@ int main(int argc, char** argv) {
         declared = permuted_bridge.declared_fields(object_class);
         expect(declared.size() == 2 && declared[1].name == "class" && declared[1].offset == 24,
                "Nearby partial table hid a complete field table beyond the old 16 KiB window");
+        std::array<std::byte, 40> complete_table{};
+        permuted.read(distant_fields, complete_table);
+        const Address separated_fields = metadata + 0x1DD000;
+        permuted.map_region(separated_fields, 0x1000);
+        for (std::size_t i = 0; i < complete_table.size(); ++i)
+            permuted.set<std::byte>(separated_fields + i, complete_table[i]);
+        permuted.set<std::uint32_t>(distant_fields, 0);
+        expect(permuted_bridge.declared_fields(object_class).size() == 1,
+               "Ordinary field discovery unexpectedly scanned the distant allocation");
+        declared = permuted_bridge.declared_fields(object_class, "class", "[L1791479574;");
+        expect(declared.size() == 2 && declared[1].name == "class" && declared[1].offset == 24,
+               "Required-field lookup did not reach a separate metaspace allocation");
+        expect(permuted_bridge.declared_fields(object_class, {}, "[L1791479574;").size() == 2,
+               "Descriptor-only lookup did not reach the complete declaration table");
+        expect(permuted_bridge.declared_fields(object_class, "class", "D").empty(),
+               "Required-field lookup accepted an incompatible descriptor");
+        expect(permuted_bridge.resolve_field_offset(object_class, "class", "[L1791479574;") == 24,
+               "Field offset lookup depended on a populated JVM resolution cache");
+        expect(!permuted_bridge.resolve_field_offset(object_class, "class", "D"),
+               "Field offset fallback accepted an incompatible descriptor");
+        permuted.set<std::uint32_t>(separated_fields, 0);
+        expect(!permuted_bridge.resolve_field_offset(object_class, "class", "[L1791479574;"),
+               "Field offset lookup reused stale declared metadata");
+        permuted.set<std::uint32_t>(separated_fields, 18);
+        expect(permuted_bridge.resolve_field_offset(object_class, "class", "[L1791479574;") == 24,
+               "A failed field lookup poisoned a later successful lookup");
         Fixture mixed_fixture;
         mixed_fixture.memory->mixed_class_regions = true;
         mixed_fixture.klass(klass_region + 0x1500, object_class, 0x80000);
@@ -310,6 +373,18 @@ int main(int argc, char** argv) {
         expect(mixed_bridge.refresh().classes == 4 && mixed_bridge.find_class("sample/ReadOnly").address == klass_region + 0x1500,
                "Read-only classes were skipped after finding writable classes");
         Fixture protected_metadata;
+        {
+            Fixture mixed_sizes;
+            constexpr Address large_region = klass_region + 0x100000;
+            mixed_sizes.memory->map_region(large_region, 0x20000);
+            mixed_sizes.klass(large_region + 0x18000, object_class, 0x80000);
+            Bridge complete(mixed_sizes.memory, mixed_sizes.profile, mixed_sizes.options);
+            expect(complete.refresh().classes == 4,
+                   "Finding small-region classes suppressed a larger class allocation");
+            mixed_sizes.memory->writable_regions = false;
+            expect(complete.refresh().classes == 4,
+                   "Read-only large-region classes disappeared after a region permission change");
+        }
         protected_metadata.memory->writable_regions = false;
         protected_metadata.options.max_class_region = 0x1000;
         Bridge protected_bridge(protected_metadata.memory, protected_metadata.profile, protected_metadata.options);

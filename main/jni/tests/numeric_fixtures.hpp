@@ -1,6 +1,32 @@
 #pragma once
 #include <string_view>
 namespace numeric_fixtures {
+inline constexpr std::string_view inline_both_getter =
+    "89 84 24 00 90 ff ff 55 48 83 ec 20 4c 8b da 44 8b 42 50 47 8b 54 c4 08 41 81 fa 76 ee 09 f8 0f "
+    "85 98 01 00 00 4f 8d 14 c4 41 8b 6a 38 c4 c1 7b 10 42 28 45 8b 44 ec 08 c4 e1 f9 7e c2 49 ba cc "
+    "11 ec 85 db a7 b4 64 49 b9 44 1f f2 20 67 31 38 8a 41 81 f8 9f 58 1d f8 0f 85 09 01 00 00 48 81 "
+    "f2 03 1d 24 21 49 03 d1 49 33 d2 4c 8b d2 49 c1 e2 0d 49 b8 c5 1b 8f 46 49 d9 ee 95 49 03 d0 48 "
+    "c1 ea f3 49 b8 a1 1f 79 a7 45 d8 45 28 49 b9 b3 5d 1b fb 30 8c 23 51 48 b9 00 00 00 a1 1f 79 a7 "
+    "45 48 bb 5c 05 12 04 6b 66 da 8d 48 bf 00 a0 78 e3 d1 28 29 db 4c 03 d7 4c 0b d2 4d 33 d1 4d 8b "
+    "ca 4d 03 c8 49 c1 e2 d8 4c 03 d1 49 c1 e9 28 4d 0b ca 4c 03 cb c4 c1 f9 6e c1 41 8b 6b 5c 45 8b "
+    "5c ec 08 c5 fb 11 04 24 41 81 fb 98 15 1d f8 0f 85 dc 00 00 00 4d 8d 14 ec 45 8b 5a 44 49 8b 4a "
+    "18 47 8b 44 dc 08 41 81 f8 a7 3e 0a f8 0f 85 81 00 00 00 48 81 f1 70 2a 8a 27 4c 8b d1 49 c1 e2 "
+    "e2 49 bb 00 00 00 00 28 c9 c3 67 4d 03 d3 49 bb 4a f2 f0 19 45 30 29 9f 49 03 cb 48 c1 e9 1e 49 "
+    "0b ca 49 ba 02 b7 40 33 cc 36 87 1a 49 03 ca 4c 8b 14 24 49 33 ca c4 e1 f9 6e c1 48 83 c4 20 5d "
+    "85 05 5a 4f 8e f4 c3 41 81 f8 aa 0e 27 f8 75 75 48 81 f2 55 14 cc ab 49 03 d1 49 33 d2 49 ba e7 "
+    "ea a8 8b 1a 6c 1a 0c 49 03 d2 c4 e1 f9 6e c2 e9 46 ff ff ff 4b 8d 14 dc 41 b9 12 43 35 29 4c 8b "
+    "c1 c4 e1 f9 7e c5 66 66 90 48 b8 00 58 4c c0 07 00 00 00 e8 20 4b 5b f8 48 8b c8 eb 92 ba de ff "
+    "ff ff 49 8b eb 44 89 04 24 66 90 e8 70 fa 2a f8 cc ba de ff ff ff c4 c1 f9 7e c2 4c 89 14 24 e8 "
+;
+inline constexpr std::string_view inline_key_getter =
+    "89 84 24 00 90 ff ff 55 48 83 ec 20 44 8b 5a 5c 47 8b 54 dc 08 c5 fb 10 42 20 c4 e1 f9 7e c5 41 "
+    "81 fa 98 15 1d f8 0f 85 8d 00 00 00 4f 8d 14 dc 45 8b 42 44 49 8b 4a 18 47 8b 54 c4 08 41 81 fa "
+    "a7 3e 0a f8 75 50 48 81 f1 70 2a 8a 27 4c 8b d1 49 c1 e2 e2 49 bb 02 b7 40 33 cc 36 87 1a 49 b8 "
+    "4a f2 f0 19 45 30 29 9f 49 03 c8 48 c1 e9 1e 49 b8 00 00 00 00 28 c9 c3 67 4d 03 d0 49 0b ca 49 "
+    "03 cb 48 33 cd c4 e1 f9 6e c1 48 83 c4 20 5d 85 05 2b 7a 6a f4 c3 4b 8d 14 c4 41 b9 12 43 35 29 "
+    "4c 8b c1 66 90 48 b8 00 58 4c c0 07 00 00 00 e8 24 76 37 f8 48 8b c8 eb c9 ba de ff ff ff 44 89 "
+    "1c 24 90 e8 78 25 07 f8 cc "
+;
 inline constexpr std::string_view prefixed_padding_getter =
     "89 84 24 00 90 ff ff 55 48 83 ec 20 4c 8b da 44 8b 42 48 47 8b 54 c4 08 41 81 fa 7c c1 08 f8 0f "
     "85 fb 00 00 00 4f 8d 14 c4 41 8b 6a 40 c4 c1 7b 10 42 18 45 8b 44 ec 08 c4 c1 f9 7e c2 49 b9 2f "

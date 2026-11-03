@@ -19,7 +19,8 @@ import ida_nalt, ida_funcs, ida_bytes, ida_lines, ida_hexrays, idautils, idc
 root = pathlib.Path({str(OUTPUT)!r})
 base = ida_nalt.get_imagebase()
 digest = ida_nalt.retrieve_input_file_sha256().hex()
-assert base == {EXPECTED_BASE!r} and digest == {EXPECTED_HASH!r}, "IDB identity mismatch"
+if not (base == {EXPECTED_BASE!r} and digest == {EXPECTED_HASH!r}):
+    raise RuntimeError("Evidence validation failed: collect_vector_evidence.py:22")
 identity = {{"imagebase": hex(base), "input_sha256": digest,
  "input": ida_nalt.get_input_file_path(), "idb_only": True,
  "collected_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat()}}

@@ -51,11 +51,11 @@ void Runtime::run(std::stop_token stop) {
                     auto writer = memory_;
                     if (!writer->writable() || writer->identity().transport != JAVA_STRING_OBF("hyper-rev"))
                         throw Error(JAVA_STRING_OBF("Silent requires Hyper-rev read/write transport"));
-                    engine = std::make_unique<Engine>(memory_, *binding_, [this, writer, generation](Address address, std::span<const std::byte> bytes) {
+                    engine = std::make_unique<Engine>(memory_, *binding_, [this, writer, generation](Address address, std::span<const std::byte> bytes) -> WriteResult {
                         std::lock_guard write_lock(mutex_);
                         if (generation != generation_ || !input_.enabled || !input_.active ||
                             input_.world != executing_.world || input_.target != executing_.target || input_.point != executing_.point ||
-                            Clock::now() - input_.sampled > std::chrono::milliseconds(150)) return std::size_t{0};
+                            Clock::now() - input_.sampled > std::chrono::milliseconds(150)) return std::nullopt;
                         return writer->write(address, bytes);
                     });
                 } catch (const std::exception& error) {

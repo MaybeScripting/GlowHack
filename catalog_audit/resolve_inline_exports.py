@@ -18,12 +18,14 @@ NAMES = ("user32.dll", "advapi32.dll", "kernel32.dll", "kernelbase.dll",
 if __name__ == "__main__":
     identity = json.loads((OUTPUT / "identity.json").read_text())
     raw = pathlib.Path(identity["input"]).read_bytes()
-    assert hashlib.sha256(raw).hexdigest() == identity["input_sha256"]
+    if not (hashlib.sha256(raw).hexdigest() == identity['input_sha256']):
+        raise RuntimeError("Evidence validation failed: resolve_inline_exports.py:21")
     image = pefile.PE(data=raw, fast_load=True)
     table_va = 0x7FF61F9944E4
     table_bytes = image.get_data(table_va - int(identity["imagebase"], 16), 1024)
     prior_table_bytes = image.get_data(0x77AAC8, 1024)
-    assert table_bytes == prior_table_bytes
+    if not (table_bytes == prior_table_bytes):
+        raise RuntimeError("Evidence validation failed: resolve_inline_exports.py:26")
     table = struct.unpack("<256I", table_bytes)
 
     def checksum(data):

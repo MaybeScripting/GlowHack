@@ -1,0 +1,1477 @@
+{
+ "23": {
+  "opcode": 23,
+  "length": 2,
+  "states": [
+   4,
+   9
+  ],
+  "bcp_reads": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "operand_bytes": 1,
+  "kind": "int_transform",
+  "selectors": {
+   "0xcc": {
+    "steps": [
+     {
+      "op": "xor",
+      "const": "0x35d27741"
+     },
+     {
+      "op": "xor",
+      "const": "0x7e051955"
+     },
+     {
+      "op": "sub",
+      "const": "0x2758e2bc"
+     },
+     {
+      "op": "sub",
+      "const": "0x02e9bc21"
+     },
+     {
+      "op": "sub",
+      "const": "0x742c846e"
+     },
+     {
+      "op": "xor",
+      "const": "0x21e09032"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc 902985537",
+     "ixor",
+     "ldc 2114263381",
+     "ixor",
+     "ldc 660136636",
+     "isub",
+     "ldc 48872481",
+     "isub",
+     "ldc 1949074542",
+     "isub",
+     "ldc 568365106",
+     "ixor"
+    ],
+    "inverse": "0x17 0x4d"
+   },
+   "0x4d": {
+    "steps": [
+     {
+      "op": "xor",
+      "const": "0x21e09032"
+     },
+     {
+      "op": "add",
+      "const": "0x742c846e"
+     },
+     {
+      "op": "add",
+      "const": "0x02e9bc21"
+     },
+     {
+      "op": "add",
+      "const": "0x2758e2bc"
+     },
+     {
+      "op": "xor",
+      "const": "0x7e051955"
+     },
+     {
+      "op": "xor",
+      "const": "0x35d27741"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc 568365106",
+     "ixor",
+     "ldc 1949074542",
+     "iadd",
+     "ldc 48872481",
+     "iadd",
+     "ldc 660136636",
+     "iadd",
+     "ldc 2114263381",
+     "ixor",
+     "ldc 902985537",
+     "ixor"
+    ],
+    "inverse": "0x17 0xcc"
+   },
+   "0x2c": {
+    "steps": [
+     {
+      "op": "xor",
+      "const": "0xa865eeb4"
+     },
+     {
+      "op": "xor",
+      "const": "0xa71ae1e1"
+     },
+     {
+      "op": "sub",
+      "const": "0xfac3f6e5"
+     },
+     {
+      "op": "add",
+      "const": "0xc63de181"
+     },
+     {
+      "op": "xor",
+      "const": "0xd40db897"
+     },
+     {
+      "op": "add",
+      "const": "0xfce4595c"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc -1469714764",
+     "ixor",
+     "ldc -1491410463",
+     "ixor",
+     "ldc -87820571",
+     "isub",
+     "ldc -969023103",
+     "iadd",
+     "ldc -737298281",
+     "ixor",
+     "ldc -52143780",
+     "iadd"
+    ],
+    "inverse": "0x17 0x07"
+   },
+   "0x07": {
+    "steps": [
+     {
+      "op": "sub",
+      "const": "0xfce4595c"
+     },
+     {
+      "op": "xor",
+      "const": "0xd40db897"
+     },
+     {
+      "op": "sub",
+      "const": "0xc63de181"
+     },
+     {
+      "op": "add",
+      "const": "0xfac3f6e5"
+     },
+     {
+      "op": "xor",
+      "const": "0xa71ae1e1"
+     },
+     {
+      "op": "xor",
+      "const": "0xa865eeb4"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc -52143780",
+     "isub",
+     "ldc -737298281",
+     "ixor",
+     "ldc -969023103",
+     "isub",
+     "ldc -87820571",
+     "iadd",
+     "ldc -1491410463",
+     "ixor",
+     "ldc -1469714764",
+     "ixor"
+    ],
+    "inverse": "0x17 0x2c"
+   },
+   "0xce": {
+    "steps": [
+     {
+      "op": "sub",
+      "const": "0x55952ebe"
+     },
+     {
+      "op": "sub",
+      "const": "0x2779ca21"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc 1435840190",
+     "isub",
+     "ldc 662293025",
+     "isub"
+    ],
+    "inverse": "0x17 0x1f"
+   },
+   "0x1f": {
+    "steps": [
+     {
+      "op": "add",
+      "const": "0x2779ca21"
+     },
+     {
+      "op": "add",
+      "const": "0x55952ebe"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc 662293025",
+     "iadd",
+     "ldc 1435840190",
+     "iadd"
+    ],
+    "inverse": "0x17 0xce"
+   },
+   "0x98": {
+    "steps": [
+     {
+      "op": "sub",
+      "const": "0x2776950f"
+     },
+     {
+      "op": "xor",
+      "const": "0x80b0e190"
+     },
+     {
+      "op": "add",
+      "const": "0x55ca0d10"
+     },
+     {
+      "op": "xor",
+      "const": "0xbac991bc"
+     },
+     {
+      "op": "xor",
+      "const": "0x556550cc"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc 662082831",
+     "isub",
+     "ldc -2135891568",
+     "ixor",
+     "ldc 1439304976",
+     "iadd",
+     "ldc -1161195076",
+     "ixor",
+     "ldc 1432703180",
+     "ixor"
+    ],
+    "inverse": "0x17 0x31"
+   },
+   "0x31": {
+    "steps": [
+     {
+      "op": "xor",
+      "const": "0x556550cc"
+     },
+     {
+      "op": "xor",
+      "const": "0xbac991bc"
+     },
+     {
+      "op": "sub",
+      "const": "0x55ca0d10"
+     },
+     {
+      "op": "xor",
+      "const": "0x80b0e190"
+     },
+     {
+      "op": "add",
+      "const": "0x2776950f"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc 1432703180",
+     "ixor",
+     "ldc -1161195076",
+     "ixor",
+     "ldc 1439304976",
+     "isub",
+     "ldc -2135891568",
+     "ixor",
+     "ldc 662082831",
+     "iadd"
+    ],
+    "inverse": "0x17 0x98"
+   }
+  },
+  "summary": "pops one int, applies the add/sub/xor chain selected by the byte at bcp+1, pushes the result; an unlisted selector is the identity. 8 selectors."
+ },
+ "44": {
+  "opcode": 44,
+  "length": 1,
+  "states": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "bcp_reads": [
+   [
+    1,
+    1
+   ]
+  ],
+  "operand_bytes": 0,
+  "kind": "nop",
+  "selectors": {},
+  "summary": "no-op of length 1; the template performs only the top-of-stack state transition and advances bcp by 1. Its 0 payload byte(s) are never read."
+ },
+ "55": {
+  "opcode": 55,
+  "length": 1,
+  "states": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "bcp_reads": [
+   [
+    1,
+    1
+   ]
+  ],
+  "operand_bytes": 0,
+  "kind": "nop",
+  "selectors": {},
+  "summary": "no-op of length 1; the template performs only the top-of-stack state transition and advances bcp by 1. Its 0 payload byte(s) are never read."
+ },
+ "81": {
+  "opcode": 81,
+  "length": 4,
+  "states": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "bcp_reads": [
+   [
+    4,
+    1
+   ]
+  ],
+  "operand_bytes": 3,
+  "kind": "nop",
+  "selectors": {},
+  "summary": "no-op of length 4; the template performs only the top-of-stack state transition and advances bcp by 4. Its 3 payload byte(s) are never read."
+ },
+ "99": {
+  "opcode": 99,
+  "length": 2,
+  "states": [
+   5,
+   9
+  ],
+  "bcp_reads": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "operand_bytes": 1,
+  "kind": "long_transform",
+  "selectors": {
+   "0x41": {
+    "steps": [
+     {
+      "op": "add",
+      "const": "0xdb6c6738f3d34b04"
+     },
+     {
+      "op": "sub",
+      "const": "0xa885dabc1cd5b73b"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc2_w -2635618187612042492",
+     "ladd",
+     "ldc2_w -6303391601962666181",
+     "lsub"
+    ],
+    "inverse": "0x9d 0x29"
+   },
+   "0xc0": {
+    "steps": [
+     {
+      "op": "xor",
+      "const": "0x44267962071ee6c9"
+     },
+     {
+      "op": "sub",
+      "const": "0xb31ff311a6a815fb"
+     },
+     {
+      "op": "add",
+      "const": "0xbad6af5684c01d1f"
+     },
+     {
+      "op": "add",
+      "const": "0x875c737d4e26d187"
+     },
+     {
+      "op": "xor",
+      "const": "0x9342f683944fe8b6"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc2_w 4910745905627326153",
+     "lxor",
+     "ldc2_w -5539441759506393605",
+     "lsub",
+     "ldc2_w -4983603151509644001",
+     "ladd",
+     "ldc2_w -8692946198712626809",
+     "ladd",
+     "ldc2_w -7835429356681828170",
+     "lxor"
+    ],
+    "inverse": "0xbc 0xbf"
+   },
+   "0x5b": {
+    "steps": [
+     {
+      "op": "xor",
+      "const": "0x5b62b753cdb7f328"
+     },
+     {
+      "op": "add",
+      "const": "0x08dcbb41858ed30b"
+     },
+     {
+      "op": "sub",
+      "const": "0x425d45a07f03b3f0"
+     },
+     {
+      "op": "sub",
+      "const": "0xb9453fbd52e04992"
+     },
+     {
+      "op": "sub",
+      "const": "0x3b5ee49201697575"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc2_w 6585027175730639656",
+     "lxor",
+     "ldc2_w 638591137267766027",
+     "ladd",
+     "ldc2_w 4782054934965367792",
+     "lsub",
+     "ldc2_w -5096597320928048750",
+     "lsub",
+     "ldc2_w 4278108011788596597",
+     "lsub"
+    ],
+    "inverse": "0x9d 0xbf"
+   },
+   "0x32": {
+    "steps": [
+     {
+      "op": "sub",
+      "const": "0xb03fff4108fde328"
+     },
+     {
+      "op": "xor",
+      "const": "0x7a27317b1470d606"
+     },
+     {
+      "op": "add",
+      "const": "0xc65e0dace3fbabd9"
+     },
+     {
+      "op": "add",
+      "const": "0x0399149254b9017a"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc2_w -5746593944712649944",
+     "lsub",
+     "ldc2_w 8802058401412601350",
+     "lxor",
+     "ldc2_w -4152866770178561063",
+     "ladd",
+     "ldc2_w 259261072269705594",
+     "ladd"
+    ],
+    "inverse": "0xbc 0x54"
+   },
+   "0x61": {
+    "steps": [
+     {
+      "op": "add",
+      "const": "0xc108c7f69dd246e9"
+     },
+     {
+      "op": "sub",
+      "const": "0x4c17d392a1923a67"
+     },
+     {
+      "op": "add",
+      "const": "0x5b78db9f97e10725"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc2_w -4537156762552088855",
+     "ladd",
+     "ldc2_w 5483083698076269159",
+     "lsub",
+     "ldc2_w 6591259533151110949",
+     "ladd"
+    ],
+    "inverse": "0xbc 0xd6"
+   },
+   "0x8a": {
+    "steps": [
+     {
+      "op": "sub",
+      "const": "0x93dd3b6566a745c9"
+     },
+     {
+      "op": "add",
+      "const": "0x2dc5d0a0d98e69cb"
+     },
+     {
+      "op": "sub",
+      "const": "0x8c03dc178f640eb3"
+     },
+     {
+      "op": "add",
+      "const": "0x1a24bf77fe394d3c"
+     },
+     {
+      "op": "sub",
+      "const": "0x199243c01adb52b1"
+     },
+     {
+      "op": "add",
+      "const": "0xcda9d6a2fa9e000a"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc2_w -7792006473581115959",
+     "lsub",
+     "ldc2_w 3298271691382090187",
+     "ladd",
+     "ldc2_w -8357594489721450829",
+     "lsub",
+     "ldc2_w 1883841066234891580",
+     "ladd",
+     "ldc2_w 1842609689911317169",
+     "lsub",
+     "ldc2_w -3627132029392519158",
+     "ladd"
+    ],
+    "inverse": "0x9d 0xd3"
+   },
+   "0xc8": {
+    "steps": [
+     {
+      "op": "sub",
+      "const": "0xfc0828378aa63398"
+     },
+     {
+      "op": "xor",
+      "const": "0xfa9f0a5258696bab"
+     },
+     {
+      "op": "xor",
+      "const": "0xa60e41f79120f89e"
+     },
+     {
+      "op": "sub",
+      "const": "0x8aac86242a931c77"
+     },
+     {
+      "op": "add",
+      "const": "0x577c4c4c7bcf3951"
+     },
+     {
+      "op": "add",
+      "const": "0x88b3163db22183ae"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc2_w -285934357323566184",
+     "lsub",
+     "ldc2_w -387579694143673429",
+     "lxor",
+     "ldc2_w -6481170282191980386",
+     "lxor",
+     "ldc2_w -8454234910590034825",
+     "lsub",
+     "ldc2_w 6303997469790255441",
+     "ladd",
+     "ldc2_w -8596502809482787922",
+     "ladd"
+    ],
+    "inverse": "0x9d 0xb1"
+   }
+  },
+  "summary": "pops one long, applies the add/sub/xor chain selected by the byte at bcp+1, pushes the result; an unlisted selector is the identity. 7 selectors."
+ },
+ "114": {
+  "opcode": 114,
+  "length": 1,
+  "states": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "bcp_reads": [
+   [
+    1,
+    1
+   ]
+  ],
+  "operand_bytes": 0,
+  "kind": "nop",
+  "selectors": {},
+  "summary": "no-op of length 1; the template performs only the top-of-stack state transition and advances bcp by 1. Its 0 payload byte(s) are never read."
+ },
+ "120": {
+  "opcode": 120,
+  "length": 2,
+  "states": [
+   4,
+   9
+  ],
+  "bcp_reads": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "operand_bytes": 1,
+  "kind": "int_transform",
+  "selectors": {
+   "0xe9": {
+    "steps": [
+     {
+      "op": "add",
+      "const": "0x00006da8"
+     },
+     {
+      "op": "xor",
+      "const": "0xffffa063"
+     },
+     {
+      "op": "sub",
+      "const": "0xffffb65c"
+     },
+     {
+      "op": "add",
+      "const": "0x00002e9d"
+     },
+     {
+      "op": "add",
+      "const": "0x0000304c"
+     },
+     {
+      "op": "xor",
+      "const": "0xffff908e"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc 28072",
+     "iadd",
+     "ldc -24477",
+     "ixor",
+     "ldc -18852",
+     "isub",
+     "ldc 11933",
+     "iadd",
+     "ldc 12364",
+     "iadd",
+     "ldc -28530",
+     "ixor"
+    ],
+    "inverse": "0x78 0x21"
+   },
+   "0x21": {
+    "steps": [
+     {
+      "op": "xor",
+      "const": "0xffff908e"
+     },
+     {
+      "op": "sub",
+      "const": "0x0000304c"
+     },
+     {
+      "op": "sub",
+      "const": "0x00002e9d"
+     },
+     {
+      "op": "add",
+      "const": "0xffffb65c"
+     },
+     {
+      "op": "xor",
+      "const": "0xffffa063"
+     },
+     {
+      "op": "sub",
+      "const": "0x00006da8"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc -28530",
+     "ixor",
+     "ldc 12364",
+     "isub",
+     "ldc 11933",
+     "isub",
+     "ldc -18852",
+     "iadd",
+     "ldc -24477",
+     "ixor",
+     "ldc 28072",
+     "isub"
+    ],
+    "inverse": "0x78 0xe9"
+   },
+   "0xb9": {
+    "steps": [
+     {
+      "op": "add",
+      "const": "0x00001d14"
+     },
+     {
+      "op": "sub",
+      "const": "0xffffa7a0"
+     },
+     {
+      "op": "sub",
+      "const": "0xffffa478"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc 7444",
+     "iadd",
+     "ldc -22624",
+     "isub",
+     "ldc -23432",
+     "isub"
+    ],
+    "inverse": "0x78 0x49"
+   },
+   "0x49": {
+    "steps": [
+     {
+      "op": "add",
+      "const": "0xffffa478"
+     },
+     {
+      "op": "add",
+      "const": "0xffffa7a0"
+     },
+     {
+      "op": "sub",
+      "const": "0x00001d14"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc -23432",
+     "iadd",
+     "ldc -22624",
+     "iadd",
+     "ldc 7444",
+     "isub"
+    ],
+    "inverse": "0x78 0xb9"
+   }
+  },
+  "summary": "pops one int, applies the add/sub/xor chain selected by the byte at bcp+1, pushes the result; an unlisted selector is the identity. 4 selectors."
+ },
+ "157": {
+  "opcode": 157,
+  "length": 2,
+  "states": [
+   5,
+   9
+  ],
+  "bcp_reads": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "operand_bytes": 1,
+  "kind": "long_transform",
+  "selectors": {
+   "0x29": {
+    "steps": [
+     {
+      "op": "add",
+      "const": "0xa885dabc1cd5b73b"
+     },
+     {
+      "op": "sub",
+      "const": "0xdb6c6738f3d34b04"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc2_w -6303391601962666181",
+     "ladd",
+     "ldc2_w -2635618187612042492",
+     "lsub"
+    ],
+    "inverse": "0x63 0x41"
+   },
+   "0x7c": {
+    "steps": [
+     {
+      "op": "add",
+      "const": "0x6be86861bad34a6d"
+     },
+     {
+      "op": "sub",
+      "const": "0xe481d85a74163cfc"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc2_w 7775579525610687085",
+     "ladd",
+     "ldc2_w -1981064478060036868",
+     "lsub"
+    ],
+    "inverse": "0xbc 0xf4"
+   },
+   "0xbf": {
+    "steps": [
+     {
+      "op": "add",
+      "const": "0x3b5ee49201697575"
+     },
+     {
+      "op": "add",
+      "const": "0xb9453fbd52e04992"
+     },
+     {
+      "op": "add",
+      "const": "0x425d45a07f03b3f0"
+     },
+     {
+      "op": "sub",
+      "const": "0x08dcbb41858ed30b"
+     },
+     {
+      "op": "xor",
+      "const": "0x5b62b753cdb7f328"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc2_w 4278108011788596597",
+     "ladd",
+     "ldc2_w -5096597320928048750",
+     "ladd",
+     "ldc2_w 4782054934965367792",
+     "ladd",
+     "ldc2_w 638591137267766027",
+     "lsub",
+     "ldc2_w 6585027175730639656",
+     "lxor"
+    ],
+    "inverse": "0x63 0x5b"
+   },
+   "0xd8": {
+    "steps": [
+     {
+      "op": "sub",
+      "const": "0xc055ddcd81139287"
+     },
+     {
+      "op": "add",
+      "const": "0x6d13134c56fb205d"
+     },
+     {
+      "op": "sub",
+      "const": "0xbaf02becc43baf4d"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc2_w -4587516770703404409",
+     "lsub",
+     "ldc2_w 7859646993289388125",
+     "ladd",
+     "ldc2_w -4976429292339876019",
+     "lsub"
+    ],
+    "inverse": "0xbc 0x60"
+   },
+   "0x8b": {
+    "steps": [
+     {
+      "op": "xor",
+      "const": "0x78084ea73d22c536"
+     },
+     {
+      "op": "sub",
+      "const": "0x7f6bb1cd883dfe7c"
+     },
+     {
+      "op": "add",
+      "const": "0x496449c3a76c920a"
+     },
+     {
+      "op": "sub",
+      "const": "0x3bd90b1e4fa8be15"
+     },
+     {
+      "op": "sub",
+      "const": "0x168b90e8af3c1a8b"
+     },
+     {
+      "op": "sub",
+      "const": "0x7f3ba4ef0196fc38"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc2_w 8649249564557231414",
+     "lxor",
+     "ldc2_w 9181627761637064316",
+     "lsub",
+     "ldc2_w 5288432967116165642",
+     "ladd",
+     "ldc2_w 4312490342997343765",
+     "lsub",
+     "ldc2_w 1624551419643959947",
+     "lsub",
+     "ldc2_w 9168102812873587768",
+     "lsub"
+    ],
+    "inverse": "0xbc 0xd9"
+   },
+   "0xd3": {
+    "steps": [
+     {
+      "op": "sub",
+      "const": "0xcda9d6a2fa9e000a"
+     },
+     {
+      "op": "add",
+      "const": "0x199243c01adb52b1"
+     },
+     {
+      "op": "sub",
+      "const": "0x1a24bf77fe394d3c"
+     },
+     {
+      "op": "add",
+      "const": "0x8c03dc178f640eb3"
+     },
+     {
+      "op": "sub",
+      "const": "0x2dc5d0a0d98e69cb"
+     },
+     {
+      "op": "add",
+      "const": "0x93dd3b6566a745c9"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc2_w -3627132029392519158",
+     "lsub",
+     "ldc2_w 1842609689911317169",
+     "ladd",
+     "ldc2_w 1883841066234891580",
+     "lsub",
+     "ldc2_w -8357594489721450829",
+     "ladd",
+     "ldc2_w 3298271691382090187",
+     "lsub",
+     "ldc2_w -7792006473581115959",
+     "ladd"
+    ],
+    "inverse": "0x63 0x8a"
+   },
+   "0xb1": {
+    "steps": [
+     {
+      "op": "sub",
+      "const": "0x88b3163db22183ae"
+     },
+     {
+      "op": "sub",
+      "const": "0x577c4c4c7bcf3951"
+     },
+     {
+      "op": "add",
+      "const": "0x8aac86242a931c77"
+     },
+     {
+      "op": "xor",
+      "const": "0xa60e41f79120f89e"
+     },
+     {
+      "op": "xor",
+      "const": "0xfa9f0a5258696bab"
+     },
+     {
+      "op": "add",
+      "const": "0xfc0828378aa63398"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc2_w -8596502809482787922",
+     "lsub",
+     "ldc2_w 6303997469790255441",
+     "lsub",
+     "ldc2_w -8454234910590034825",
+     "ladd",
+     "ldc2_w -6481170282191980386",
+     "lxor",
+     "ldc2_w -387579694143673429",
+     "lxor",
+     "ldc2_w -285934357323566184",
+     "ladd"
+    ],
+    "inverse": "0x63 0xc8"
+   }
+  },
+  "summary": "pops one long, applies the add/sub/xor chain selected by the byte at bcp+1, pushes the result; an unlisted selector is the identity. 7 selectors."
+ },
+ "159": {
+  "opcode": 159,
+  "length": 1,
+  "states": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "bcp_reads": [
+   [
+    1,
+    1
+   ]
+  ],
+  "operand_bytes": 0,
+  "kind": "nop",
+  "selectors": {},
+  "summary": "no-op of length 1; the template performs only the top-of-stack state transition and advances bcp by 1. Its 0 payload byte(s) are never read."
+ },
+ "188": {
+  "opcode": 188,
+  "length": 2,
+  "states": [
+   5,
+   9
+  ],
+  "bcp_reads": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "operand_bytes": 1,
+  "kind": "long_transform",
+  "selectors": {
+   "0xf4": {
+    "steps": [
+     {
+      "op": "add",
+      "const": "0xe481d85a74163cfc"
+     },
+     {
+      "op": "sub",
+      "const": "0x6be86861bad34a6d"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc2_w -1981064478060036868",
+     "ladd",
+     "ldc2_w 7775579525610687085",
+     "lsub"
+    ],
+    "inverse": "0x9d 0x7c"
+   },
+   "0xbf": {
+    "steps": [
+     {
+      "op": "xor",
+      "const": "0x9342f683944fe8b6"
+     },
+     {
+      "op": "sub",
+      "const": "0x875c737d4e26d187"
+     },
+     {
+      "op": "sub",
+      "const": "0xbad6af5684c01d1f"
+     },
+     {
+      "op": "add",
+      "const": "0xb31ff311a6a815fb"
+     },
+     {
+      "op": "xor",
+      "const": "0x44267962071ee6c9"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc2_w -7835429356681828170",
+     "lxor",
+     "ldc2_w -8692946198712626809",
+     "lsub",
+     "ldc2_w -4983603151509644001",
+     "lsub",
+     "ldc2_w -5539441759506393605",
+     "ladd",
+     "ldc2_w 4910745905627326153",
+     "lxor"
+    ],
+    "inverse": "0x63 0xc0"
+   },
+   "0x60": {
+    "steps": [
+     {
+      "op": "add",
+      "const": "0xbaf02becc43baf4d"
+     },
+     {
+      "op": "sub",
+      "const": "0x6d13134c56fb205d"
+     },
+     {
+      "op": "add",
+      "const": "0xc055ddcd81139287"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc2_w -4976429292339876019",
+     "ladd",
+     "ldc2_w 7859646993289388125",
+     "lsub",
+     "ldc2_w -4587516770703404409",
+     "ladd"
+    ],
+    "inverse": "0x9d 0xd8"
+   },
+   "0x54": {
+    "steps": [
+     {
+      "op": "sub",
+      "const": "0x0399149254b9017a"
+     },
+     {
+      "op": "sub",
+      "const": "0xc65e0dace3fbabd9"
+     },
+     {
+      "op": "xor",
+      "const": "0x7a27317b1470d606"
+     },
+     {
+      "op": "add",
+      "const": "0xb03fff4108fde328"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc2_w 259261072269705594",
+     "lsub",
+     "ldc2_w -4152866770178561063",
+     "lsub",
+     "ldc2_w 8802058401412601350",
+     "lxor",
+     "ldc2_w -5746593944712649944",
+     "ladd"
+    ],
+    "inverse": "0x63 0x32"
+   },
+   "0xd6": {
+    "steps": [
+     {
+      "op": "sub",
+      "const": "0x5b78db9f97e10725"
+     },
+     {
+      "op": "add",
+      "const": "0x4c17d392a1923a67"
+     },
+     {
+      "op": "sub",
+      "const": "0xc108c7f69dd246e9"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc2_w 6591259533151110949",
+     "lsub",
+     "ldc2_w 5483083698076269159",
+     "ladd",
+     "ldc2_w -4537156762552088855",
+     "lsub"
+    ],
+    "inverse": "0x63 0x61"
+   },
+   "0xd9": {
+    "steps": [
+     {
+      "op": "add",
+      "const": "0x7f3ba4ef0196fc38"
+     },
+     {
+      "op": "add",
+      "const": "0x168b90e8af3c1a8b"
+     },
+     {
+      "op": "add",
+      "const": "0x3bd90b1e4fa8be15"
+     },
+     {
+      "op": "sub",
+      "const": "0x496449c3a76c920a"
+     },
+     {
+      "op": "add",
+      "const": "0x7f6bb1cd883dfe7c"
+     },
+     {
+      "op": "xor",
+      "const": "0x78084ea73d22c536"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc2_w 9168102812873587768",
+     "ladd",
+     "ldc2_w 1624551419643959947",
+     "ladd",
+     "ldc2_w 4312490342997343765",
+     "ladd",
+     "ldc2_w 5288432967116165642",
+     "lsub",
+     "ldc2_w 9181627761637064316",
+     "ladd",
+     "ldc2_w 8649249564557231414",
+     "lxor"
+    ],
+    "inverse": "0x9d 0x8b"
+   }
+  },
+  "summary": "pops one long, applies the add/sub/xor chain selected by the byte at bcp+1, pushes the result; an unlisted selector is the identity. 6 selectors."
+ },
+ "190": {
+  "opcode": 190,
+  "length": 2,
+  "states": [
+   4,
+   9
+  ],
+  "bcp_reads": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "operand_bytes": 1,
+  "kind": "int_transform",
+  "selectors": {
+   "0xe6": {
+    "steps": [
+     {
+      "op": "add",
+      "const": "0x0000005a"
+     },
+     {
+      "op": "sub",
+      "const": "0xffffff94"
+     },
+     {
+      "op": "sub",
+      "const": "0xffffff92"
+     },
+     {
+      "op": "sub",
+      "const": "0xfffffff5"
+     },
+     {
+      "op": "xor",
+      "const": "0xffffffcd"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc 90",
+     "iadd",
+     "ldc -108",
+     "isub",
+     "ldc -110",
+     "isub",
+     "ldc -11",
+     "isub",
+     "ldc -51",
+     "ixor"
+    ],
+    "inverse": "0xbe 0x8d"
+   },
+   "0x8d": {
+    "steps": [
+     {
+      "op": "xor",
+      "const": "0xffffffcd"
+     },
+     {
+      "op": "add",
+      "const": "0xfffffff5"
+     },
+     {
+      "op": "add",
+      "const": "0xffffff92"
+     },
+     {
+      "op": "add",
+      "const": "0xffffff94"
+     },
+     {
+      "op": "sub",
+      "const": "0x0000005a"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc -51",
+     "ixor",
+     "ldc -11",
+     "iadd",
+     "ldc -110",
+     "iadd",
+     "ldc -108",
+     "iadd",
+     "ldc 90",
+     "isub"
+    ],
+    "inverse": "0xbe 0xe6"
+   },
+   "0xc4": {
+    "steps": [
+     {
+      "op": "xor",
+      "const": "0xfffffffb"
+     },
+     {
+      "op": "sub",
+      "const": "0x0000004a"
+     },
+     {
+      "op": "add",
+      "const": "0x0000007b"
+     },
+     {
+      "op": "xor",
+      "const": "0xffffffd7"
+     },
+     {
+      "op": "sub",
+      "const": "0x00000060"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc -5",
+     "ixor",
+     "ldc 74",
+     "isub",
+     "ldc 123",
+     "iadd",
+     "ldc -41",
+     "ixor",
+     "ldc 96",
+     "isub"
+    ],
+    "inverse": "0xbe 0x4b"
+   },
+   "0x4b": {
+    "steps": [
+     {
+      "op": "add",
+      "const": "0x00000060"
+     },
+     {
+      "op": "xor",
+      "const": "0xffffffd7"
+     },
+     {
+      "op": "sub",
+      "const": "0x0000007b"
+     },
+     {
+      "op": "add",
+      "const": "0x0000004a"
+     },
+     {
+      "op": "xor",
+      "const": "0xfffffffb"
+     }
+    ],
+    "jvm_sequence": [
+     "ldc 96",
+     "iadd",
+     "ldc -41",
+     "ixor",
+     "ldc 123",
+     "isub",
+     "ldc 74",
+     "iadd",
+     "ldc -5",
+     "ixor"
+    ],
+    "inverse": "0xbe 0xc4"
+   }
+  },
+  "summary": "pops one int, applies the add/sub/xor chain selected by the byte at bcp+1, pushes the result; an unlisted selector is the identity. 4 selectors."
+ }
+}

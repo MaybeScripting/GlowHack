@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(class_capture LANGUAGES CXX)
+find_package(JNI REQUIRED)
+add_library(class_capture SHARED class_capture.cpp)
+target_include_directories(class_capture PRIVATE ${JNI_INCLUDE_DIRS})
+target_compile_features(class_capture PRIVATE cxx_std_17)

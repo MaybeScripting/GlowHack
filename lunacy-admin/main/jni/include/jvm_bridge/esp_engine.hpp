@@ -66,6 +66,8 @@ struct Config {
     std::string dec_34327 = JVM_OBF_STR("34327");
     std::string dec_151051 = JVM_OBF_STR("151051");
     std::string entity_class = JVM_OBF_STR("1052492090");
+    std::string pack_class = JVM_OBF_STR("943218197");
+    std::string pack_owner_class = JVM_OBF_STR("1709671348");
     std::string client_class = JVM_OBF_STR("1917770396");
     std::string renderer_class = JVM_OBF_STR("58313065");
     std::string manager_class = JVM_OBF_STR("504013085");
@@ -178,7 +180,7 @@ struct Player {
 };
 
 enum class CameraStatus { LayoutUnavailable, WorldUnavailable, ClientUnavailable, NoMatchingCamera, OriginMismatch,
-                          AmbiguousCamera, InvalidMatrix, ChangedBinding, ReadFailed, Ready };
+                          AmbiguousCamera, InvalidMatrix, ChangedBinding, ReadFailed, ChangedFrame, Ready };
 
 inline std::string camera_status_text(CameraStatus status) {
     switch (status) {
@@ -191,6 +193,7 @@ inline std::string camera_status_text(CameraStatus status) {
     case CameraStatus::InvalidMatrix: return JVM_OBF_STR("Camera VP matrix is invalid");
     case CameraStatus::ChangedBinding: return JVM_OBF_STR("Camera links changed during capture");
     case CameraStatus::ReadFailed: return JVM_OBF_STR("Camera memory read failed");
+    case CameraStatus::ChangedFrame: return JVM_OBF_STR("Camera frame changed during capture");
     case CameraStatus::Ready: return JVM_OBF_STR("Camera ready");
     }
     return {};
@@ -236,6 +239,8 @@ struct Roster {
     CameraData camera{};
     std::vector<Player> players;
     std::vector<std::pair<Address, std::size_t>> storage_path;
+    // Separate from players: these objects must never enter player targeting.
+    std::vector<Player> packs;
 };
 
 inline unsigned roster_quality(const Roster& roster) {
@@ -426,7 +431,7 @@ public:
                                  cfg_.attr_registry, cfg_.attr_key, cfg_.attr_storage,
                                  cfg_.attr_map, cfg_.attr_instance,
                                  cfg_.dec_137601, cfg_.dec_275990, cfg_.dec_34327, cfg_.dec_151051,
-                                 cfg_.entity_class, cfg_.client_class, cfg_.renderer_class, cfg_.manager_class,
+                                 cfg_.entity_class, cfg_.pack_class, cfg_.client_class, cfg_.renderer_class, cfg_.manager_class,
                                  cfg_.camera_class, cfg_.main_camera_class, cfg_.matrix_class, cfg_.origin_class,
                                  cfg_.java_float, cfg_.java_string}) {
             try {
@@ -491,21 +496,20 @@ public:
         }
         if (const auto player = resolved_.at(cfg_.player_class)) {
             nickname_offset_ = bridge_.resolve_field_offset(player, JVM_OBF_STR("enum"), JVM_OBF_STR("Ljava/lang/String;"));
-            std::set<std::size_t> profile_offsets;
             const auto hierarchy = bridge_.hierarchy(player);
-            std::unordered_set<Address> owners;
-            for (const auto& type : hierarchy) owners.insert(type.address);
             for (const auto& type : hierarchy) {
+                std::vector<ResolvedField> fields;
+                try { fields = bridge_.resolved_fields(type.address); } catch (const Error&) {}
                 try {
-                    for (const auto& field : bridge_.resolved_fields(type.address)) {
-                        if (owners.contains(field.owner) && !field.is_static &&
-                            field.name == JVM_OBF_STR("static") && field.descriptor.starts_with('L'))
-                            profile_offsets.insert(field.offset);
-                    }
-                } catch (const Error&) {
-                }
+                    const auto declared = bridge_.declared_fields(type.address, JVM_OBF_STR("static"));
+                    fields.insert(fields.end(), declared.begin(), declared.end());
+                } catch (const Error&) {}
+                if (std::none_of(fields.begin(), fields.end(), [&](const auto& field) {
+                    return is_profile_field(type.address, field);
+                })) continue;
+                profile_offset_ = profile_field(type.address, fields);
+                break;
             }
-            if (profile_offsets.size() == 1) profile_offset_ = *profile_offsets.begin();
         }
         if (const auto name_type = resolved_.at(cfg_.profile_name_class))
             profile_name_offset_ = bridge_.resolve_field_offset(name_type, cfg_.profile_name_field, JVM_OBF_STR("Ljava/lang/String;"));
@@ -514,11 +518,11 @@ public:
         resolve_coord_layout();
     }
 
-    Roster capture(bool allow_full_heap_scan = true) const {
+    Roster capture(bool allow_full_heap_scan = true, bool include_packs = false) const {
         for (unsigned attempt = 0; attempt < cfg_.attempts; ++attempt) {
-            try { return once(allow_full_heap_scan); }
-            catch (const ReadFailure&) { reset_world_state(); if (attempt + 1 == cfg_.attempts) throw; }
-            catch (const ChangedData&) { reset_world_state(); if (attempt + 1 == cfg_.attempts) throw; }
+            try { return once(allow_full_heap_scan, include_packs); }
+            catch (const ReadFailure&) { if (attempt + 1 == cfg_.attempts) throw; }
+            catch (const ChangedData&) { if (attempt + 1 == cfg_.attempts) throw; }
         }
         throw Error(JVM_OBF_STR("Roster retry limit exhausted"));
     }
@@ -529,6 +533,29 @@ public:
     }
 
     CoordLayout coordinate_layout() const noexcept { return coord_layout_; }
+
+    void merge_name_layout(const Probe& source) {
+        const auto& current_id = memory_->identity();
+        const auto& source_id = source.memory_->identity();
+        if (current_id.pid != source_id.pid || current_id.creation_time != source_id.creation_time ||
+            current_id.module_base != source_id.module_base || current_id.sha256 != source_id.sha256) return;
+        const auto same_type = [&](const std::string& name) {
+            const auto current = resolved_.find(name);
+            const auto previous = source.resolved_.find(name);
+            return current != resolved_.end() && previous != source.resolved_.end() &&
+                current->second && current->second == previous->second;
+        };
+        if (!same_type(cfg_.player_class) || !same_type(cfg_.java_string)) return;
+        bool changed = false;
+        const auto fill = [&](auto& target, const auto& candidate) {
+            if (!target && candidate) { target = candidate; changed = true; }
+        };
+        fill(nickname_offset_, source.nickname_offset_);
+        fill(profile_offset_, source.profile_offset_);
+        if (same_type(cfg_.profile_name_class)) fill(profile_name_offset_, source.profile_name_offset_);
+        // Re-read live strings after merging metadata; never transfer player values or object pointers.
+        if (changed) for (auto& [object, entry] : entity_cache_) entry.klass_addr = 0;
+    }
 
     bool ready() const noexcept {
         const auto has = [&](const std::string& key) noexcept {
@@ -543,7 +570,7 @@ public:
 private:
     friend struct ProbeTestAccess;
 
-    void reset_world_state() const noexcept {
+    void reset_world_state(bool preserve_camera = false) const noexcept {
         cached_world_ = 0;
         cached_storage_ = 0;
         cached_storage_type_ = 0;
@@ -551,9 +578,11 @@ private:
         cached_table_offset_ = 0;
         cached_path_.clear();
         cached_world_path_.clear();
-        cached_renderer_path_.clear();
-        cached_manager_off_ = 0;
-        cached_cam_off_ = 0;
+        if (!preserve_camera) {
+            cached_renderer_path_.clear();
+            cached_manager_off_ = 0;
+            cached_cam_off_ = 0;
+        }
         slot_klass_cache_.clear();
         entity_cache_.clear();
         decoder_klass_cache_.clear();
@@ -910,8 +939,30 @@ private:
             }
         };
         append(resolved);
-        append(declared);
+        const bool consistent = std::none_of(declared.begin(), declared.end(), [&](const auto& candidate) {
+            if (candidate.owner != owner || candidate.is_static || candidate.descriptor.empty()) return false;
+            return std::any_of(fields.begin(), fields.end(), [&](const auto& known) {
+                const bool same_field = known.name == candidate.name && known.descriptor == candidate.descriptor;
+                return (same_field && known.offset != candidate.offset) || (!same_field && known.offset == candidate.offset);
+            });
+        });
+        if (consistent) append(declared);
         return fields;
+    }
+
+    static bool is_profile_field(Address owner, const ResolvedField& field) {
+        return field.owner == owner && !field.is_static && field.name == JVM_OBF_STR("static") &&
+            field.descriptor.starts_with('L');
+    }
+
+    static std::optional<std::size_t> profile_field(Address owner, const std::vector<ResolvedField>& fields) {
+        std::optional<std::size_t> offset;
+        for (const auto& field : fields) {
+            if (!is_profile_field(owner, field)) continue;
+            if (offset && *offset != field.offset) return {};
+            offset = field.offset;
+        }
+        return offset;
     }
 
     std::vector<ResolvedField> owned_fields(Address owner) const {
@@ -923,7 +974,12 @@ private:
 
     std::optional<std::size_t> unique_instance_field(Address owner, std::string_view descriptor) const {
         std::optional<std::size_t> offset;
-        for (const auto& field : owned_fields(owner)) {
+        auto fields = owned_fields(owner);
+        if (std::none_of(fields.begin(), fields.end(), [&](const auto& field) { return field.descriptor == descriptor; })) {
+            try { fields = merge_owned_fields(owner, fields, bridge_.declared_fields(owner, {}, descriptor)); }
+            catch (const Error&) {}
+        }
+        for (const auto& field : fields) {
             if (field.is_static || field.descriptor != descriptor) continue;
             if (offset && *offset != field.offset) return {};
             offset = field.offset;
@@ -1106,6 +1162,13 @@ private:
             out.origin_z = load_value<double>(origin, cam_layout_.origin_fields[2]);
             if (!valid_view_projection(out.view_projection) ||
                 !std::isfinite(out.origin_x) || !std::isfinite(out.origin_y) || !std::isfinite(out.origin_z)) return out;
+            out.status = CameraStatus::ChangedFrame;
+            const auto checked_matrix = read(out.matrix_object, matrix_size);
+            const auto checked_origin = read(out.origin_object, origin_size);
+            for (const auto offset : cam_layout_.matrix_fields)
+                if (load_value<std::uint32_t>(matrix, offset) != load_value<std::uint32_t>(checked_matrix, offset)) return out;
+            for (const auto offset : cam_layout_.origin_fields)
+                if (load_value<std::uint64_t>(origin, offset) != load_value<std::uint64_t>(checked_origin, offset)) return out;
             out.valid = true;
             Player subject{}; subject.object = local_player; subject.local = true;
             populate_coordinates(subject, &out);
@@ -1147,7 +1210,7 @@ private:
                     object = object ? decode(scalar<std::uint32_t>(object + offset)) : 0;
                 return object && klass(object) == renderer_k ? object : Address{0};
             };
-            auto sample = [&](const std::vector<std::size_t>& path, std::size_t manager_off, std::size_t camera_off) {
+            auto sample_once = [&](const std::vector<std::size_t>& path, std::size_t manager_off, std::size_t camera_off) {
                 CameraData data;
                 data.status = CameraStatus::NoMatchingCamera;
                 try {
@@ -1167,14 +1230,27 @@ private:
                 } catch (const Error&) { data.valid = false; data.status = CameraStatus::ReadFailed; }
                 return data;
             };
+            auto sample = [&](const std::vector<std::size_t>& path, std::size_t manager_off, std::size_t camera_off) {
+                CameraData data;
+                for (unsigned attempt = 0; attempt < 3; ++attempt) {
+                    if (attempt) ++camera_retries_;
+                    data = sample_once(path, manager_off, camera_off);
+                    if (data.valid) break;
+                }
+                return data;
+            };
             if (!cached_renderer_path_.empty() && cached_manager_off_ && cached_cam_off_) {
                 auto current = sample(cached_renderer_path_, cached_manager_off_, cached_cam_off_);
                 if (current.valid) return current;
+                // Unreadable or changing frame data does not invalidate the typed camera route.
+                if (current.status != CameraStatus::NoMatchingCamera && current.status != CameraStatus::ChangedBinding)
+                    return current;
                 out = current;
             }
             cached_renderer_path_.clear();
             cached_manager_off_ = cached_cam_off_ = 0;
             if (out.status == CameraStatus::ClientUnavailable) out.status = CameraStatus::NoMatchingCamera;
+            ++camera_searches_;
             struct Node { Address object; std::vector<std::size_t> path; };
             std::vector<Node> frontier{{root, {}}};
             std::unordered_set<Address> visited{root};
@@ -1734,7 +1810,51 @@ private:
         }
     }
 
-    Roster from_world(Address world) const {
+    struct PackOwnerLayout {
+        std::optional<std::size_t> owner_offset, name_offset;
+        Address owner_type{};
+        std::optional<std::uint64_t> last_attempt;
+        bool ready() const { return owner_offset && name_offset && owner_type; }
+    };
+
+    void resolve_pack_owner_layout() const {
+        if (pack_owner_layout_.ready()) return;
+        if (pack_owner_layout_.last_attempt && capture_tick_ - *pack_owner_layout_.last_attempt < 256) return;
+        pack_owner_layout_.last_attempt = capture_tick_;
+        try {
+            const auto pack_type = resolved_.at(cfg_.pack_class);
+            if (!pack_type) return;
+            const auto owner_type = bridge_.find_class(cfg_.pack_owner_class, {}, NamePolicy::AllowPoolCandidates).address;
+            const auto owner = bridge_.resolve_field_offset(pack_type, JVM_OBF_STR("continue"), JVM_OBF_STR("L593375640;"));
+            const auto name = bridge_.resolve_field_offset(owner_type, JVM_OBF_STR("const"), JVM_OBF_STR("Ljava/lang/String;"));
+            if (owner && name) {
+                pack_owner_layout_.owner_offset = owner;
+                pack_owner_layout_.name_offset = name;
+                pack_owner_layout_.owner_type = owner_type;
+            }
+        } catch (const Error&) {}
+    }
+
+    std::string pack_label(Address entity) const {
+        // Classification comes from the live entity class. A lazy render label or
+        // temporarily missing owner must not remove the object from the roster.
+        const auto fallback = JVM_OBF_STR("Remains");
+        resolve_pack_owner_layout();
+        if (!pack_owner_layout_.ready()) return fallback;
+        try {
+            const auto owner_ref = scalar<std::uint32_t>(entity + *pack_owner_layout_.owner_offset);
+            const auto owner = decode(owner_ref);
+            if (!owner || !instance_of(klass(owner), pack_owner_layout_.owner_type)) return fallback;
+            const auto name_ref = scalar<std::uint32_t>(owner + *pack_owner_layout_.name_offset);
+            const auto name = decode_java_string(decode(name_ref));
+            if (name.empty() || scalar<std::uint32_t>(owner + *pack_owner_layout_.name_offset) != name_ref ||
+                scalar<std::uint32_t>(entity + *pack_owner_layout_.owner_offset) != owner_ref ||
+                !instance_of(klass(owner), pack_owner_layout_.owner_type)) return fallback;
+            return JVM_OBF_STR("Remains ") + name;
+        } catch (const Error&) { return fallback; }
+    }
+
+    Roster from_world(Address world, bool include_packs = false) const {
         Roster output{world, 0, 0, 0, 0, 0, 0, {}, {}, {}};
 
         if (cached_world_ != 0 && cached_world_ != world) {
@@ -1775,8 +1895,9 @@ private:
                         }
                     }
                 }
-            } catch (const Error&) {
-            }
+            } catch (const ReadFailure&) { throw; }
+              catch (const ChangedData&) { throw; }
+              catch (const Error&) {}
             if (candidates.empty()) {
                 reset_world_state();
             }
@@ -1847,7 +1968,7 @@ private:
         if (candidates.size() != 1) throw Error(JVM_OBF_STR("Active entity table is missing or ambiguous"));
         if (cached_world_ && (cached_storage_ != candidates.front().storage ||
                               cached_table_ != candidates.front().table)) {
-            reset_world_state();
+            reset_world_state(true);
         }
         cached_world_ = world;
         cached_storage_ = candidates.front().storage;
@@ -1953,7 +2074,19 @@ private:
                 }
                 slot_klass_cache_[index] = {entity, k};
             }
-            if (k != remote_k && k != local_k && (!player_k || k != player_k)) continue;
+            if (k != remote_k && k != local_k && (!player_k || k != player_k)) {
+                const auto pack_k = resolved_.at(cfg_.pack_class);
+                if (include_packs && pack_k) {
+                    try {
+                        if (!instance_of(k, pack_k)) continue;
+                        Player pack{index, entity, false, pack_label(entity)};
+                        populate_coordinates(pack, &output.camera);
+                        if (pack.x && pack.y && pack.z && klass(entity) == k)
+                            output.packs.push_back(std::move(pack));
+                    } catch (const Error&) {}
+                }
+                continue;
+            }
             if (k == local_k) ++local_found;
 
             try {
@@ -2025,6 +2158,12 @@ private:
             slot_klass_cache_[player.slot] = {0, 0};
             return true;
         });
+        std::erase_if(output.packs, [&](const Player& pack) {
+            try {
+                return decode(load_value<std::uint32_t>(current_data, pack.slot * 4)) != pack.object ||
+                    !instance_of(klass(pack.object), resolved_.at(cfg_.pack_class));
+            } catch (const Error&) { return true; }
+        });
         const auto active_worlds = worlds(false);
         if (active_worlds.size() != 1 || active_worlds.front() != world) {
             throw ChangedData(JVM_OBF_STR("World changed during roster capture"));
@@ -2035,12 +2174,14 @@ private:
         return output;
     }
 
-    Roster once(bool allow_full_heap_scan) const {
+    Roster once(bool allow_full_heap_scan, bool include_packs) const {
         const auto roots = worlds(allow_full_heap_scan);
         std::vector<Roster> matches;
         std::string rejected;
         for (const auto world : roots) {
-            try { matches.push_back(from_world(world)); }
+            try { matches.push_back(from_world(world, include_packs)); }
+            catch (const ReadFailure&) { if (roots.size() == 1) throw; }
+            catch (const ChangedData&) { if (roots.size() == 1) throw; }
             catch (const Error& error) { rejected = error.what(); }
         }
         if (matches.size() != 1) {
@@ -2081,6 +2222,9 @@ private:
     mutable std::vector<std::size_t> cached_renderer_path_;
     mutable std::size_t cached_manager_off_{};
     mutable std::size_t cached_cam_off_{};
+    mutable std::uint64_t camera_searches_{};
+    mutable std::uint64_t camera_retries_{};
+    mutable PackOwnerLayout pack_owner_layout_;
     mutable CoordLayout coord_layout_{};
     mutable NumericCodeReader::CodeCache leaf_code_cache_;
     mutable std::map<std::tuple<Address, unsigned, Address>, std::pair<Address, Address>> leaf_code_guards_;

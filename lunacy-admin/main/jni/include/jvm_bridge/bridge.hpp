@@ -202,7 +202,8 @@ public:
     ConstantPool constant_pool(Address klass) const;
     std::vector<ResolvedField> resolved_fields(Address klass) const;
     // Cold Symbol pages can leave a descriptor empty; validate reference types at use sites.
-    std::vector<ResolvedField> declared_fields(Address klass) const;
+    std::vector<ResolvedField> declared_fields(Address klass, std::string_view required_name = {},
+                                             std::string_view required_descriptor = {}) const;
     std::vector<ResolvedField> resolved_field_catalog() const;
     std::optional<std::size_t> resolve_field_offset(Address owner_klass,
                                                     std::string_view name,
@@ -214,7 +215,8 @@ public:
     bool is_assignable_to(Address klass, Address parent) const;
 
 private:
-    std::vector<ResolvedField> declared_fields_locked(Address klass, bool calibrate) const;
+    std::vector<ResolvedField> declared_fields_locked(Address klass, bool calibrate,
+        std::string_view required_name = {}, std::string_view required_descriptor = {}) const;
     mutable bool field_layout_calibrated_{};
     mutable std::vector<std::array<std::size_t, 6>> field_layouts_{{13, 4, 3, 5, 2, 0}};
     void index_fields_locked() const;

@@ -1,13 +1,16 @@
 """Check selected application, ImGui and STL literals in a release artifact."""
 import argparse
+import ast
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from prepare_stl_strings import MESSAGES
 
 
 APPLICATION = [
+    "Misc",
     "stalzone.exe", "jvm.dll", "hyper-rev", "EntityLivingBase_Health",
     "EntityLivingBase_MaxHealth", "alliance_id", "ReadProcessMemory",
     "WriteProcessMemory", "OpenProcess", "VirtualQueryEx", "ctx", "taskQueue",
@@ -32,8 +35,17 @@ def literal_offsets(data: bytes, text: str, encoding: str) -> list[int]:
 
 def audit(artifact: Path) -> dict:
     data = artifact.read_bytes()
+    source_root = Path(__file__).resolve().parent.parent
+    discovery_literals = set()
+    for relative in ("include/jvm_bridge/esp_engine.hpp", "include/jvm_bridge/numeric_code.hpp", "src/bridge.cpp", "src/overlay.cpp"):
+        source = (source_root / relative).read_text(encoding="utf-8")
+        for literal in re.findall(r'JVM_OBF_STR\(("(?:\\.|[^"\\])*")\)', source):
+            value = ast.literal_eval(literal)
+            if len(value) >= 5:
+                discovery_literals.add(value)
     groups = {
         "application": APPLICATION,
+        "discovery_sources": sorted(discovery_literals),
         "imgui": json.loads(Path(__file__).with_name("imgui_string_markers.json").read_text(encoding="utf-8")),
         "stl": sorted({text for messages in MESSAGES.values() for text in messages}),
     }

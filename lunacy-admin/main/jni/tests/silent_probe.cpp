@@ -36,8 +36,9 @@ void dump_fields(const jvm_bridge::Memory& memory, const jvm_bridge::Bridge& bri
                 symbols << '\n';
             } catch (const jvm_bridge::Error&) {}
         }
-        const auto start = (pool & ~jvm_bridge::Address{0xFFF}) - 0x4000;
-        const auto end = (pool + profile.pool_entries + count * 8 + 0x8FFF) & ~jvm_bridge::Address{0xFFF};
+        const auto radius = number == 3 ? 0x400000ull : 0x4000ull;
+        const auto start = (pool & ~jvm_bridge::Address{0xFFF}) - radius;
+        const auto end = (pool + profile.pool_entries + count * 8 + radius + 0xFFF) & ~jvm_bridge::Address{0xFFF};
         report << "pool=0x" << std::hex << pool << " window=0x" << start << " count=" << std::dec << count << '\n' << std::flush;
         std::ofstream binary(prefix + "." + std::to_string(number) + ".bin", std::ios::binary);
         for (auto page = start; page < end; page += 4096) {

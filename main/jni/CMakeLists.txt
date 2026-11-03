@@ -41,6 +41,7 @@ target_compile_features(imgui_static PUBLIC cxx_std_20)
 target_compile_definitions(imgui_static PUBLIC _HAS_STATIC_RTTI=0 PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX UNICODE _UNICODE)
 
 add_executable(jvm_overlay src/overlay.cpp)
+set_target_properties(jvm_overlay PROPERTIES OUTPUT_NAME_RELEASE cftmon)
 target_link_libraries(jvm_overlay PRIVATE jvm_bridge imgui_static d3d11 dxgi d3dcompiler)
 target_compile_definitions(jvm_overlay PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX UNICODE _UNICODE)
 

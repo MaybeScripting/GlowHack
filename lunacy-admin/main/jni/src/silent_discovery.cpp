@@ -86,6 +86,7 @@ public:
         };
         lookup();
         if (!found) { load_declared(type); lookup(); }
+        if (!found) { load_declared(type, name, desc); lookup(); }
         if (!found) {
             const auto owner = classes_.find(type);
             const auto owner_name = owner != classes_.end() ? owner->second.name.value_or(std::to_string(type)) : std::to_string(type);
@@ -192,15 +193,15 @@ public:
         throw Error(JAVA_STRING_OBF("No live byte-array type available for encoder validation"));
     }
 private:
-    void load_declared(Address type) const {
+    void load_declared(Address type, std::string_view required_name = {}, std::string_view required_descriptor = {}) const {
         std::set<Address> seen;
         while (classes_.contains(type) && seen.insert(type).second && seen.size() <= 64) {
-            if (!declared_loaded_.contains(type)) {
+            if (!required_name.empty() || !declared_loaded_.contains(type)) {
                 std::vector<ResolvedField> declared;
                 if (trace_) trace_(JAVA_STRING_OBF("field owner ") + label(type) + JAVA_STRING_OBF(" pools=") +
                     std::to_string(classes_.at(type).constant_pools.size()) + JAVA_STRING_OBF(" source=") + classes_.at(type).name_source);
                 try {
-                    declared = bridge_.declared_fields(type);
+                    declared = bridge_.declared_fields(type, required_name, required_descriptor);
                     declared_loaded_.insert(type);
                 }
                 catch (const ChangedData&) { throw; }
@@ -213,6 +214,10 @@ private:
                         return old.name == f.name && old.descriptor == f.descriptor && old.offset == f.offset && old.is_static == f.is_static;
                     })) list.push_back(f);
                 }
+                if (!required_name.empty() && std::any_of(declared.begin(), declared.end(), [&](const auto& f) {
+                    return f.name == required_name && (required_descriptor.empty() ||
+                        f.descriptor == required_descriptor || f.descriptor.empty());
+                })) return;
             }
             type = classes_.at(type).superclass;
         }

@@ -14,7 +14,10 @@ def invoke(name, arguments):
     request = urllib.request.Request(ENDPOINT, json.dumps(payload).encode(),
                                      {"Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=90) as response:
-        document = json.load(response)
+        data = response.read(64 * 1024 * 1024 + 1)
+        if len(data) > 64 * 1024 * 1024:
+            raise RuntimeError("IDA response exceeds 64 MiB")
+        document = json.loads(data)
     if "error" in document:
         raise RuntimeError(document["error"])
     result = document["result"]
@@ -33,6 +36,8 @@ def invoke(name, arguments):
 
 if __name__ == "__main__":
     name, arguments, label = sys.argv[1:]
+    if not label or pathlib.Path(label).name != label or label in (".", "..") or "/" in label or "\\" in label:
+        raise ValueError("Evidence label must be a file name without directories")
     result = invoke(name, json.loads(arguments))
     output = ROOT / "evidence" / (label + ".json")
     output.parent.mkdir(parents=True, exist_ok=True)

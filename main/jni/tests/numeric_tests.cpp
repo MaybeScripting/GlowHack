@@ -1,5 +1,6 @@
 #include "jvm_bridge/numeric_code.hpp"
 #include "numeric_fixtures.hpp"
+#include "numeric_restart_fixtures.hpp"
 #include <iostream>
 
 using namespace jvm_bridge;
@@ -62,6 +63,71 @@ void relocated_getters(Address base) {
     NumericCodeReader::CodeCache cache;
     NumericCodeReader reader(memory, 3, cache);
     NumericSourceSpec source{}, key{};
+    for (const bool inline_position : {false, true}) {
+        auto bytes = hex(inline_position ? numeric_fixtures::inline_position_and_key_two_classes : numeric_fixtures::inline_key_two_classes);
+        if (!inline_position) {
+            patch(bytes, 0x4c, static_cast<std::int32_t>((base + 0x3000) - (base + 0x50)));
+            memory.put(base + 0x3000, hex("4d 8d 52 50 c3"));
+        }
+        memory.put(base, bytes);
+        NumericCodeReader::CodeCache programs;
+        NumericCodeReader r(memory, 3, programs);
+        NumericSourceSpec position{}, key_spec{};
+        expect(r.parse_getter_method(base, position, key_spec), "Two-class inline key getter was rejected");
+        expect(key_spec.helper_off == 60 && key_spec.val_off == 16 && key_spec.dec_off == 48 &&
+               key_spec.itable_slot == inline_position_slot && key_spec.program_id == base,
+               "Two-class inline key source was incorrect");
+        for (std::uint64_t raw : {0ull, 0x123456789ABCDEF0ull, 0xFFFFFFFFFFFFFFFFull}) {
+            auto first = raw ^ 0x3EDE9BDCULL;
+            first = std::rotl(((first + 0xB4F9EF74ED5FE654ull) >> 45) |
+                ((first << 19) + 0x7BA76AFF32A00000ull), 1);
+            auto second = raw ^ 0x4BF7957CULL;
+            second = (((second + 0x9F29304519F0F24Aull) >> 32) |
+                ((second << 32) + 0x19F0F24A00000000ull)) ^ 0xE9D8F1B90FC3ADDAull;
+            expect(NumericCodeReader::eval_leaf_bytes(programs.at({Address{0xF819403E} << 3, inline_key_cache_slot, base}), false, raw, 0) == first,
+                   "First inline key branch produced an incorrect value");
+            expect(NumericCodeReader::eval_leaf_bytes(programs.at({Address{0xF821C8B6} << 3, inline_key_cache_slot, base}), false, raw, 0) == second,
+                   "Second inline key branch produced an incorrect value");
+            if (inline_position) {
+                auto v = ((raw ^ 0xFFFFFFFFD85B00BEull) + 0x8A38316720F21F44ull) ^ 0x64B4A7DB85EC11CCull;
+                v = std::rotl((v + 0x95EED949468F1BC5ull) ^ 0xE8CF21D2D08643DFull, 40) ^ 0xFFDD89DD050357AFull;
+                expect(NumericCodeReader::eval_leaf_bytes(programs.at({Address{0xF819403E} << 3, inline_position_slot, base}), true, raw, 0) == v,
+                       "Position and key decoders collided in the cache");
+            }
+        }
+    }
+    for (const bool both : {false, true}) {
+        auto inlined = hex(both ? numeric_fixtures::inline_both_getter : numeric_fixtures::inline_key_getter);
+        const auto call = both ? std::size_t{0x1B3} : std::size_t{0xAF};
+        patch(inlined, call + 1, static_cast<std::int32_t>((base + 0x3000) - (base + call + 5)));
+        memory.put(base, inlined);
+        memory.put(base + 0x3000, hex("4d 8d 52 20 c3"));
+        NumericCodeReader::CodeCache programs;
+        NumericCodeReader inlined_reader(memory, 3, programs);
+        NumericSourceSpec value{}, decoded_key{};
+        expect(inlined_reader.parse_getter_method(base, value, decoded_key), "Inline key getter was rejected");
+        expect(decoded_key.helper_off == 92 && decoded_key.val_off == 24 && decoded_key.dec_off == 68 &&
+            decoded_key.selector == 0x29354312 && decoded_key.itable_slot == 4 && decoded_key.program_id == base,
+            "Inline key metadata was not recovered");
+        constexpr std::uint64_t raw = 0x123456789ABCDEF0ull;
+        const auto key_code = programs.find({Address{0xF80A3EA7} << 3, inline_key_cache_slot, base});
+        expect(key_code != programs.end(), "Inline key decoder class was not retained");
+        const auto initial = raw ^ 0x278A2A70ull;
+        const auto expected = (((initial + 0x9F29304519F0F24Aull) >> 30) |
+            ((initial << 34) + 0x67C3C92800000000ull)) + 0x1A8736CC3340B702ull;
+        expect(NumericCodeReader::eval_leaf_bytes(key_code->second, false, raw, 0x29354312) == expected,
+            "Inline key decoder arithmetic is incorrect");
+        if (both) {
+            expect(value.helper_off == 80 && value.val_off == 40 && value.dec_off == 56 && value.itable_slot == 0xFFFFu,
+                "Inline position layout was not recovered");
+            const auto position = programs.find({Address{0xF8270EAA} << 3, 0xFFFFu, base});
+            expect(position != programs.end(), "Alternate inline position decoder was not retained");
+            const auto expected_position = (((raw ^ 0xFFFFFFFFABCC1455ull) + 0x8A38316720F21F44ull) ^
+                0x64B4A7DB85EC11CCull) + 0x0C1A6C1A8BA8EAE7ull;
+            expect(NumericCodeReader::eval_leaf_bytes(position->second, true, raw, 0) == expected_position,
+                "Inline position decoder arithmetic is incorrect");
+        }
+    }
     for (const auto fixture : {numeric_fixtures::direct_getter, numeric_fixtures::sse_getter}) {
         memory.put(base, hex(fixture));
         expect(reader.parse_getter_method(base, source, key), "Leaf getter without stack bang was rejected");
@@ -88,6 +154,26 @@ void relocated_getters(Address base) {
                    source.selector == 0x060BFBA5 && source.iface == iface && source.itable_slot == 3 &&
                    key.helper_off == 0 && key.val_off == 40, "Helper layout was not recovered");
         }
+    }
+
+    {
+        auto wide = hex(numeric_fixtures::helper_getter);
+        const auto decoder_load = pattern(wide, "45 8b 42 4c");
+        wide.erase(wide.begin() + decoder_load, wide.begin() + decoder_load + 4);
+        const auto wide_decoder = hex("45 8b 82 30 01 00 00");
+        wide.insert(wide.begin() + decoder_load, wide_decoder.begin(), wide_decoder.end());
+        const auto value_load = pattern(wide, "c4 c1 7b 10 42 20");
+        wide.erase(wide.begin() + value_load, wide.begin() + value_load + 6);
+        const auto wide_value = hex("c4 c1 7b 10 82 40 01 00 00");
+        wide.insert(wide.begin() + value_load, wide_value.begin(), wide_value.end());
+        const auto call = pattern(wide, "e8 74 d1 86 f7");
+        patch(wide, call + 1, static_cast<std::int32_t>((base + 0x3000) - (base + call + 5)));
+        memory.put(base + 0x3000, hex("4d 8d 52 18 c3"));
+        memory.put(base, wide);
+        NumericSourceSpec position{}, key_spec{};
+        expect(reader.parse_getter_method(base, position, key_spec), "Wide helper offsets were rejected");
+        expect(position.helper_off == 76 && position.dec_off == 0x130 && position.val_off == 0x140,
+               "Wide helper offsets were decoded incorrectly");
     }
 
     auto alias_bytes = hex(numeric_fixtures::receiver_alias_getter);

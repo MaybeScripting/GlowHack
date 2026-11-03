@@ -160,6 +160,46 @@ void races() {
     };
     engine.tick(f.input, Clock::now());
     expect(f.calls == 0 && engine.stats().missed == 1, "Dequeued task was modified");
+    Fixture cancelled;
+    bool allow_write = false;
+    unsigned callbacks{};
+    const auto guarded_writer = cancelled.writer();
+    Engine cancelled_engine(cancelled.memory, cancelled.binding,
+        [&](Address address, std::span<const std::byte> bytes) -> WriteResult {
+            ++callbacks;
+            if (!allow_write) return std::nullopt;
+            return guarded_writer(address, bytes);
+        });
+    const auto initial_bytes = cancelled.memory->bytes;
+    for (std::uint64_t entry = 0; entry < 80; ++entry) {
+        cancelled.memory->scalar<std::uint64_t>(0x1010, entry * 2 + 2);
+        cancelled.memory->scalar<std::uint64_t>(0x1020, entry * 2);
+        cancelled.memory->reference(0x2010 + (entry % 4) * 4, 0x3000);
+        cancelled.input.sampled = Clock::now();
+        cancelled_engine.tick(cancelled.input, Clock::now());
+        cancelled_engine.tick(cancelled.input, Clock::now());
+    }
+    expect(callbacks == 80 && cancelled.calls == 0 && !cancelled_engine.stats().fault &&
+           cancelled_engine.stats().attempted == 0 && cancelled_engine.stats().missed == 80,
+           "Pre-write cancellations latched a fault or filled the pending-write queue");
+    for (Address address = 0x3400; address < 0x3428; ++address)
+        expect(cancelled.memory->bytes.at(address) == initial_bytes.at(address), "Cancelled write changed vector bytes");
+    cancelled_engine.tick({}, Clock::now() + std::chrono::seconds(1));
+    expect(cancelled_engine.stats().unobserved == 0, "Cancelled write was registered for serialization auditing");
+    allow_write = true;
+    cancelled.memory->scalar<std::uint64_t>(0x1010, 162);
+    cancelled.memory->scalar<std::uint64_t>(0x1020, 160);
+    cancelled.memory->reference(0x2010, 0x3000);
+    cancelled.input.sampled = Clock::now();
+    cancelled_engine.tick(cancelled.input, Clock::now());
+    expect(cancelled.calls == 1 && cancelled_engine.stats().attempted == 1 &&
+           cancelled_engine.stats().readback == 1 && !cancelled_engine.stats().fault,
+           "Fresh input after cancellations required a manual reset");
+    Fixture zero_write;
+    Engine zero_engine(zero_write.memory, zero_write.binding, zero_write.writer(0, 0));
+    zero_engine.tick(zero_write.input, Clock::now()); zero_engine.tick(zero_write.input, Clock::now());
+    expect(zero_write.calls == 1 && zero_engine.stats().fault,
+           "A transport returning zero was mistaken for a pre-write cancellation");
     Fixture partial;
     Engine partial_engine(partial.memory, partial.binding, partial.writer(8, 8));
     partial_engine.tick(partial.input, Clock::now()); partial_engine.tick(partial.input, Clock::now());

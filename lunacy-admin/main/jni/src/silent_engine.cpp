@@ -178,7 +178,6 @@ void Engine::process(const Queue& q, const Shot& shot, const Input& input, Clock
             baseline_clean = !contains_match(*plan, baseline_[i]->data);
     if (signature(shot) != original || !links(shot) || !roots() || !pending(q, shot) ||
         Clock::now() - input.sampled > std::chrono::milliseconds(150)) { ++stats_.missed; return; }
-    ++stats_.attempted;
     // One contiguous write reduces the race, but does not make three doubles atomic.
     const auto& axes = binding_.layout.vector_axes;
     const auto start = *std::min_element(axes.begin(), axes.end());
@@ -189,9 +188,18 @@ void Engine::process(const Queue& q, const Shot& shot, const Input& input, Clock
         std::memcpy(coordinates.data() + axes[axis] - start, &value, sizeof(value));
     }
     const auto written = write_(shot.second + start, coordinates);
+    if (!written) {
+        ++stats_.missed;
+        stats_.status = JAVA_STRING_OBF("Write cancelled before memory access; waiting for fresh input");
+        return;
+    }
+    ++stats_.attempted;
     pending_.push_back({*plan, shot.context, now + std::chrono::milliseconds(250), baseline_clean, false, 0});
-    if (written != plan->memory.size()) {
-        stats_.fault = true; stats_.status = JAVA_STRING_OBF("Incomplete vector write; disabled until reset"); return;
+    if (*written != plan->memory.size()) {
+        stats_.fault = true;
+        stats_.status = JAVA_STRING_OBF("Incomplete vector write: ") + std::to_string(*written) +
+            JAVA_STRING_OBF("/") + std::to_string(coordinates.size()) + JAVA_STRING_OBF(" bytes; disabled until reset");
+        return;
     }
     ++stats_.written;
     if (signature(shot) != plan->expected) {

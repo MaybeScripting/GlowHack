@@ -1,0 +1,14 @@
+{
+  "addr": "0x7ff61f21f8a0",
+  "code": "void __fastcall sub_7FF61F21F8A0(__int64 *a1)\n{\n  __int64 v1; // rdi\n  __int64 v3; // r14\n  volatile signed __int32 *v4; // rbx\n\n  v1 = *a1; /*0x7ff61f21f8b7*/\n  if ( *a1 ) /*0x7ff61f21f8b7*/\n  {\n    v3 = a1[1]; /*0x7ff61f21f8c6*/\n    if ( v1 != v3 ) /*0x7ff61f21f8cd*/\n    {\n      do /*0x7ff61f21f8e7*/\n      {\n        v4 = *(volatile signed __int32 **)(v1 + 8); /*0x7ff61f21f8e9*/\n        if ( v4 ) /*0x7ff61f21f8f0*/\n        {\n          if ( !_InterlockedDecrement(v4 + 2) ) /*0x7ff61f21f8f2*/\n          {\n            (**(void (__fastcall ***)(volatile signed __int32 *))v4)(v4); /*0x7ff61f21f8fe*/\n            if ( !_InterlockedDecrement(v4 + 3) ) /*0x7ff61f21f900*/\n              (*(void (__fastcall **)(volatile signed __int32 *))(*(_QWORD *)v4 + 8i64))(v4); /*0x7ff61f21f90c*/\n          }\n        }\n        v1 += 16i64; /*0x7ff61f21f8e0*/\n      }\n      while ( v1 != v3 ); /*0x7ff61f21f8e7*/\n      v1 = *a1; /*0x7ff61f21f911*/\n    }\n    if ( (unsigned __int64)(a1[2] - v1) >= 0x1000 ) /*0x7ff61f21f922*/\n    {\n      if ( (unsigned __int64)(v1 - 8 - *(_QWORD *)(v1 - 8)) >= 0x20 ) /*0x7ff61f21f933*/\n        sub_7FF61F82D2D8(0i64, 0i64, 0i64, 0i64, 0i64); /*0x7ff61f21f970*/\n      v1 = *(_QWORD *)(v1 - 8); /*0x7ff61f21f939*/\n    }\n    sub_7FF61F55F4AC(v1); /*0x7ff61f21f93f*/\n    *(_OWORD *)a1 = 0i64; /*0x7ff61f21f947*/\n    a1[2] = 0i64; /*0x7ff61f21f94a*/\n  }\n}",
+  "refs": [
+    {
+      "addr": "0x7ff61f82d2d8",
+      "name": "sub_7FF61F82D2D8"
+    },
+    {
+      "addr": "0x7ff61f55f4ac",
+      "name": "sub_7FF61F55F4AC"
+    }
+  ]
+}

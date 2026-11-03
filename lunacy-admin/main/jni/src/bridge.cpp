@@ -269,6 +269,7 @@ ScanStats Bridge::refresh() {
     std::unique_lock lock(mutex_);
     ready_ = false;
     fields_indexed_ = false;
+    field_layout_calibrated_ = false;
     field_cache_.clear();
     classes_.clear();
     for (unsigned attempt = 1; attempt <= options_.refresh_attempts; ++attempt) {
@@ -329,8 +330,9 @@ ScanStats Bridge::scan_once() {
     };
     scan_classes(true, false);
     scan_classes(false, false);
-    if (next.empty()) scan_classes(true, true);
-    if (next.empty()) scan_classes(false, true);
+    // A small allocation finding one class does not make larger allocations optional.
+    scan_classes(true, true);
+    scan_classes(false, true);
     if (next.empty()) throw Error(JVM_OBF_STR("No InstanceKlass objects found with the selected profile and scan bounds"));
     Address heap_low = 0x7C0000000ull;
     constexpr Address heap_high = 0x7C0000000ull;
@@ -725,25 +727,27 @@ std::vector<std::array<std::size_t, 6>> boolean_field_layouts(const std::vector<
 }
 }
 
-std::vector<ResolvedField> Bridge::declared_fields(Address klass) const {
+std::vector<ResolvedField> Bridge::declared_fields(Address klass, std::string_view required_name,
+                                                 std::string_view required_descriptor) const {
     std::unique_lock lock(mutex_);
     if (!field_layout_calibrated_) {
-        field_layout_calibrated_ = true;
         const auto boolean_class = JVM_OBF_STR("java/lang/Boolean");
         for (const auto& [address, info] : classes_) {
             if (info.name != boolean_class) continue;
             try {
                 if (declared_fields_locked(address, true).size() != 5)
                     throw ReadFailure(JVM_OBF_STR("Declared-field layout calibration is not available"));
+                field_layout_calibrated_ = true;
             }
             catch (const Error&) { field_layout_calibrated_ = false; throw; }
             break;
         }
     }
-    return declared_fields_locked(klass, false);
+    return declared_fields_locked(klass, false, required_name, required_descriptor);
 }
 
-std::vector<ResolvedField> Bridge::declared_fields_locked(Address klass, bool calibrate) const {
+std::vector<ResolvedField> Bridge::declared_fields_locked(Address klass, bool calibrate,
+        std::string_view required_name, std::string_view required_descriptor) const {
     const auto owner = get_class_locked(klass);
     if (owner.constant_pools.size() != 1) return {};
     const auto pool = owner.constant_pools.front();
@@ -780,15 +784,20 @@ std::vector<ResolvedField> Bridge::declared_fields_locked(Address klass, bool ca
     };
     // Record size and slot order vary by JVM launch; Boolean supplies the calibration anchor.
     const auto start = add(pool, std::max<std::size_t>(0x100, profile_.pool_entries + std::size_t(count) * 8 - 0x40));
-    // Parser allocations can place the table beyond the first 16 KiB after the pool.
-    const auto end = add(start, 0x10000);
+    // A later metaspace allocation can separate fields from their pool by megabytes.
+    const auto end = add(start, required_name.empty() && required_descriptor.empty() ? 0x10000 : 0x400000);
     Address selected_table = 0;
     std::vector<std::byte> selected_raw;
     std::vector<ResolvedField> selected_fields;
     std::vector<std::array<std::size_t, 6>> selected_layouts;
     std::map<std::pair<std::string, std::string>, std::set<std::uint32_t>> known_offsets;
-    if (const auto known = field_cache_.find(klass); known != field_cache_.end())
-        for (const auto& field : known->second) known_offsets[{field.name, field.descriptor}].insert(field.offset);
+    std::map<std::pair<bool, std::uint32_t>, std::set<std::pair<std::string, std::string>>> known_slots;
+    if (const auto known = field_cache_.find(klass); known != field_cache_.end()) {
+        for (const auto& field : known->second) {
+            known_offsets[{field.name, field.descriptor}].insert(field.offset);
+            known_slots[{field.is_static, field.offset}].insert({field.name, field.descriptor});
+        }
+    }
     for (auto page = start; page < end;) {
         const auto size = static_cast<std::size_t>(std::min<Address>(0x1000 - (page & 0xFFF), end - page));
         std::vector<std::byte> window;
@@ -796,6 +805,14 @@ std::vector<ResolvedField> Bridge::declared_fields_locked(Address klass, bool ca
         for (std::size_t offset = 0; offset + 4 <= window.size(); offset += 4) {
             const auto words = at<std::uint32_t>(window, offset);
             if (words < 6 || words > 132000) continue;
+            if (!calibrate && std::none_of(field_layouts_.begin(), field_layouts_.end(), [&](const auto& layout) {
+                if (offset + 4 + layout[0] * 2 > window.size()) return true;
+                const auto word = [&](std::size_t slot) { return at<std::uint16_t>(window, offset + 4 + slot * 2); };
+                const auto flags = word(layout[1]);
+                const auto packed = (std::uint32_t(word(layout[5])) << 16) | word(layout[4]);
+                return !(flags & ~0xFCDFu) && (packed & 3) == 1 && (packed >> 2) >= 8 &&
+                    (packed >> 2) <= 65535 && ((flags & 0x0400) || (utf8(word(layout[2])) && utf8(word(layout[3]))));
+            })) continue;
             const auto table = add(page, offset);
             std::vector<std::byte> raw;
             std::optional<std::vector<ResolvedField>> fields;
@@ -807,9 +824,16 @@ std::vector<ResolvedField> Bridge::declared_fields_locked(Address klass, bool ca
                 fields = decode_field_table(raw, owner, symbol, utf8, layouts);
             } catch (const Error&) { continue; }
             if (!fields) continue;
+            if ((!required_name.empty() || !required_descriptor.empty()) && std::none_of(fields->begin(), fields->end(), [&](const auto& field) {
+                return (required_name.empty() || field.name == required_name) && (required_descriptor.empty() ||
+                    field.descriptor == required_descriptor || (!required_name.empty() && field.descriptor.empty()));
+            })) continue;
             if (!known_offsets.empty()) {
                 bool anchored = false, consistent = true;
                 for (const auto& field : *fields) {
+                    const auto slot = known_slots.find({field.is_static, field.offset});
+                    if (slot != known_slots.end() && !field.descriptor.empty() &&
+                        !slot->second.contains({field.name, field.descriptor})) consistent = false;
                     const auto known = known_offsets.find({field.name, field.descriptor});
                     if (known == known_offsets.end()) continue;
                     if (known->second.size() != 1 || !known->second.contains(field.offset)) consistent = false;
@@ -952,17 +976,30 @@ std::vector<ResolvedField> Bridge::resolved_field_catalog() const {
 std::optional<std::size_t> Bridge::resolve_field_offset(Address owner_klass,
                                                         std::string_view name,
                                                         std::string_view descriptor) const {
-    std::unique_lock lock(mutex_);
-    index_fields_locked();
-
-    const auto it = field_cache_.find(owner_klass);
-    if (it == field_cache_.end()) return std::nullopt;
-    for (const auto& f : it->second) {
-        if (f.name == name && (descriptor.empty() || f.descriptor == descriptor)) {
-            return static_cast<std::size_t>(f.offset);
+    const auto matching_offset = [&](const auto& fields) -> std::optional<std::size_t> {
+        std::optional<std::size_t> result;
+        for (const auto& field : fields) {
+            if (field.owner != owner_klass || field.name != name ||
+                (!descriptor.empty() && field.descriptor != descriptor)) continue;
+            if (result && *result != field.offset) return {};
+            result = field.offset;
+        }
+        return result;
+    };
+    {
+        std::unique_lock lock(mutex_);
+        index_fields_locked();
+        const auto it = field_cache_.find(owner_klass);
+        if (it != field_cache_.end()) {
+            if (auto offset = matching_offset(it->second)) return offset;
         }
     }
-    return std::nullopt;
+    // CP caches contain only fields exercised by this launch, not all declarations.
+    try {
+        return matching_offset(declared_fields(owner_klass, name, descriptor));
+    } catch (const ReadFailure&) {
+        return std::nullopt;
+    }
 }
 
 std::optional<std::size_t> Bridge::resolve_method_slot(Address owner_klass,

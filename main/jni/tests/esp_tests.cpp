@@ -25,11 +25,38 @@ int main() {
                box->top > 405 && box->top < 415 && std::abs(box->bottom - 500) < 0.01,
                "Column-major perspective or camera-relative origin is incorrect");
         expect(!project_box(camera, 100, 50, 210, 0.3, 1.8, 1000, 1000), "Player behind camera was drawn");
+        const auto behind = project_snapline_target(camera, 100, 50, 210, 1000, 1000);
+        expect(behind && behind->x == 500 && behind->y == 992, "Player behind camera lacks edge direction");
+        const auto behind_right = project_snapline_target(camera, 110, 50, 210, 1000, 1000);
+        expect(behind_right && behind_right->x == 992 && behind_right->y == 500, "Behind-player direction is incorrect");
+        const auto front_right = project_snapline_target(camera, 200, 50, 190, 1000, 1000);
+        expect(front_right && front_right->x == 992 && front_right->y == 500, "Offscreen front-player direction is incorrect");
+        const auto front = project_snapline_target(camera, 101, 50, 190, 1000, 1000);
+        expect(front && std::abs(front->x - 550) < 0.01 && front->y == 500, "Visible-player direction is incorrect");
         expect(!project_box(camera, 1000, 50, 190, 0.3, 1.8, 1000, 1000), "Offscreen player was drawn");
         const auto clipped = project_box(camera, 100, 49, 199.8, 0.3, 1.8, 1000, 1000);
         expect(clipped && std::isfinite(clipped->left) && std::isfinite(clipped->bottom), "Near-plane clipping failed");
         camera.view_projection[0] = std::numeric_limits<float>::quiet_NaN();
         expect(!project_box(camera, 100, 50, 190, 0.3, 1.8, 1000, 1000), "Invalid matrix was drawn");
+
+        Roster current{};
+        current.world = 42;
+        current.camera.valid = true;
+        current.players.resize(2);
+        for (auto& p : current.players) {
+            p.x = 1; p.y = 2; p.z = 3; p.nick = "Player"; p.hp = 90; p.max_hp = 100; p.faction = "duty";
+        }
+        const auto quality = roster_quality(current);
+        expect(accept_rediscovery(current, quality, 42, false), "Valid rediscovery was rejected");
+        auto incomplete = current;
+        for (auto& p : incomplete.players) p.nick.clear();
+        expect(!accept_rediscovery(incomplete, quality, 42, false), "Rediscovery replaced working names with missing data");
+        incomplete = current;
+        incomplete.world = 43;
+        expect(!accept_rediscovery(incomplete, quality, 42, false), "Unexpected world was accepted");
+        expect(accept_rediscovery(incomplete, quality, 42, true), "Recovery rejected a new world");
+        incomplete.players.clear();
+        expect(!accept_rediscovery(incomplete, 0, 42, true), "Empty rediscovery was accepted");
 
         const auto x = decode_coordinate_x_bits(0x92A3C97A3B16E845ull, true);
         const auto position = std::bit_cast<double>(((x ^ 0x3FBEE738A78BAF89ull) ^

@@ -17,6 +17,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include <future>
 #include <iostream>
 #include <memory>
 #include <mutex>
@@ -148,8 +149,8 @@ struct VisualConfig {
     bool nicknames = true;
     bool factions = true;
     bool distance = true;
-    bool snaplines = false;
-    int snapline_origin = 0; // 0 = Bottom, 1 = Center, 2 = Top
+    bool snaplines = true;
+    int snapline_origin = 1; // 0 = Bottom, 1 = Center, 2 = Top
 
     float max_distance = 250.0f;
     float player_radius = 0.32f;
@@ -187,6 +188,14 @@ struct SharedState {
     std::uint64_t retries{};
     std::string last_error;
 };
+
+struct ProbeSession {
+    std::shared_ptr<const Memory> memory;
+    std::unique_ptr<Bridge> bridge;
+    std::unique_ptr<Probe> probe;
+    Roster sample;
+};
+
 
 int faction_index(std::string_view id) noexcept {
     switch (obf::hash_bytes(id)) {
@@ -358,6 +367,15 @@ std::size_t render_esp_layer(const Roster& roster,
             roster.camera, *p.x, *p.y, *p.z,
             cfg.player_radius, cfg.player_height,
             screen_w, screen_h);
+        if (cfg.snaplines) {
+            const float sy = (cfg.snapline_origin == 0)
+                ? static_cast<float>(screen_h)
+                : (cfg.snapline_origin == 1 ? static_cast<float>(screen_h) * 0.5f : 0.0f);
+            const auto target = sbox ? std::optional<ScreenPoint>{ScreenPoint{(sbox->left + sbox->right) * 0.5f, sbox->bottom}}
+                : project_snapline_target(roster.camera, *p.x, *p.y + cfg.player_height * 0.5, *p.z, screen_w, screen_h);
+            if (target) draw->AddLine(ImVec2(static_cast<float>(screen_w) * 0.5f, sy),
+                ImVec2(target->x, target->y), to_col32(cfg.snapline_color, cfg.global_opacity), 1.2f);
+        }
         if (!sbox) continue;
 
         const float bw = sbox->right - sbox->left;
@@ -370,17 +388,6 @@ std::size_t render_esp_layer(const Roster& roster,
             : cfg.box_color;
         const ImU32 box_u32 = to_col32(base_col, cfg.global_opacity);
         const ImU32 out_u32 = to_col32(cfg.outline_color, cfg.global_opacity);
-
-        if (cfg.snaplines) {
-            const float sy = (cfg.snapline_origin == 0)
-                ? static_cast<float>(screen_h)
-                : (cfg.snapline_origin == 1 ? static_cast<float>(screen_h) * 0.5f : 0.0f);
-            draw->AddLine(
-                ImVec2(static_cast<float>(screen_w) * 0.5f, sy),
-                ImVec2((sbox->left + sbox->right) * 0.5f, sbox->bottom),
-                to_col32(cfg.snapline_color, cfg.global_opacity),
-                1.2f);
-        }
 
         if (cfg.boxes) {
             if (cfg.box_style == 0) {
@@ -573,7 +580,12 @@ int main(int argc, char** argv) {
             std::shared_ptr<const Memory> memory;
             std::unique_ptr<Bridge> bridge;
             std::unique_ptr<Probe> probe;
-            auto last_full_scan = Clock::time_point{};
+            auto missing_metadata_since = Clock::time_point{};
+            auto missing_world_since = Clock::time_point{};
+            auto last_rediscovery = Clock::time_point{};
+            std::future<ProbeSession> rediscovery;
+            unsigned last_quality = 0;
+            Address last_world = 0;
             unsigned consecutive_failures = 0;
 
             while (!stop_worker.load(std::memory_order_relaxed)) {
@@ -594,25 +606,81 @@ int main(int argc, char** argv) {
                         memory = std::move(next_memory);
                         bridge = std::move(next_bridge);
                         probe = std::move(next_probe);
-                        last_full_scan = Clock::time_point{};
                         consecutive_failures = 0;
+                        missing_metadata_since = {};
+                        missing_world_since = {};
+                        last_rediscovery = {};
+                        last_quality = 0;
+                        last_world = 0;
                     }
 
-                    const bool allow_full = (tick_start - last_full_scan) >= std::chrono::seconds(2);
-                    if (allow_full) {
-                        last_full_scan = tick_start;
-                        if (!probe->ready() || consecutive_failures >= 40) {
-                            bridge->refresh();
-                            probe = std::make_unique<Probe>(memory, *bridge);
-                            consecutive_failures = 0;
+                    if (rediscovery.valid() && rediscovery.wait_for(std::chrono::seconds(0)) == std::future_status::ready) {
+                        try {
+                            auto next = rediscovery.get();
+                            const auto& current_id = memory->identity();
+                            const auto& next_id = next.memory->identity();
+                            if (next_id.pid == current_id.pid && next_id.creation_time == current_id.creation_time &&
+                                next.probe->ready() && accept_rediscovery(next.sample, last_quality, last_world,
+                                    missing_world_since != Clock::time_point{} || consecutive_failures >= 40)) {
+                                probe.reset();
+                                bridge.reset();
+                                memory.reset();
+                                memory = std::move(next.memory);
+                                bridge = std::move(next.bridge);
+                                probe = std::move(next.probe);
+                                consecutive_failures = 0;
+                                missing_metadata_since = {};
+                                missing_world_since = {};
+                            }
+                        } catch (const std::exception&) {
                         }
                     }
 
-                    auto snap = probe->capture(allow_full);
+                    const bool metadata_stalled = missing_metadata_since != Clock::time_point{} &&
+                        tick_start - missing_metadata_since >= std::chrono::seconds(10);
+                    const bool world_stalled = missing_world_since != Clock::time_point{} &&
+                        tick_start - missing_world_since >= std::chrono::seconds(10);
+                    if (!rediscovery.valid() && (!probe->ready() || consecutive_failures >= 40 || metadata_stalled || world_stalled) &&
+                        (last_rediscovery == Clock::time_point{} || tick_start - last_rediscovery >= std::chrono::seconds(30))) {
+                        const auto expected = memory->identity();
+                        last_rediscovery = tick_start;
+                        rediscovery = std::async(std::launch::async, [expected]() {
+                            SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
+                            ProbeSession next;
+                            next.memory = open_hyperv_process(expected.pid, {});
+                            if (next.memory->identity().creation_time != expected.creation_time)
+                                throw ChangedData(JVM_OBF_STR("Target process changed during rediscovery"));
+                            next.bridge = std::make_unique<Bridge>(next.memory);
+                            next.bridge->refresh();
+                            next.probe = std::make_unique<Probe>(next.memory, *next.bridge);
+                            next.sample = next.probe->capture(true);
+                            return next;
+                        });
+                    }
+
+                    auto snap = probe->capture(false);
+                    if (snap.players.empty()) {
+                        if (missing_world_since == Clock::time_point{}) missing_world_since = tick_start;
+                    } else {
+                        missing_world_since = {};
+                        last_quality = roster_quality(snap);
+                        last_world = snap.world;
+                    }
+                    const auto available = [&](auto predicate) {
+                        return static_cast<std::size_t>(std::count_if(snap.players.begin(), snap.players.end(), predicate));
+                    };
+                    const auto enough = [&](std::size_t count) { return count >= (snap.players.size() + 1) / 2; };
+                    const bool missing_metadata = snap.players.size() >= 2 &&
+                        (!enough(available([](const Player& p) { return !p.nick.empty(); })) ||
+                         !enough(available([](const Player& p) { return p.hp && p.max_hp; })) ||
+                         !enough(available([](const Player& p) { return !p.faction.empty(); })));
+                    if (missing_metadata) {
+                        if (missing_metadata_since == Clock::time_point{}) missing_metadata_since = tick_start;
+                    } else {
+                        missing_metadata_since = {};
+                    }
                     const bool missing_data = !snap.players.empty() &&
-                        (!snap.camera.valid ||
-                         std::none_of(snap.players.begin(), snap.players.end(),
-                                      [](const Player& p) { return p.x && p.y && p.z; }));
+                        (!snap.camera.valid || !enough(available([](const Player& p) { return p.x && p.y && p.z; })));
                     if (missing_data) {
                         ++consecutive_failures;
                     } else {

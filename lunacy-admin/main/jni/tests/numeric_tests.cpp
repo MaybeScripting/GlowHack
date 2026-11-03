@@ -1,6 +1,8 @@
 #include "jvm_bridge/numeric_code.hpp"
 #include "numeric_fixtures.hpp"
 #include "numeric_restart_fixtures.hpp"
+#include "numeric_register_fixtures.hpp"
+#include "numeric_monomorphic_fixtures.hpp"
 #include <iostream>
 
 using namespace jvm_bridge;
@@ -63,6 +65,67 @@ void relocated_getters(Address base) {
     NumericCodeReader::CodeCache cache;
     NumericCodeReader reader(memory, 3, cache);
     NumericSourceSpec source{}, key{};
+    for (const bool first_axis : {true, false}) {
+        auto code = hex(first_axis ? numeric_fixtures::monomorphic_float : numeric_fixtures::monomorphic_native);
+        const std::size_t call = first_axis ? 0xC3 : 0x9F;
+        const std::size_t join = first_axis ? 0x93 : 0x70;
+        patch(code, call + 1, static_cast<std::int32_t>((base + 0x3000) - (base + call + 5)));
+        patch(code, call - 8, Address{base + 0x5000});
+        memory.put(base + 0x3000, hex("4d 8d 52 20 c3"));
+        memory.put(base, code);
+        NumericCodeReader::CodeCache programs;
+        NumericCodeReader current(memory, 3, programs);
+        NumericSourceSpec value{}, decoded_key{};
+        expect(current.parse_getter_method(base, value, decoded_key), "Single-class inline coordinate getter was rejected");
+        expect(value.helper_off == 96 && value.val_off == (first_axis ? 32 : 40) && value.dec_off == 60 &&
+               value.itable_slot == 4 && value.iface == base + 0x5000 && value.program_id == base &&
+               value.selector == (first_axis ? 0xF9D87EABu : 0xAB484AE6u) && decoded_key.valid &&
+               decoded_key.helper_off == 0 && decoded_key.val_off == 48,
+               "Monomorphic coordinate layout or fallback metadata is incorrect");
+        for (const auto raw : {0ull, 0xFFFFFFFFFFFFFFFFull, 0x123456789ABCDEF0ull}) {
+            const auto expected = first_axis
+                ? (((((raw ^ 0x5909B1EEull) + 0x01A88254E22F4869ull) ^ 0x6C7D43767227DC66ull) +
+                     0xE79E0DFBC088AD50ull) ^ 0x0EC3B52A42F6B7D2ull) + 0x023869EEDD654BFDull
+                : std::rotl(((raw ^ 0x1D58E2F9ull) + 0xBC6734375E58FDB2ull) ^ 0x35BA7298AF128881ull, 42);
+            expect(NumericCodeReader::eval_leaf_bytes(programs.at({Address{0xF8150552} << 3, inline_position_slot, base}), true, raw, value.selector) == expected,
+                   "Single-class coordinate arithmetic differs from captured JIT code");
+        }
+        auto invalid_join = code;
+        invalid_join[call + 6] = std::byte(static_cast<unsigned char>(join + 1 - (call + 7)));
+        memory.put(base, invalid_join);
+        NumericCodeReader::CodeCache rejected;
+        NumericSourceSpec bad_value{}, bad_key{};
+        expect(!NumericCodeReader(memory, 3, rejected).parse_getter_method(base, bad_value, bad_key) && rejected.empty(),
+               "Malformed fallback join published a decoder");
+    }
+    for (const unsigned key_reg : {11u, 9u, 13u}) {
+        auto program = hex(numeric_fixtures::register_key_getter);
+        patch(program, 0x94, static_cast<std::int32_t>((base + 0x3000) - (base + 0x98)));
+        const auto low = key_reg & 7u;
+        program[0x32] = std::byte(0x42 | (low << 3));
+        program[0x44] = std::byte(0xF0 | low);
+        program[0x55] = std::byte(0xC2 | (low << 3));
+        program[0x62] = std::byte(0xC2 | (low << 3));
+        program[0x65] = std::byte(0xC0 | low);
+        program[0x69] = std::byte(0xC5 | (low << 3));
+        program[0x6E] = std::byte(0xC0 | low);
+        program[0x87] = std::byte(0xC0 | low);
+        program[0x9A] = std::byte(0xC0 | (low << 3));
+        memory.put(base, program);
+        memory.put(base + 0x3000, hex("4d 8d 52 20 c3"));
+        NumericCodeReader::CodeCache programs;
+        NumericCodeReader current(memory, 3, programs);
+        NumericSourceSpec value{}, decoded_key{};
+        expect(current.parse_getter_method(base, value, decoded_key), "JIT register allocation hid the inline key decoder");
+        expect(value.helper_off == 0 && value.val_off == 40 && decoded_key.helper_off == 96 &&
+               decoded_key.val_off == 24 && decoded_key.dec_off == 76 && decoded_key.itable_slot == 4,
+               "Register-independent getter layout was incorrect");
+        for (const std::uint64_t raw : {0ull, 0xFFFFFFFFFFFFFFFFull, 0x123456789ABCDEF0ull}) {
+            const auto expected = std::rotl(((raw ^ 0xFFFFFFFFCB0232A1ull) + 0x94A94A951073D1D4ull) ^ 0x2A08F20921BC1994ull, 20);
+            expect(NumericCodeReader::eval_leaf_bytes(programs.at({Address{0xF80C8C05} << 3, inline_key_cache_slot, base}), false, raw, 0) == expected,
+                   "Relocated register key disagrees with the captured arithmetic");
+        }
+    }
     for (const bool inline_position : {false, true}) {
         auto bytes = hex(inline_position ? numeric_fixtures::inline_position_and_key_two_classes : numeric_fixtures::inline_key_two_classes);
         if (!inline_position) {

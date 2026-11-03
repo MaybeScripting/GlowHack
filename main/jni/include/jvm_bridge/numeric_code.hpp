@@ -9,6 +9,8 @@
 #include <tuple>
 
 namespace jvm_bridge::esp {
+inline constexpr unsigned inline_position_slot = 0xFFFFu;
+inline constexpr unsigned inline_key_cache_slot = 0xFFFEu;
 struct NumericSourceSpec {
     bool valid{};
     std::size_t helper_off{};
@@ -126,8 +128,10 @@ public:
 
             std::size_t cur_helper = 0;
             std::size_t cur_dec = 0;
+            unsigned key_inline_register = 16;
             std::array<bool, 16> receiver_aliases{};
             receiver_aliases[2] = true;
+            std::array<std::size_t, 16> helper_aliases{};
             Address cur_iface = 0;
             std::vector<std::byte> inline_prefix;
             bool returned = false;
@@ -172,14 +176,34 @@ public:
                         const auto destination = u8(opcode_at) == 0x8B ? reg : base;
                         const auto source = u8(opcode_at) == 0x8B ? base : reg;
                         receiver_aliases[destination] = receiver_aliases[source];
+                        helper_aliases[destination] = helper_aliases[source];
                         pc = opcode_at + 2;
+                        continue;
+                    }
+                    const auto mode = modrm & 0xC0u;
+                    const auto disp_size = mode == 0x40u ? 1u : (mode == 0x80u ? 4u : 0u);
+                    if (disp_size && opcode_at + 2 + disp_size <= buf.size() && u8(opcode_at) == 0x8B &&
+                        (modrm & 7u) != 4u && helper_aliases[base]) {
+                        const auto displacement = disp_size == 1 ? std::int32_t(static_cast<std::int8_t>(u8(opcode_at + 2))) : load_value<std::int32_t>(buf, opcode_at + 2);
+                        if (displacement < 12 || displacement > 4096) return false;
+                        const auto offset = static_cast<std::size_t>(displacement);
+                        if (rex && (b0 & 8u)) {
+                            key_out.helper_off = helper_aliases[base];
+                            key_out.val_off = offset;
+                            key_out.dec_off = cur_dec;
+                            key_out.valid = false;
+                            key_inline_register = reg;
+                        } else {
+                            cur_helper = helper_aliases[base];
+                            cur_dec = offset;
+                        }
+                        pc = opcode_at + 2 + disp_size;
                         continue;
                     }
                     if (u8(opcode_at) == 0x8B && (!rex || !(b0 & 8u)) &&
                         (modrm & 0xC0u) != 0xC0u) {
                         const bool from_receiver = receiver_aliases[base];
                         receiver_aliases[reg] = false;
-                        const auto mode = modrm & 0xC0u;
                         const auto displacement_size = mode == 0x40u ? 1u : mode == 0x80u ? 4u : 0u;
                         if (from_receiver && (modrm & 7u) != 4u && displacement_size &&
                             opcode_at + 2 + displacement_size <= buf.size()) {
@@ -247,6 +271,64 @@ public:
                     const std::size_t cmp1_len = (b0 == 0x41) ? 7u : 6u;
                     const auto imm1 = load_value<std::uint32_t>(buf, pc + cmp1_len - 4u);
                     pc += cmp1_len;
+                    if (pc + 2 <= buf.size() && (u8(pc) == 0x75 ||
+                        (u8(pc) == 0x0F && pc + 6 <= buf.size() && u8(pc + 1) == 0x85))) {
+                        const auto jump_len = u8(pc) == 0x75 ? 2u : 6u;
+                        const auto displacement = jump_len == 2 ? std::int32_t(static_cast<std::int8_t>(u8(pc + 1))) : load_value<std::int32_t>(buf, pc + 2);
+                        const auto branch = static_cast<std::ptrdiff_t>(pc + jump_len) + displacement;
+                        const auto first = pc + jump_len;
+                        if (branch > static_cast<std::ptrdiff_t>(first) && static_cast<std::size_t>(branch) < buf.size()) {
+                            const auto second = static_cast<std::size_t>(branch);
+                            if (!val_out.valid && val_out.helper_off && second + 7 < buf.size() &&
+                                u8(second) == 0x41 && u8(second + 1) == 0x81 && (u8(second + 2) & 0xF8u) == 0xF8u) {
+                                const auto imm2 = load_value<std::uint32_t>(buf, second + 3);
+                                auto body2 = second + 7;
+                                if (u8(body2) == 0x75) body2 += 2;
+                                else if (body2 + 6 <= buf.size() && u8(body2) == 0x0F && u8(body2 + 1) == 0x85) body2 += 6;
+                                else body2 = buf.size();
+                                const auto end1 = find_vmovq_to_xmm0(first, second);
+                                const auto end2 = find_vmovq_to_xmm0(body2, body2 + 192);
+                                if (end1 && end2) {
+                                    auto code1 = inline_prefix, code2 = inline_prefix;
+                                    code1.insert(code1.end(), buf.begin() + first, buf.begin() + end1);
+                                    code2.insert(code2.end(), buf.begin() + body2, buf.begin() + end2);
+                                    pending_programs[{Address(imm1) << klass_shift_, 0xFFFFu, entry}] = std::move(code1);
+                                    pending_programs[{Address(imm2) << klass_shift_, 0xFFFFu, entry}] = std::move(code2);
+                                    val_out.itable_slot = 0xFFFFu; val_out.program_id = entry; val_out.iface = 0;
+                                    val_out.selector = 0; val_out.valid = true; pc = end1; continue;
+                                }
+                            }
+                            if (!key_out.valid && key_out.helper_off && key_inline_register < 16) {
+                                std::size_t mix = 0;
+                                for (std::size_t i = first; i + 4 <= second; ++i) {
+                                    if (u8(i) == 0x4C && u8(i+1) == 0x8B && u8(i+2) == 0x14 && u8(i+3) == 0x24) { mix = i; break; }
+                                    if (u8(i) == 0x48 && u8(i+1) == 0x33 && u8(i+2) == 0xCD && key_inline_register == 1) { mix = i; break; }
+                                }
+                                Address iface = 0; unsigned slot = 0; std::uint32_t selector = 0; bool found_call = false;
+                                for (std::size_t i = second; i + 15 <= buf.size() && i < second + 160; ++i) {
+                                    if (u8(i) == 0x41 && u8(i+1) == 0xB9) selector = load_value<std::uint32_t>(buf, i+2);
+                                    if (u8(i) == 0x48 && u8(i+1) == 0xB8 && u8(i+10) == 0xE8) {
+                                        iface = load_value<Address>(buf, i+2);
+                                        const auto relative = load_value<std::int32_t>(buf, i+11);
+                                        const auto thunk = static_cast<Address>(static_cast<std::int64_t>(entry + i + 15) + relative);
+                                        if (parse_thunk_slot(thunk, slot)) { found_call = true; break; }
+                                    }
+                                }
+                                if (mix && found_call) {
+                                    std::vector<std::byte> program{std::byte(0x4C | (key_inline_register >= 8 ? 1 : 0)), std::byte{0x89}, std::byte(0xC0 | (key_inline_register & 7))};
+                                    program.insert(program.end(), buf.begin() + first, buf.begin() + mix);
+                                    program.push_back(std::byte(0x48 | (key_inline_register >= 8 ? 4 : 0)));
+                                    program.push_back(std::byte{0x89}); program.push_back(std::byte(0xC0 | ((key_inline_register & 7) << 3)));
+                                    program.push_back(std::byte{0xC3});
+                                    if (eval_leaf_bytes(program, false, 123, selector)) {
+                                        pending_programs[{Address(imm1) << klass_shift_, inline_key_cache_slot, entry}] = std::move(program);
+                                        key_out.iface = iface; key_out.selector = selector; key_out.itable_slot = slot;
+                                        key_out.program_id = entry; key_out.valid = true; pc = mix; continue;
+                                    }
+                                }
+                            }
+                        }
+                    }
                     if (!val_out.valid && val_out.helper_off != 0 && pc + 2 <= buf.size() &&
                         (u8(pc) == 0x74 || (u8(pc) == 0x0F && pc + 6 <= buf.size() && u8(pc + 1) == 0x84))) {
                         std::size_t t1 = 0;
@@ -284,6 +366,50 @@ public:
                             }
                         }
                     }
+                    if (!key_out.valid && key_out.helper_off && key_inline_register < 16 && pc + 2 <= buf.size() &&
+                        (u8(pc) == 0x74 || (u8(pc) == 0x0F && pc + 6 <= buf.size() && u8(pc + 1) == 0x84))) {
+                        const auto jump_len = u8(pc) == 0x74 ? 2u : 6u;
+                        const auto displacement = jump_len == 2 ? std::int32_t(static_cast<std::int8_t>(u8(pc + 1))) : load_value<std::int32_t>(buf, pc + 2);
+                        const auto target = static_cast<std::ptrdiff_t>(pc + jump_len) + displacement;
+                        const auto cmp2 = pc + jump_len;
+                        if (target > static_cast<std::ptrdiff_t>(cmp2) && static_cast<std::size_t>(target) < buf.size() &&
+                            cmp2 + 7 <= buf.size() && u8(cmp2) == 0x41 && u8(cmp2 + 1) == 0x81 &&
+                            (u8(cmp2 + 2) & 0xF8u) == 0xF8u) {
+                            const auto imm2 = load_value<std::uint32_t>(buf, cmp2 + 3);
+                            auto body2 = cmp2 + 7;
+                            if (u8(body2) == 0x75) body2 += 2;
+                            else if (body2 + 6 <= buf.size() && u8(body2) == 0x0F && u8(body2 + 1) == 0x85) body2 += 6;
+                            else body2 = buf.size();
+                            const auto body1 = static_cast<std::size_t>(target);
+                            if (body1 >= 2 && body2 < body1 - 2 && u8(body1 - 2) == 0xEB) {
+                                const auto join = static_cast<std::ptrdiff_t>(body1) + static_cast<std::int8_t>(u8(body1 - 1));
+                                if (join > target && static_cast<std::size_t>(join) < buf.size()) {
+                                    const auto mix = static_cast<std::size_t>(join);
+                                    if (mix + 8 > buf.size() || u8(mix) != 0xC4 || u8(mix + 2) != 0xF9 ||
+                                        u8(mix + 3) != 0x7E || (u8(mix + 5) & 0xF8u) != 0x48u ||
+                                        u8(mix + 6) != 0x33 || (u8(mix + 7) & 0xC0u) != 0xC0u) return false;
+                                    const unsigned output_register = ((u8(mix + 7) >> 3) & 7u) | ((u8(mix + 5) & 4u) ? 8u : 0u);
+                                    auto program = [&](std::size_t start, std::size_t end) {
+                                        std::vector<std::byte> code{std::byte(0x4C | (key_inline_register >= 8 ? 1 : 0)), std::byte{0x89}, std::byte(0xC0 | (key_inline_register & 7))};
+                                        code.insert(code.end(), buf.begin() + start, buf.begin() + end);
+                                        code.push_back(std::byte(0x48 | (output_register >= 8 ? 4 : 0)));
+                                        code.push_back(std::byte{0x89}); code.push_back(std::byte(0xC0 | ((output_register & 7) << 3)));
+                                        code.push_back(std::byte{0xC3});
+                                        return code;
+                                    };
+                                    auto code1 = program(body1, static_cast<std::size_t>(join));
+                                    auto code2 = program(body2, body1 - 2);
+                                    if (eval_leaf_bytes(code1, false, 123, 0) && eval_leaf_bytes(code2, false, 123, 0)) {
+                                        pending_programs[{Address(imm1) << klass_shift_, inline_key_cache_slot, entry}] = std::move(code1);
+                                        pending_programs[{Address(imm2) << klass_shift_, inline_key_cache_slot, entry}] = std::move(code2);
+                                        key_out.itable_slot = 0xFFFFu; key_out.program_id = entry;
+                                        key_out.iface = 0; key_out.selector = 0; key_out.valid = true;
+                                        pc = static_cast<std::size_t>(join); continue;
+                                    }
+                                }
+                            }
+                        }
+                    }
                     continue;
                 }
                 if (b0 == 0x0F && pc + 6 <= buf.size() && u8(pc + 1) == 0x85) {
@@ -301,6 +427,8 @@ public:
                 }
                 if ((b0 == 0x49 || b0 == 0x4B || b0 == 0x4D || b0 == 0x4F) && pc + 4 <= buf.size() &&
                     u8(pc + 1) == 0x8D && (u8(pc + 2) & 0xC7u) == 0x04u && (u8(pc + 3) & 0xC7u) == 0xC4u) {
+                    const unsigned destination = ((u8(pc + 2) >> 3) & 7u) | ((b0 & 4u) ? 8u : 0u);
+                    helper_aliases[destination] = cur_helper;
                     pc += 4;
                     continue;
                 }
@@ -312,12 +440,16 @@ public:
                 }
                 if (b0 == 0xC4 && pc + 6 <= buf.size() && (u8(pc + 1) == 0xC1 || u8(pc + 1) == 0xE1) &&
                     u8(pc + 2) == 0x7B && u8(pc + 3) == 0x10 &&
-                    (u8(pc + 4) & 0xC0u) == 0x40u && (u8(pc + 4) & 7u) != 4u) {
+                    ((u8(pc + 4) & 0xC0u) == 0x40u || (u8(pc + 4) & 0xC0u) == 0x80u) && (u8(pc + 4) & 7u) != 4u) {
+                    const auto disp_size = (u8(pc + 4) & 0xC0u) == 0x40u ? 1u : 4u;
+                    if (pc + 5 + disp_size > buf.size()) return false;
+                    const auto displacement = disp_size == 1 ? std::int32_t(static_cast<std::int8_t>(u8(pc + 5))) : load_value<std::int32_t>(buf, pc + 5);
+                    if (displacement < 12 || displacement > 4096) return false;
                     val_out.helper_off = cur_helper;
-                    val_out.val_off = u8(pc + 5);
+                    val_out.val_off = static_cast<std::size_t>(displacement);
                     val_out.dec_off = cur_dec;
                     val_out.valid = false;
-                    pc += 6;
+                    pc += 5 + disp_size;
                     if (pc + 5 <= buf.size() &&
                         (u8(pc) == 0x41 || u8(pc) == 0x43 || u8(pc) == 0x45 || u8(pc) == 0x47) &&
                         u8(pc + 1) == 0x8B && u8(pc + 4) == 0x08) {
@@ -364,12 +496,13 @@ public:
                     pc += 5;
                     continue;
                 }
-                if ((b0 == 0x4C || b0 == 0x4D) && pc + 4 <= buf.size() && u8(pc + 1) == 0x8B &&
-                    (u8(pc + 2) & 0xC8u) == 0x40u && (u8(pc + 2) & 7u) != 4u) {
+                if ((b0 == 0x4C || b0 == 0x4D || b0 == 0x49) && pc + 4 <= buf.size() && u8(pc + 1) == 0x8B &&
+                    (u8(pc + 2) & 0xC0u) == 0x40u && (u8(pc + 2) & 7u) != 4u) {
                     key_out.helper_off = cur_helper;
                     key_out.val_off = u8(pc + 3);
                     key_out.dec_off = cur_dec;
                     key_out.valid = false;
+                    key_inline_register = ((u8(pc + 2) >> 3) & 7u) | ((b0 & 4u) ? 8u : 0u);
                     pc += 4;
                     continue;
                 }
